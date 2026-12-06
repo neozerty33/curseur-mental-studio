@@ -28,10 +28,192 @@
 1 injouable -0.42 craquement   -18
 1 injouable -0.2 craquement    -14
 // « INJOUABLE » : le sol s'effondre (craquement sec + slam + boom), la musique repart sur son drop
-1 injouable      craquement      0
-1 injouable      impact_grave   +2
+1 injouable      craquement     -2
+1 injouable      impact_grave    0
 1 injouable      boom           -5
 1 injouable 0.07 whoosh_fouet  -16
 1 injouable 0.67 whoosh_court  -18
 2 bug -0.05      pop           -12
 2 bug            erreur         -3
+
+// ── 1. LES BUGS, LES POTES, TOUT LE MONDE ──
+@6.420  erreur         -3
+@6.480  blip           -10
+@6.580  blip           -12
+@6.420  verre_casse    -20
+@7.080  whoosh_court   -15
+@7.100  pop            -10
+@7.541  coup           -5
+@7.561  erreur         -4
+@8.332  whoosh_elan    -14
+@8.812  impact_grave   -9
+@8.832  clic           -10
+@9.172  impact_grave   +2
+@9.172  coup           -3
+@9.192  piece          -8
+@10.453  coup           -6
+@10.473  ding           -10
+@11.214  erreur         -9
+@11.314  craquement     -6
+@11.474  whoosh_court   -15
+@11.714  clic           -4
+@11.725  whoosh_fouet   -14
+@11.925  impact_grave   -1
+@11.925  coup           -4
+@11.945  erreur         -9
+@13.046  sonnerie       -8
+@13.997  pop            -6
+@15.678  impact_grave   +2
+@15.678  coup           -3
+@15.658  whoosh_long    -12
+@15.678  tampon         -6
+// ── 2. LA FIN DE L'EVENT ──
+@16.860  whoosh_court   -15
+@17.140  pop            -9
+@17.600  pop            -9
+@18.100  pop            -8
+@18.120  piece          -12
+@18.521  whoosh_court   -15
+@18.541  tic            -16
+@18.576  tic            -16
+@18.611  tic            -16
+@18.646  tic            -16
+@18.681  tic            -16
+@18.716  tic            -16
+@18.741  coup           -4
+@18.741  clic           -3
+@19.642  whoosh_doux    -15
+@20.762  aspiration     -11
+@21.894  whoosh_long    -13
+@22.514  whoosh_court   -15
+@22.805  impact_grave   +2
+@22.805  coup           -3
+@23.305  whoosh_doux    -14
+// ── 3. LE CONCERT, LE CADEAU, CAPITAINE X, MIKU ──
+@24.126  whoosh_long    -13
+@24.146  clic           -10
+@24.867  pop            -8
+@25.187  disque         -4
+@25.627  whoosh_court   -15
+@26.889  whoosh_court   -15
+@27.449  pop            -4
+@27.569  pop            -12
+@27.850  whoosh_fouet   -14
+@28.070  coffre         -10
+@28.790  couvercle      -6
+@28.850  impact_grave   +0
+@28.910  etincelles     -10
+@29.601  boom           -2
+@29.651  craquement     -12
+@30.532  whoosh_court   -15
+@30.832  whoosh_doux    -12
+@31.092  coup           -3
+@31.112  pop            -10
+@31.333  carillon       -4
+@31.453  whoosh_long    -14
+@31.873  impact_grave   +2
+@31.873  coup           -2
+@32.373  etincelles     -6
+@32.473  whoosh_doux    -14
+// ── 4. LE NOIR ──
+@32.834  whoosh_court   -15
+@33.475  clic           +2
+@35.457  ding           -12
+// ── 5. AUCUN CONTRÔLE, IL SE LÈVE, IL S'ÉLANCE ──
+@36.457  whoosh_court   -15
+@37.158  tampon         -2
+@37.178  coup           -8
+@38.900  tampon         -2
+@38.920  coup           -8
+@40.581  tampon         -2
+@40.601  coup           -8
+@38.119  whoosh_court   -15
+@39.861  whoosh_court   -15
+@41.622  whoosh_court   -15
+@41.852  whoosh_elan    -11
+@42.022  coup           -9
+@42.603  whoosh_doux    -15
+@43.594  pas            -16
+@43.894  pas            -16
+@45.326  montee         -9  1.2
+// ── 6. LE PONT DORÉ, TOUS LES PONTS, VRAIS GAGNANTS ──
+@45.326  impact_grave   -1
+@45.326  coup           -2
+@45.326  boom           -8
+@45.326  ding           -6
+@45.531  ding           -10
+@45.736  ding           -10
+@45.941  ding           -10
+@46.147  ding           -10
+@46.352  ding           -10
+@46.557  ding           -10
+@46.387  impact_grave   +0
+@46.407  etincelles     -8
+@47.548  whoosh_long    -12
+@47.568  ding           -16
+@47.748  ding           -16
+@47.928  ding           -16
+@48.108  ding           -16
+@48.288  ding           -16
+@48.468  ding           -16
+@50.691  boom           -6
+@50.691  jackpot        -6
+@50.711  etincelles     -6
+@50.691  impact_grave   -2
+// ── 7. LE MENTAL, REGARDE-MOI, VOUS, MERCI ──
+@51.631  whoosh_doux    -14
+@52.451  coup           -9
+@53.333  whoosh_court   -15
+@55.315  ding           -14
+@55.465  ding           -14
+@55.615  ding           -14
+@55.765  ding           -14
+@55.415  impact_grave   -4
+@56.176  whoosh_court   -13
+@57.337  pop            -10
+@57.877  whoosh_fouet   -14
+@58.418  coup           -5
+@58.958  whoosh_court   -15
+@60.660  impact_grave   +2
+@60.660  coup           -2
+@60.660  tampon         -8
+@61.230  pop            -12
+@61.340  pop            -12
+@61.450  pop            -12
+@61.560  pop            -12
+@61.670  pop            -12
+@61.780  pop            -12
+@61.890  pop            -12
+@62.000  pop            -12
+@62.110  pop            -12
+// ── 8. LE CTA, LES 3 CHEMINS, LA BOUCLE ──
+@63.182  clic           -14
+@63.302  clic           -14
+@63.422  clic           -14
+@63.542  clic           -14
+@63.683  coup           -9
+@64.974  pop            -5
+@65.074  ping           -10
+@66.335  whoosh_court   -15
+@66.535  pop            -8
+@67.827  whoosh_fouet   -12
+@68.367  coup           +0
+@68.407  impact_grave   -4
+@68.457  whoosh_long    -12
+@69.428  whoosh_court   -15
+@69.498  pop            -8
+@69.648  coffre         -12
+@70.949  whoosh_court   -15
+@71.099  pop            -8
+@71.199  clic           -12
+@71.950  whoosh_long    -12
+@73.262  pop            -8
+@73.512  impact_grave   -5
+@73.512  etincelles     -8
+@74.452  whoosh_elan    -12
+@75.514  coup           -4
+@75.464  pop            -8
+@76.474  impact_grave   -1
+@76.474  coup           -1
+@76.474  boom           -8
+@77.424  whoosh_court   -16

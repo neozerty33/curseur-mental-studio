@@ -16,7 +16,8 @@
 #   • une ligne qui commence par // est un commentaire.
 #
 #  Les sons : tous les fichiers du dossier sons/ (CC0, BigSoundBank), plus des sons fabriqués ici :
-#   boom, montee, blip, ping, ding, erreur, tic, battement, grondement (monte et finit sur le mot), craquement, pas
+#   boom, montee, blip, ping, ding, erreur, tic, battement, grondement (monte et finit sur le mot), craquement, pas,
+#   sonnerie (téléphone), disque (disque rayé), carillon (vision céleste)
 #  Raccourcis : « pop » (choisit pop_1…pop_4 à tour de rôle), « piece » (piece_1 / piece_2), « whoosh » (= whoosh_fouet).
 #  Calage automatique : les whoosh tombent avec leur « souffle » le plus fort SUR le mot ;
 #  « aspiration » et « montee » se TERMINENT sur le mot ; tous les autres COMMENCENT sur le mot.
@@ -99,6 +100,31 @@ def synth(nom_son, duree=None):
             x[i:i + L] += e
         x += _note(140, 60, d, dec=0.12) * 0.35  # le corps grave du craquement
         return x / (np.abs(x).max() + 1e-9) * 0.9
+    if nom_son == 'sonnerie':  # la sonnerie d'un téléphone (deux trilles)
+        x = np.zeros(int(1.0 * SR), np.float32)
+        for d0 in (0.0, 0.5):
+            t = _t(0.38); tr = 0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 18 * t))
+            b = (np.sin(2 * np.pi * 1320 * t) + 0.6 * np.sin(2 * np.pi * 1760 * t)) * tr * _env(len(t), 0.003, 0.5)
+            i = int(d0 * SR); x[i:i + len(b)] += 0.35 * b.astype(np.float32)
+        return x
+    if nom_son == 'disque':  # le disque rayé (scratch : un glissando aller-retour + souffle)
+        d = 0.42; t = _t(d)
+        f = np.interp(t, [0, 0.14, 0.26, d], [900, 160, 700, 220])
+        ph = 2 * np.pi * np.cumsum(f) / SR
+        saw = 2 * ((ph / (2 * np.pi)) % 1) - 1
+        n = rng.standard_normal(len(t)).astype(np.float32)
+        n = np.convolve(n, np.ones(4) / 4, 'same')
+        x = (0.55 * saw + 0.35 * n) * _env(len(t), 0.002, 0.25)
+        return x.astype(np.float32)
+    if nom_son == 'carillon':  # le carillon céleste (une vision) : des cloches aiguës en arpège + un scintillement
+        x = np.zeros(int(1.8 * SR), np.float32)
+        for k, f0 in enumerate((1318.5, 1661.2, 1975.5, 2637.0)):
+            t = _t(1.5)
+            b = (np.sin(2 * np.pi * f0 * t) + 0.35 * np.sin(2 * np.pi * f0 * 2.76 * t)) * np.exp(-t / 0.55) * _env(len(t), 0.002)
+            i = int(0.09 * k * SR); x[i:i + len(b)] += 0.28 * b.astype(np.float32)
+        t = _t(1.6); sh = rng.standard_normal(len(t)).astype(np.float32) * (np.sin(2 * np.pi * 7 * t) ** 2) * np.exp(-t / 0.7)
+        x[:len(sh)] += 0.05 * (sh - np.convolve(sh, np.ones(3) / 3, 'same'))
+        return x
     if nom_son == 'pas':  # un pas de course (petit choc sourd)
         x = _note(150, 70, 0.07, dec=0.018) * 0.8
         b = rng.standard_normal(int(0.02 * SR)).astype(np.float32) * np.exp(-np.arange(int(0.02 * SR)) / SR / 0.004) * 0.25
@@ -106,7 +132,7 @@ def synth(nom_son, duree=None):
         return x
     return None
 
-SYNTH = ['boom', 'montee', 'blip', 'ping', 'ding', 'erreur', 'tic', 'battement', 'grondement', 'craquement', 'pas']
+SYNTH = ['boom', 'montee', 'blip', 'ping', 'ding', 'erreur', 'tic', 'battement', 'grondement', 'craquement', 'pas', 'sonnerie', 'disque', 'carillon']
 FICHIERS = {os.path.splitext(os.path.basename(f))[0]: f for f in glob.glob(os.path.join(RACINE, 'sons', '*.wav'))}
 _cache, _tour = {}, {'pop': 0, 'piece': 0}
 

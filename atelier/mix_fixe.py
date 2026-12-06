@@ -73,7 +73,13 @@ def momentane(x):  # volume « momentané » (fenêtre 400 ms, une valeur toutes
     p = base + '_mom.wav'; ecrire_f32(p, x)
     r = subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-af', 'ebur128=metadata=1,ametadata=mode=print:key=lavfi.r128.M:file=-', '-f', 'null', '-'], capture_output=True, text=True).stdout
     os.remove(p)
-    ts = [float(v) for v in re.findall(r'pts_time:([\d.]+)', r)]; ms = [float(v) for v in re.findall(r'lavfi\.r128\.M=(-?[\d.inf]+)', r)]
+    def val(v):
+        try:
+            x = float(v)
+            return x if np.isfinite(x) else -70.0
+        except ValueError:
+            return -70.0
+    ts = [float(v) for v in re.findall(r'pts_time:([\d.]+)', r)]; ms = [val(v) for v in re.findall(r'lavfi\.r128\.M=(\S+)', r)]
     ts = np.array(ts[:len(ms)]) + T0 - 0.1; ms = np.array([max(-70.0, m) for m in ms])  # la valeur porte sur les 400 ms qui finissent à la fin de la trame (pts + 0,1 s) : on la place au milieu
     ok = ts >= T0 + 0.2 - 1e-6
     return ts[ok], ms[ok]
@@ -158,10 +164,12 @@ for num, l in enumerate(open(plan, encoding='utf-8'), 1):
         dec = float(reste[0]) if reste else 0.0
         bosses.append((t + dec, ' '.join(p[1:1 + n]).split()[-1].upper()))
     elif kind in ('depart', 'calme', 'drop'):
-        pos = float(reste[0]); coupure = 0.0
+        pos = float(reste[0]); coupure = 0.0; g_db = 0.0
         if 'coupure' in reste:
             coupure = float(reste[reste.index('coupure') + 1])
-        evts.append({'t': t, 'kind': kind, 'pos': pos, 'coupure': coupure})
+        if 'gain' in reste:   # seulement pour le passage calme (le « creux du noir »)
+            g_db = float(reste[reste.index('gain') + 1])
+        evts.append({'t': t, 'kind': kind, 'pos': pos, 'coupure': coupure, 'gain': g_db})
     else:
         sys.exit(f'❌ musique_fixe.txt, ligne {num} : « {kind} » inconnu (depart, drop, calme, bosse).')
 # drops et bosses : sur l'attaque réelle de la voix
@@ -188,8 +196,8 @@ segs = []
 for i, e in enumerate(evts):
     debut = e['t']
     fin = T1 if i + 1 == len(evts) else evts[i + 1]['t'] - evts[i + 1]['coupure']
-    segs.append((debut, fin, e['pos'], e['kind']))
-for (d0, d1, pos, kind) in segs:
+    segs.append((debut, fin, e['pos'], e['kind'], e.get('gain', 0.0)))
+for (d0, d1, pos, kind, g_seg) in segs:
     a, b = max(T0, d0), min(T1, d1)
     if b <= a:
         continue
@@ -204,8 +212,8 @@ for (d0, d1, pos, kind) in segs:
         x[:fi] *= np.linspace(0, 1, fi)[:, None]
     if b < T1 - 1e-6:
         x[-fo:] *= np.linspace(1, 0, fo)[:, None]
-    musique[i0:i1] += x * G
-    gain_db[i0:i1] = 0.0
+    musique[i0:i1] += x * G * 10 ** (g_seg / 20)
+    gain_db[i0:i1] = g_seg
 # les bosses : +2 dB pile sur l'impact (montée 10 ms, tenue 0,15 s, retour en 0,25 s)
 env = np.zeros(N)
 L = int(0.41 * SR); u = np.arange(L) / SR
@@ -217,6 +225,41 @@ for (tb, _) in bosses:
 musique *= (10 ** (BOSSE_DB * env / 20))[:, None].astype(np.float32)
 gain_db = gain_db + BOSSE_DB * env
 
+# ── garde-fou des crêtes : le gain final (loudnorm linéaire) ne doit pas faire dépasser −1 dBTP.
+#    Si une crête dépasse, on baisse UNIQUEMENT les bruitages, juste à cet endroit (quelques centièmes de seconde) :
+#    la musique et la voix ne sont jamais touchées.
+Ipre, _ = mesure_x(voix + musique + bruit)
+gain_final = -14 - Ipre
+plafond = 10 ** ((-1 - 0.6 - gain_final) / 20)        # 0,6 dB de marge pour les crêtes entre les échantillons
+gb = np.ones(N, np.float32)
+W, R_ = int(0.035 * SR), int(0.025 * SR)
+fen = np.concatenate([0.5 - 0.5 * np.cos(np.linspace(0, np.pi, R_)), np.ones(2 * W), 0.5 + 0.5 * np.cos(np.linspace(0, np.pi, R_))])
+retouches = []
+for _ in range(8):
+    tot = voix + musique + bruit * gb[:, None]
+    pk = np.abs(tot).max(1)
+    if pk.max() <= plafond:
+        break
+    for k in np.argsort(pk)[::-1][:400]:
+        if pk[k] <= plafond:
+            break
+        vm = np.abs((voix + musique)[k]).max(); bb = np.abs(bruit[k]).max() + 1e-9
+        a0 = max(0, k - W - R_); a1 = min(N, k + W + R_)
+        if bb * gb[k] < 0.08 * vm:      # la crête vient de la voix et de la musique : baisser les bruitages n'y changerait rien
+            pk[a0:a1] = 0
+            continue
+        f = float(np.clip((plafond * 0.97 - vm) / bb, 0.32, 1.0))   # jamais plus de −10 dB
+        forme = 1 - (1 - f) * fen[(a0 - (k - W - R_)):(a0 - (k - W - R_)) + (a1 - a0)]
+        gb[a0:a1] = np.minimum(gb[a0:a1], forme)
+        retouches.append((T0 + k / SR, 20 * np.log10(max(gb[k], 1e-9))))
+        pk[a0:a1] = 0
+bruit = bruit * gb[:, None]
+if retouches:
+    regions = {}
+    for tr, db in retouches:
+        regions[round(tr, 1)] = min(regions.get(round(tr, 1), 0), db)
+    print('   garde-fou : bruitages baissés à ' + ', '.join(f'{tr:.1f} s ({db:+.1f} dB)' for tr, db in sorted(regions.items())))
+
 # ── le mix : on additionne (aucune normalisation), puis loudnorm une seule fois ─
 pre = base + '_pre.wav'
 ecrire_f32(pre, voix + musique + bruit)
@@ -226,6 +269,14 @@ def loudnorm(ent, sor, extra):
 m1 = loudnorm(pre, None, '')
 m2 = loudnorm(pre, sortie, f":measured_I={m1['input_i']}:measured_TP={m1['input_tp']}:measured_LRA={m1['input_lra']}:measured_thresh={m1['input_thresh']}:offset={m1['target_offset']}:linear=true")
 if m2.get('normalization_type') != 'linear':
+    # diagnostic : où est la crête, et qui la fait ?
+    tot = voix + musique + bruit
+    up = 4
+    k = int(np.argmax(np.abs(tot).max(1)))
+    a0, b0 = max(0, k - 2400), min(N, k + 2400)
+    def pk(x): return 20 * np.log10(np.abs(x[a0:b0]).max() + 1e-9)
+    print(f"   entrée : {m1['input_i']} LUFS, crête {m1['input_tp']} dBTP → gain nécessaire {-14 - float(m1['input_i']):+.2f} dB")
+    print(f"   la crête est à {T0 + k / SR:.2f} s : mix {pk(tot):.1f} dBFS · voix {pk(voix):.1f} · musique {pk(musique):.1f} · bruitages {pk(bruit):.1f}")
     sys.exit(f"❌ loudnorm n'a pas pu rester en mode linéaire (crête {m1['input_tp']} dBTP trop haute) : baisse les bruitages les plus forts ou la crête de la voix, puis relance.")
 Gf = 10 ** ((float(m2['output_i']) - float(m1['input_i'])) / 20)    # le gain unique appliqué au mix
 os.remove(pre)
@@ -247,7 +298,7 @@ def svg_courbe(path):
     y_g = (90, 270)   # panneau 1 : le réglage appliqué à la musique (dB)
     y_m = (340, 680)  # panneau 2 : le volume mesuré (LUFS momentané)
     X = lambda t: ml + (t - T0) / (T1 - T0) * (W - ml - mr)
-    def Yg(db): return y_g[1] - (db + 1) / 4 * (y_g[1] - y_g[0])         # −1 … +3 dB
+    def Yg(db): return y_g[1] - (db + 7) / 10 * (y_g[1] - y_g[0])        # −7 … +3 dB
     def Ym(l): return y_m[1] - (l + 50) / 45 * (y_m[1] - y_m[0])          # −50 … −5 LUFS
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="DejaVu Sans, sans-serif">',
          f'<rect width="{W}" height="{H}" fill="#FFFFFF"/>',
@@ -256,7 +307,7 @@ def svg_courbe(path):
     for (y0, y1, titre) in ((y_g[0], y_g[1], 'Réglage appliqué à la musique (dB)'), (y_m[0], y_m[1], 'Volume mesuré, fenêtre 400 ms (LUFS)')):
         o.append(f'<rect x="{ml}" y="{y0}" width="{W - ml - mr}" height="{y1 - y0}" fill="#FAFAFA" stroke="#DDD"/>')
         o.append(f'<text x="{ml + 8}" y="{y0 + 22}" font-size="17" fill="#333" font-weight="bold">{titre}</text>')
-    for db in (0, 2):
+    for db in (-6, 0, 2):
         o.append(f'<line x1="{ml}" x2="{W - mr}" y1="{Yg(db):.1f}" y2="{Yg(db):.1f}" stroke="#E2E2E2"/><text x="{ml - 10}" y="{Yg(db) + 6:.1f}" font-size="16" text-anchor="end" fill="#666">{db:+d} dB</text>')
     for l in (-45, -35, -25, -15):
         o.append(f'<line x1="{ml}" x2="{W - mr}" y1="{Ym(l):.1f}" y2="{Ym(l):.1f}" stroke="#E2E2E2"/><text x="{ml - 10}" y="{Ym(l) + 6:.1f}" font-size="16" text-anchor="end" fill="#666">{l}</text>')
@@ -264,16 +315,16 @@ def svg_courbe(path):
     for s in np.arange(np.ceil(T0 / pas_t) * pas_t, T1 + 1e-6, pas_t):
         o.append(f'<text x="{X(s):.1f}" y="{y_m[1] + 26}" font-size="16" text-anchor="middle" fill="#666">{s:g} s</text>')
     # repères : coupures, drops, bosses
-    for (d0, d1, pos, kind) in segs:
+    for (d0, d1, pos, kind, _g) in segs:
         if kind == 'drop' and T0 <= d0 <= T1:
             o.append(f'<line x1="{X(d0):.1f}" x2="{X(d0):.1f}" y1="{y_g[0]}" y2="{y_m[1]}" stroke="#C8A23C" stroke-width="2" stroke-dasharray="6 5"/><text x="{X(d0) + 6:.1f}" y="{y_m[0] + 44}" font-size="16" fill="#8A6A10">drop</text>')
     for (tb, nm) in bosses:
         if T0 <= tb <= T1:
             o.append(f'<line x1="{X(tb):.1f}" x2="{X(tb):.1f}" y1="{y_g[0]}" y2="{y_m[1]}" stroke="#D64545" stroke-width="1.5" stroke-dasharray="3 4"/>'
                      f'<text x="{X(tb) + 6:.1f}" y="{y_g[0] + 44}" font-size="15" fill="#B03030">{nm}</text>')
-    for (d0, d1, pos, kind) in segs:
+    for (d0, d1, pos, kind, _g) in segs:
         pass
-    for i_, (d0, d1, pos, kind) in enumerate(segs):
+    for i_, (d0, d1, pos, kind, _g) in enumerate(segs):
         if i_ + 1 < len(segs) and segs[i_ + 1][0] - d1 > 0.05 and T0 <= d1 <= T1:
             c0, c1 = d1, segs[i_ + 1][0]
             o.append(f'<rect x="{X(c0):.1f}" y="{y_g[0]}" width="{X(c1) - X(c0):.1f}" height="{y_m[1] - y_g[0]}" fill="#000" opacity="0.06"/>'
@@ -287,7 +338,7 @@ def svg_courbe(path):
             o.append(f'<polyline points="{" ".join(pts)}" fill="none" stroke="#2D6CDF" stroke-width="3"/>'); pts = []
     if pts:
         o.append(f'<polyline points="{" ".join(pts)}" fill="none" stroke="#2D6CDF" stroke-width="3"/>')
-    for (d0, d1, pos, kind) in segs:
+    for (d0, d1, pos, kind, _g) in segs:
         pass
     # panneau 2 : voix (gris) et musique (bleu)
     o.append('<polyline points="' + ' '.join(f'{X(a):.1f},{Ym(b):.1f}' for a, b in zip(tv, Mv) if T0 <= a <= T1) + '" fill="none" stroke="#B5B5B5" stroke-width="2"/>')
@@ -303,7 +354,7 @@ print(f'✅ Mix : {If:.1f} LUFS, crête {Pf:.1f} dBTP (loudnorm {m2["normalizati
 print(f'   Voix : seuil de compression {seuil:.1f} dBFS, ratio 3:1 · musique : gain fixe {20 * np.log10(G):+.1f} dB (référence du morceau {Iref:.1f} LUFS)')
 print(f'   Réglage de la musique : {np.unique(np.round(plat, 2)).size} valeurs ; hors bosses = {np.round(plat[env[np.isfinite(gain_db)] == 0], 3).min():+.3f} → {np.round(plat[env[np.isfinite(gain_db)] == 0], 3).max():+.3f} dB')
 print(f'   Écart voix − musique (sur les mots) : médiane {np.median(ecart):.1f} dB, 10 % les plus bas {np.percentile(ecart, 10):.1f} dB')
-for (d0, d1, pos, kind) in segs:
+for (d0, d1, pos, kind, _g) in segs:
     print(f'   musique {kind:6s} {d0:7.3f} → {d1:7.3f} s  (morceau à partir de {pos:.3f} s)')
 for (tb, _) in bosses:
     print(f'   bosse +2 dB à {tb:.3f} s')
