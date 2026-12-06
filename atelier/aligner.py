@@ -58,57 +58,59 @@ for bi, b in enumerate(BLOCS):
             toks.append({'b': bi, 'i': n, 'core': tk['core'], 'mots': mots, 't': tk['t']})
             n += 1
 
-# ── alignement forcé, bloc par bloc (fenêtre : du début du bloc à celui du bloc suivant, avec une marge) ──
-debuts = {}
-for bi in range(len(BLOCS)):
-    tb = [x for x in toks if x['b'] == bi and x['mots']]
-    if not tb:
-        continue
-    t0 = max(0.0, tb[0]['t'] - 0.6)
-    suiv = [x for x in toks if x['b'] > bi and x['mots']]
-    t1 = (suiv[0]['t'] + 0.5) if suiv else len(audio) / SRm
-    seg = audio[int(t0 * SRm):int(t1 * SRm)]
+# ── alignement forcé sur TOUTE la voix d'un coup (pas de fenêtres : aucun mot ne peut « glisser » dans le bloc voisin) ──
+# 1. les probabilités des lettres, par morceaux de 20 s qui se chevauchent de 2 s (le modèle n'aime pas les très longs fichiers)
+pas_s = 0.02
+morceaux = []
+L, R = 20.0, 2.0
+t = 0.0
+total = len(audio) / SRm
+while t < total:
+    a_ = max(0.0, t - R); b_ = min(total, t + L + R)
     with torch.inference_mode():
-        x = proc(seg, sampling_rate=SRm, return_tensors='pt').input_values
+        x = proc(audio[int(a_ * SRm):int(b_ * SRm)], sampling_rate=SRm, return_tensors='pt').input_values
         lp = torch.log_softmax(model(x).logits, dim=-1)[0]
-    # la suite de lettres attendue (avec « | » entre les mots) et, pour chaque lettre, son mot
-    cible, quel = [], []
-    mots = [(k, w) for k, x_ in enumerate(tb) for w in x_['mots']]
-    for j, (k, w) in enumerate(mots):
-        for ch in w:
-            cible.append(vocab[ch]); quel.append((k, j))
-        if j + 1 < len(mots) and sep is not None:
-            cible.append(sep); quel.append(None)
-    ali, sc = torchaudio.functional.forced_align(lp.unsqueeze(0), torch.tensor([cible], dtype=torch.int32), blank=blank)
-    ali = ali[0].tolist()
-    # la 1re image où chaque lettre apparaît
-    pas = seg.shape[0] / SRm / lp.shape[0]  # ~0,02 s par image
-    idx, prev = 0, blank
-    premiere = {}
-    for f, lab in enumerate(ali):
-        if lab != blank and (lab != prev or f == 0):
-            if idx < len(cible):
-                q = quel[idx]
-                if q is not None and q[1] not in premiere:
-                    premiere[q[1]] = f
-                idx += 1
-        prev = lab
-    for j, (k, w) in enumerate(mots):
-        if j in premiere and (k not in [d[0] for d in debuts.get(bi, [])]):
-            debuts.setdefault(bi, []).append((k, t0 + premiere[j] * pas))
-    print(f'  bloc {bi:2d} : {len(tb)} mots alignés')
+    pas_reel = (b_ - a_) / lp.shape[0]
+    i0 = int(round((t - a_) / pas_reel)); i1 = int(round((min(total, t + L) - a_) / pas_reel))
+    morceaux.append(lp[i0:i1])
+    t += L
+lp = torch.cat(morceaux)
+pas = total / lp.shape[0]
+# 2. la suite de lettres de tout le texte (« | » entre les mots), et pour chaque lettre : son mot
+cible, quel, mots = [], [], []
+for k, x_ in enumerate(toks):
+    for w in x_['mots']:
+        mots.append((k, w))
+for j, (k, w) in enumerate(mots):
+    for ch in w:
+        cible.append(vocab[ch]); quel.append(j)
+    if j + 1 < len(mots) and sep is not None:
+        cible.append(sep); quel.append(None)
+ali, sc = torchaudio.functional.forced_align(lp.unsqueeze(0), torch.tensor([cible], dtype=torch.int32), blank=blank)
+ali = ali[0].tolist()
+idx, prev, premiere = 0, blank, {}
+for f, lab in enumerate(ali):
+    if lab != blank and (lab != prev or f == 0):
+        if idx < len(cible):
+            q = quel[idx]
+            if q is not None and q not in premiere:
+                premiere[q] = f
+            idx += 1
+    prev = lab
+debuts_tok = {}
+for j, (k, w) in enumerate(mots):
+    if j in premiere and k not in debuts_tok:
+        debuts_tok[k] = premiere[j] * pas
+print(f'  {len(mots)} mots, {lp.shape[0]} images de {pas * 1000:.1f} ms')
 
 # ── écriture ──
-lignes = ['// début de chaque mot dans la voix (secondes, temps de la VOIX), par alignement forcé lettre par lettre', '// bloc  mot  début   (Whisper)  mot']
+lignes = ['// début de chaque mot dans la voix (secondes, temps de la VOIX), par alignement forcé lettre par lettre', '// bloc  mot  début   (avant)  mot']
 res = []
-for bi, lst in debuts.items():
-    tb = [x for x in toks if x['b'] == bi and x['mots']]
-    for k, ts in lst:
-        x = tb[k]
-        res.append((x['b'], x['i'], ts, x['t'], x['core']))
-res.sort()
-for b, i, ts, tw, core in res:
-    lignes.append(f'{b} {i} {ts:.3f}   ({tw:.3f})  {core}')
+for k, ts in sorted(debuts_tok.items()):
+    x = toks[k]
+    res.append((x['b'], x['i'], ts, x['t'], x['core']))
+for b_, i, ts, tw, core in res:
+    lignes.append(f'{b_} {i} {ts:.3f}   ({tw:.3f})  {core}')
 open(os.path.join(code, 'alignement.txt'), 'w', encoding='utf-8').write('\n'.join(lignes) + '\n')
 ecart = np.array([ts - tw for _, _, ts, tw, _ in res])
 print(f'✅ {len(res)} mots alignés → src/videos/{nom}/alignement.txt')
