@@ -12,6 +12,7 @@
     "bruitages": "node --env-file-if-exists=.env atelier/py.mjs bruitages.py",
     "mix": "node --env-file-if-exists=.env atelier/py.mjs mix.py",
     "mix-fixe": "node --env-file-if-exists=.env atelier/py.mjs mix_fixe.py",
+    "aligner": "node --env-file-if-exists=.env atelier/py.mjs aligner.py",
     "rendu": "node --env-file-if-exists=.env atelier/rendu.mjs",
     "export": "node atelier/export.mjs",
     "verifier": "node --env-file-if-exists=.env atelier/py.mjs verifier.py",

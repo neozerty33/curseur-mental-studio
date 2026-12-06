@@ -849,7 +849,7 @@ export const Video_Scandale: React.FC = () => {
   const t = useCurrentFrame() / FPS;
   return (
     <AbsoluteFill>
-      <Cadre blocs={BLOCS} duree={DUREE} camera={camera} scene={Scene} flashs={FLASHS} voiles={VOILES} secousses={SECOUSSES} nom="scandale" />
+      <Cadre blocs={BLOCS} duree={DUREE} camera={camera} scene={Scene} flashs={FLASHS} voiles={VOILES} secousses={SECOUSSES} nom="scandale" flou={0.25} />
       <Hud t={t} serie={banniere(t)} etiquette="5 DÉC" bosses={[Q.H1920]} />
     </AbsoluteFill>
   );
