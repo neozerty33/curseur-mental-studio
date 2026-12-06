@@ -45,11 +45,18 @@ Le détail et les mesures sont dans `docs/LISTE_decisions_et_assets.md`, section
 5. **Rien d'inventé.** Quand on refait une vidéo d'après un rendu, tout se mesure sur ce rendu, image par image : positions, tailles, couleurs au pixel, instants, zooms.
    - Puis on compare côte à côte (original | nouveau) et on corrige jusqu'à ce que ce soit identique.
 6. **Sous-titres synchro parfaite.** Chaque mot apparaît pile quand il est dit.
-   - Whisper peut se tromper de 0,1 à 0,3 s : on vérifie la synchro et on corrige mot par mot (`corrections.txt`). Écart moyen visé : 0 s.
+   - Whisper peut se tromper de 0,1 à 0,5 s (il place souvent le mot trop TÔT, dans le silence ou le souffle d'avant) : on vérifie la synchro et on corrige mot par mot (`corrections.txt`). Écart moyen visé : 0 s.
+   - Méthode : énergie de la voix toutes les 10 ms + repérage des fricatives (s, f, ch, j) et des explosions (b, d, k…), phonème par phonème.
 7. **Caméra calée au 1/60 s.** Un fouet ou un coup de zoom 0,05 s trop tôt se voit.
 
+**Son** (demandé par Fabian le 06/12/2026 ; détail dans la section 10 de la liste)
+8. **Musique à niveau fixe**, environ 6 dB sous la voix, du début à la fin : jamais de ducking, de sidechain, de compresseur ni de limiteur sur la musique.
+   - Seuls changements : +2 dB pile sur chaque mot crié (avec un slam), une coupure de 0,3 à 0,5 s puis la relance sur le drop pile sur le mot fort, et un seul passage calme.
+   - Voix compressée à 3:1. `loudnorm` une seule fois sur le mix final (−14 LUFS, −1 dBTP), mode linéaire. Outil : `npm run mix-fixe -- <nom>`.
+   - Avant d'envoyer, vérifier la courbe de la musique seule (elle doit être plate en dehors de ces accents).
+
 **Livraison**
-8. Après chaque étape, appliquer la règle de sauvegarde ci-dessus.
+9. Après chaque étape, appliquer la règle de sauvegarde ci-dessus.
    - Une vidéo de plus de 7 Mo ne passe pas dans le connecteur Drive : on y dépose une version allégée (moins de 7 Mo).
    - La version pleine qualité est envoyée dans la conversation.
 

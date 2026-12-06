@@ -17,7 +17,7 @@ def dossier_medias(nom):  # les fichiers lourds de la vidéo (voix, sons, images
     return d
 
 def nom_video():
-    noms = [a for i, a in enumerate(sys.argv[1:], 1) if not a.startswith('-') and not (sys.argv[i - 1] in ('--modele',))]
+    noms = [a for i, a in enumerate(sys.argv[1:], 1) if not a.startswith('-') and not (sys.argv[i - 1] in ('--modele', '--plan', '--sortie', '--de', '--a', '--seuil', '--bruitages'))]
     if not noms:
         sys.exit("❌ Indique le nom de la vidéo, par exemple :  npm run " + os.path.basename(sys.argv[0]).replace('.py', '').replace('_', '-') + " -- exemple")
     nom = noms[0]

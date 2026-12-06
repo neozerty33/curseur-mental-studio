@@ -13,22 +13,60 @@ export const BLANC_FROID = '#DDE6F0'; // le côté du bonhomme : froid
 export const OR_CHAUD = '#FFE3A3'; // le côté du jeton : chaud
 
 // ── Le fond en parallaxe : on recouvre la grille fixe du moteur par une grille qui bouge MOINS vite que le décor ──
-export type Onde = {t0: number; x: number; y: number; col?: string; force?: number};
-export const FondParallaxe: React.FC<{cam: CamState; k?: number; t?: number; ondes?: Onde[]}> = ({cam, k = 0.35, t = 0, ondes = []}) => {
+export type Onde = {t0: number; x: number; y: number; col?: string; force?: number; saute?: boolean};
+// vibre : la grille tremble en bloc (en pixels) ; une onde « saute » soulève les points au passage du front (ils sautent puis retombent)
+export const FondParallaxe: React.FC<{cam: CamState; k?: number; t?: number; ondes?: Onde[]; vibre?: number}> = ({cam, k = 0.35, t = 0, ondes = [], vibre = 0}) => {
   const z = cam.z;
   const sp = 45 * Math.pow(z, 0.35); // la grille se resserre moins que le décor quand on dézoome (elle est « loin »)
-  const ox = -(((cam.x * k * z) % sp) + sp) % sp, oy = -(((cam.y * k * z) % sp) + sp) % sp;
-  const id = `ptsP${FID}`, id4 = `pts4P${FID}`;
+  const vx = vibre * Math.sin(t * 2 * Math.PI * 21), vy = vibre * Math.cos(t * 2 * Math.PI * 17);
+  const ox = -(((cam.x * k * z) % sp) + sp) % sp + vx, oy = -(((cam.y * k * z) % sp) + sp) % sp + vy;
+  const id = `ptsP${FID}`, id4 = `pts4P${FID}`, idm = `ptsM${FID}`;
+  // les ondes qui font sauter les points : le front (rayon r) et la bande où les points sont soulevés
+  const sauts = ondes.map((o) => {
+    const p = prog(t, o.t0, 0.75);
+    if (!o.saute || p <= 0 || p >= 1) return null;
+    return {o, p, sx: 540 + (o.x - cam.x) * z, sy: 960 + (o.y - cam.y) * z, r: 60 + 1700 * eOut(p)};
+  }).filter((v): v is {o: Onde; p: number; sx: number; sy: number; r: number} => v !== null);
+  const BANDE = 190;
   return (
     <g transform={`translate(${cam.x} ${cam.y}) scale(${1 / z}) rotate(${-cam.rot}) translate(-540 -960)`}>
       <defs>
         <pattern id={id} width={sp} height={sp} patternUnits="userSpaceOnUse" patternTransform={`translate(${ox} ${oy})`}><circle cx={sp / 2} cy={sp / 2} r={2.3} fill={C.gold} opacity={0.2} /></pattern>
         <pattern id={id4} width={sp * 4} height={sp * 4} patternUnits="userSpaceOnUse" patternTransform={`translate(${ox} ${oy})`}><circle cx={sp / 2} cy={sp / 2} r={3.1} fill={C.gold} opacity={0.34} /></pattern>
+        {sauts.length ? (
+          <mask id={idm}>
+            <rect x={-200} y={-200} width={1480} height={2320} fill="#FFFFFF" />
+            {sauts.map((w, i) => <circle key={i} cx={w.sx} cy={w.sy} r={Math.max(1, w.r - BANDE / 2 + 30)} fill="none" stroke="#000000" strokeWidth={BANDE} />)}
+          </mask>
+        ) : null}
       </defs>
       <rect x={-200} y={-200} width={1480} height={2320} fill={C.bg} />
-      <rect x={-200} y={-200} width={1480} height={2320} fill={`url(#${id})`} />
-      <rect x={-200} y={-200} width={1480} height={2320} fill={`url(#${id4})`} />
+      <g mask={sauts.length ? `url(#${idm})` : undefined}>
+        <rect x={-200} y={-200} width={1480} height={2320} fill={`url(#${id})`} />
+        <rect x={-200} y={-200} width={1480} height={2320} fill={`url(#${id4})`} />
+      </g>
+      {/* les points soulevés par le front de l'onde : déplacés vers l'extérieur, plus gros, plus brillants, puis ils retombent */}
+      {sauts.map((w, i) => {
+        const pts: React.ReactNode[] = [];
+        const i0 = Math.floor((-200 - ox) / sp) - 1, i1 = Math.ceil((1280 - ox) / sp) + 1;
+        const j0 = Math.floor((-200 - oy) / sp) - 1, j1 = Math.ceil((2120 - oy) / sp) + 1;
+        for (let a = i0; a <= i1; a++) {
+          for (let b = j0; b <= j1; b++) {
+            const px = ox + sp / 2 + a * sp, py = oy + sp / 2 + b * sp;
+            const dx = px - w.sx, dy = py - w.sy, d = Math.hypot(dx, dy);
+            const u = (w.r + 30 - d) / BANDE; // 0 = juste devant le front, 1 = loin derrière
+            if (u < 0 || u > 1) continue;
+            const saut = Math.sin(Math.PI * Math.min(1, u * 1.6)) * (1 - w.p * 0.6); // ils sautent au passage du front puis retombent
+            const big = ((a % 4) + 4) % 4 === 0 && ((b % 4) + 4) % 4 === 0;
+            const ex = d > 0 ? dx / d : 0, ey = d > 0 ? dy / d : 0;
+            const amp = 26 * saut * (w.o.force ?? 1);
+            pts.push(<circle key={a + '_' + b} cx={px + ex * amp} cy={py + ey * amp - 10 * saut} r={(big ? 3.1 : 2.3) * (1 + 0.9 * saut)} fill={saut > 0.35 ? w.o.col ?? C.goldHi : C.gold} opacity={(big ? 0.34 : 0.2) + 0.75 * saut} />);
+          }
+        }
+        return <g key={'s' + i}>{pts}</g>;
+      })}
       {ondes.map((o, i) => {
+        if (o.saute) return null;
         const p = prog(t, o.t0, 0.9);
         if (p <= 0 || p >= 1) return null;
         const sx = 540 + (o.x - cam.x) * z, sy = 960 + (o.y - cam.y) * z;
@@ -47,6 +85,30 @@ export const FondParallaxe: React.FC<{cam: CamState; k?: number; t?: number; ond
     </g>
   );
 };
+
+// ── Un mot « terminal » qui claque à l'écran (en coordonnées d'écran) : > MOT_ , curseur qui clignote ──
+export const MotTerminal: React.FC<{cam: CamState; t: number; t0: number; t1: number; txt: string; y?: number; taille?: number; couleur?: string}> = ({cam, t, t0, t1, txt, y = 1250, taille = 104, couleur = ROUGE}) => {
+  if (t < t0 || t > t1 + 0.16) return null;
+  const e = eOut(prog(t, t0, 0.12));
+  const sortie = 1 - prog(t, t1, 0.16);
+  const s = lerp(1.55, 1, e);
+  const glitch = t - t0 < 0.1 ? (rnd(Math.floor(t * 60)) - 0.5) * 22 : 0;
+  const curseur = Math.floor((t - t0) / 0.24) % 2 === 0;
+  const w = (txt.length + 3.2) * taille * 0.6;
+  return (
+    <g transform={`translate(${cam.x} ${cam.y}) scale(${1 / cam.z}) rotate(${-cam.rot}) translate(-540 -960)`} opacity={sortie}>
+      <g transform={`translate(${540 + glitch} ${y}) scale(${s})`}>
+        <rect x={-w / 2} y={-taille * 0.95} width={w} height={taille * 1.42} rx={18} fill="#060606" opacity={0.82} stroke={couleur} strokeWidth={4} />
+        <g filter={fx('glowS')}>
+          <text x={0} y={taille * 0.18} textAnchor="middle" fontFamily="JB" fontWeight={800} fontSize={taille} fill={couleur} letterSpacing="0.02em">
+            <tspan>{'> '}</tspan><tspan>{txt}</tspan><tspan opacity={curseur ? 1 : 0}>_</tspan>
+          </text>
+        </g>
+      </g>
+    </g>
+  );
+};
+
 // un calque de parallaxe : k > 1 = premier plan (bouge plus vite), k < 1 = arrière-plan
 export const Calque: React.FC<{cam: CamState; k: number; children: React.ReactNode}> = ({cam, k, children}) => (
   <g transform={`translate(${cam.x * (1 - k)} ${cam.y * (1 - k)})`}>{children}</g>

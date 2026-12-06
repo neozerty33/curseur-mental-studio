@@ -14,6 +14,7 @@ import {bosse, clamp, EASE_MOVE, EASE_WHIP, eInOut, eOut, lerp, pop, prog, rnd, 
 import {creerAncres, dureeVideo} from '../../engine/mots';
 import {Voile} from '../../engine/Lumiere';
 import {Hud} from '../../engine/Hud';
+import {fx} from '../../engine/fid';
 import {Burst, Confetti, Heart, Ring} from '../../components/impacts';
 import {GiftBox} from '../../components/objets';
 import {Me, mixPose, PoseFig, PoseSet, PZ, runPose} from '../../components/personnages';
@@ -23,7 +24,7 @@ import {Digital, GoldTag} from '../../components/texte';
 import {courbe, JetonTourne, Rayons} from '../../components/serie';
 import {
   BlocOr, Botte, BullePensee, Calque, CarteRoutes, Chemin, Compteur, Concert, Couronne, Echelle, Eclatement, Ecran, Effondrement,
-  Fissure, FondParallaxe, Obscur, OndePoussiere, PointLumiere, Ruban, Serveur, Sol, Tel, Trou, WifiBarre,
+  Fissure, FondParallaxe, MotTerminal, Obscur, OndePoussiere, PointLumiere, Ruban, Serveur, Sol, Tel, Trou, WifiBarre,
 } from './elements';
 import {BLOCS} from './mots';
 import {staticFile} from 'remotion';
@@ -203,15 +204,18 @@ const CLES: Cle[] = [
   {t: Q.INJOUABLE + 0.91, x: (t) => teteHeros(t).x + 15, y: (t) => teteHeros(t).y - 5, z: 3.9, r: -0.5, e: lin},
   {t: T_FIN_HOOK, x: 290, y: -330, z: 0.98, r: 0, e: EASE_MOVE},
 ];
-const camHook = (t: number): CamState => {
+const camCles = (CL: Cle[], tremble: (t: number) => number = () => 0) => (t: number): CamState => {
   let k = 0;
-  while (k < CLES.length - 2 && t >= CLES[k + 1].t) k++;
-  const A = CLES[k], B = CLES[k + 1];
+  while (k < CL.length - 2 && t >= CL[k + 1].t) k++;
+  const A = CL[k], B = CL[k + 1];
   const e = (B.e ?? EASE_MOVE)(clamp((t - A.t) / (B.t - A.t)));
   const z = lerp(A.z, B.z, e);
   // la caméra ne s'arrête jamais : légère dérive et léger roulis en continu
-  return {x: lerp(val(A.x, t), val(B.x, t), e) + (Math.sin(t * 1.3) * 6) / z, y: lerp(val(A.y, t), val(B.y, t), e) + (Math.cos(t * 1.1) * 4) / z, z, rot: lerp(A.r, B.r, e) + Math.sin(t * 0.9) * 0.4};
+  // + le tremblement (grondement) : quelques pixels d'écran, rapides
+  const tr = tremble(t);
+  return {x: lerp(val(A.x, t), val(B.x, t), e) + (Math.sin(t * 1.3) * 6 + tr * Math.sin(t * 2 * Math.PI * 12)) / z, y: lerp(val(A.y, t), val(B.y, t), e) + (Math.cos(t * 1.1) * 4 + tr * Math.cos(t * 2 * Math.PI * 15)) / z, z, rot: lerp(A.r, B.r, e) + Math.sin(t * 0.9) * 0.4};
 };
+const camHook = camCles(CLES);
 // la plongée : le trou s'arrondit quand la caméra plonge dessus
 const plongee = (t: number) => win(t, Q.INJOUABLE, Q.INJOUABLE + 0.6, 0.12, 0.12);
 const camera = (t: number): CamState => (t < T_FIN_HOOK ? camHook(t) : camBase(t));
@@ -220,12 +224,13 @@ const camera = (t: number): CamState => (t < T_FIN_HOOK ? camHook(t) : camBase(t
 type Etat = {x: number; y: number; pose: PoseSet; flip?: boolean; lean?: number; nod?: number; gold?: number; bob?: number; op?: number; expr?: Expr; doigts?: number};
 const T_ARRIVE = Q.X10 + 0.65;                // il arrive au bord, main tendue
 const T_COURSE = Q.DERNIER - 0.42;            // il entre dans le cadre en courant
-const COURSE: [number, number][] = [[T_COURSE, -1250], [T_ARRIVE, -70]];
+const X_ARRET = -88;                          // il s'arrête là : sa main est à un doigt du coin du ruban
+const COURSE: [number, number][] = [[T_COURSE, -1250], [T_ARRIVE, X_ARRET]];
 const SAUT0 = Q.TROUVAIT - 0.25;             // le saut (rattrapé par le « lag »)
 const ASSIS = Q.DEGOUTE - 0.2;               // il s'assoit au bord, les jambes dans le vide
 const PONT0 = Q.CROIRE - 0.2, PONT1 = Q.SECONDE + 0.1; // il court au-dessus du vide (les blocs d'or se posent)
 const MARCHE0 = Q.MENTAL1, MARCHE1 = Q.MENTAL1 + 2.1;   // il avance sur le pont qui continue
-const POSE_TEND: PoseSet = {la: [96, 4], ra: [40, 30], ll: [16, 6], rl: [-14, 4], lean: 8};
+const POSE_TEND: PoseSet = {la: [124, 4], ra: [40, 30], ll: [16, 6], rl: [-14, 4], lean: 8}; // la main à un doigt du coin du ruban (sans le toucher)
 const POSE_CRIE: PoseSet = {la: [158, 48], ra: [172, 40], ll: [10, 2], rl: [-10, 2], lean: -8, nod: -22};
 const POSE_FACEPALM: PoseSet = {la: [150, 150], ra: [6, 14], ll: [5, 0], rl: [-5, 0], nod: 16, lean: 4};
 const POSE_TEL: PoseSet = {la: [150, 140], ra: [-6, 14], ll: [5, 0], rl: [-5, 0], nod: 6};
@@ -240,7 +245,7 @@ const heros = (t: number): Etat => {
   }
   // 2. la main tendue, puis il bascule au bord (bras qui moulinent) et se rattrape
   if (t < Q.BUG) {
-    const x = -70;
+    const x = lerp(X_ARRET, -70, eInOut(prog(t, Q.INJOUABLE + 0.6, 0.45))); // en se rattrapant, il fait un petit pas en avant
     if (t < Q.INJOUABLE) return {x, y: 0, pose: POSE_TEND, lean: 6 * eOut(prog(t, T_ARRIVE, 0.6)), doigts: 1, expr: {surprise: 0.3 + 0.5 * prog(t, Q.CETAIT, 0.3), machoire: 0.25, t}};
     const bascule = eOut(prog(t, Q.INJOUABLE + 0.02, 0.3)) * (1 - eInOut(prog(t, Q.INJOUABLE + 0.6, 0.45)));
     const w = (t - Q.INJOUABLE) * 900;
@@ -372,11 +377,11 @@ const SceneTrou: React.FC<{t: number}> = ({t}) => {
       {/* le trou géant (la lueur dorée du jeton éclaire son bord droit) */}
       <Trou x={(BORD_G + bordDroit(t)) / 2} y={0} rx={(bordDroit(t) - BORD_G) / 2} t={t} ouvert={ouvert} chaud={chaud} plonge={plongee(t)} />
       <Effondrement x0={BORD_G} x1={ZFIS} y={0} u={u} />
-      {u < 0 ? <Fissure x0={-45} x1={ZFIS} y={0} p={fiss} /> : null}
+      {u < 0 ? <Fissure x0={X_ARRET + 26} x1={ZFIS} y={0} p={fiss} /> : null}
       {/* pendant la fissure : de petits éclats sautent le long du sol (le grondement) */}
       {fiss > 0 && u < 0 ? Array.from({length: 10}).map((_, k) => {
-        const xk = lerp(-40, ZFIS, k / 9);
-        if ((xk + 45) / (ZFIS + 45) > fiss) return null;
+        const xk = lerp(X_ARRET + 30, ZFIS, k / 9);
+        if ((xk - X_ARRET - 26) / (ZFIS - X_ARRET - 26) > fiss) return null;
         const h = Math.abs(Math.sin(t * 40 + k * 2.1)) * 9;
         return <rect key={k} x={xk} y={-6 - h} width={5} height={4} fill="#F2F2F2" opacity={0.8} transform={`rotate(${30 * k} ${xk} ${-6 - h})`} />;
       }) : null}
@@ -628,7 +633,7 @@ const VoileSousTitres: React.FC<{cam: CamState}> = ({cam}) => (
 );
 
 // ── LA SCÈNE COMPLÈTE ──
-const Scene = (t: number, cam: CamState) => {
+const Scene = (t: number, cam: CamState, v: 'A' | 'B' = 'A') => {
   const h = heros(t);
   const dessinerHeros = () => (
     <Bonhomme x={h.x} y={h.y} s={PS} pose={h.pose} flip={h.flip} lean={h.lean} nod={h.nod} gold={h.gold} bob={h.bob} id="heros" expr={h.expr ?? {t}} doigts={h.doigts ?? 0} />
@@ -636,7 +641,7 @@ const Scene = (t: number, cam: CamState) => {
   const lag = win(t, Q.AUCUNE - 0.06, Q.AUCUNE + 0.14, 0.02, 0.02);
   return (
     <g>
-      <FondParallaxe cam={cam} t={t} ondes={ONDES} />
+      <FondParallaxe cam={cam} t={t} ondes={v === 'B' ? ONDES_B : ONDES} vibre={v === 'B' ? vibreB(t) : 0} />
       {/* arrière-plan : la scène du concert au loin */}
       <Calque cam={cam} k={1}>
         <SceneAutreCote t={t} />
@@ -658,8 +663,10 @@ const Scene = (t: number, cam: CamState) => {
       <SceneFinEvent t={t} />
       <SceneCadeau t={t} />
       <SceneFoule t={t} />
+      {v === 'B' ? <TraitsVitesse t={t} /> : null}
       {/* le bonhomme (il clignote quand le « lag » le renvoie au bord) */}
       <g opacity={lag > 0.01 && Math.sin(t * 90) > 0 ? 0.35 : 1}>{dessinerHeros()}</g>
+      {v === 'B' ? <Coeur t={t} /> : null}
       {/* la poussière sous ses pas pendant la course */}
       {t > T_COURSE + 0.05 && t < T_ARRIVE + 0.45 ? Array.from({length: 14}).map((_, n) => {
         const tk = (Math.ceil(((T_COURSE + 0.05) * 10.5) / Math.PI) + n) * (Math.PI / 10.5);
@@ -683,6 +690,13 @@ const Scene = (t: number, cam: CamState) => {
         }) : null}
       </Calque>
       <VoileSousTitres cam={cam} />
+      {v === 'B' ? (
+        <g>
+          {/* « SCANDALE » : l'onde de choc au trait (double) */}
+          <Ring t={t} t0={I_SCANDALE} x={J0X} y={J0Y} r0={50} r1={330} d={0.45} color="#FFFFFF" w={2.2} />
+          <Ring t={t} t0={I_SCANDALE + 0.07} x={J0X} y={J0Y} r0={40} r1={420} d={0.55} color="#FFFFFF" w={1.3} />
+        </g>
+      ) : null}
       {/* les impacts */}
       <Ring t={t} t0={0.02} x={JX} y={JY} r0={90} r1={700} d={0.8} color={C.goldHi} w={8} />
       <Burst t={t} t0={I_SCANDALE} x={JX} y={JY} r={260} n={18} color="#FF7A7A" />
@@ -732,6 +746,96 @@ const SECOUSSES: Secousse[] = [
   [Q.CAPITAINE, 5], [Q.MIKU, 14], [Q.AUCUN1, 4], [Q.AUCUN2, 4], [Q.AUCUN3, 5], [Q.QUE, 11], [Q.VRAIS, 14], [Q.TOUTE, 6], [Q.VOUS1, 8], [Q.CUL, 9], [Q.MENTAL2, 13],
 ];
 
+// ── 6 bis. LE HOOK « B » (directives visuelles de Fabian du 06/12) ─────────────
+// Un plan toutes les 0,5 à 0,9 s (jamais plus de 1,5 s), gros plans, contre-plongées, sujets à 40–70 % de l'écran.
+const CLES_B: Cle[] = [
+  // image 0 : très gros plan sur le jeton (70 % de la largeur), il tourne et brille ; on s'approche lentement
+  // (le PNG du jeton n'est jamais affiché plus grand que sa taille d'origine : boîte 168 × zoom ≤ 1232 px, même pendant le « slam » d'entrée)
+  {t: 0, x: J0X, y: J0Y - 34, z: 5.4, r: -1.5},
+  {t: I_SCANDALE - 0.1, x: J0X, y: J0Y - 30, z: 6.3, r: -0.5, e: lin},
+  // « SCANDALE » : les rubans s'abattent en croix → coup de zoom + secousse violente, puis on recule pour voir la croix
+  {t: I_SCANDALE, x: J0X, y: J0Y - 34, z: 7.1, r: 3.0, e: EASE_WHIP},
+  {t: I_SCANDALE + 0.16, x: J0X, y: J0Y - 36, z: 6.8, r: 2.0, e: lin},
+  {t: Q.DERNIER - 0.24, x: J0X - 10, y: J0Y - 60, z: 2.3, r: -1.0},
+  // « le dernier jour » : dézoom rapide en contre-plongée : le long sol blanc, le jeton au loin, le bonhomme entre dans le cadre
+  {t: Q.DERNIER + 0.02, x: -390, y: -760, z: 0.65, r: -4.0, e: EASE_WHIP},
+  {t: Q.DERNIER + 0.34, x: -350, y: -740, z: 0.72, r: -3.5, e: lin},
+  // travelling de côté sur le coureur (traits de vitesse)
+  {t: Q.DERNIER + 0.48, x: (t) => xCoureur(t) + 40, y: -200, z: 2.8, r: 1.0, e: EASE_WHIP},
+  {t: Q.BOOST - 0.22, x: (t) => xCoureur(t) + 30, y: -200, z: 3.0, r: 0.5, e: lin},
+  // « le boost » : fouet vers le jeton, en contre-plongée ; « ×10 » : coup de zoom sur le badge, qu'on garde à l'écran
+  {t: Q.BOOST + 0.02, x: J0X, y: -380, z: 2.4, r: -3.0, e: EASE_WHIP},
+  {t: Q.X10 - 0.04, x: J0X, y: -385, z: 2.55, r: -2.0, e: lin},
+  {t: Q.X10 + 0.06, x: J0X, y: -420, z: 3.2, r: 1.5, e: EASE_WHIP},
+  {t: Q.X10 + 0.4, x: J0X - 10, y: -425, z: 3.0, r: 1.0, e: lin},
+  // il arrive : gros plan sur sa main tendue, à un doigt des rubans ; son cœur bat
+  {t: Q.X10 + 0.54, x: -40, y: -190, z: 2.6, r: -1.0, e: EASE_WHIP},
+  {t: T_ARRIVE + 0.08, x: -10, y: -160, z: 3.4, r: 0},
+  {t: Q.INJOUABLE - 0.5, x: -5, y: -165, z: 3.8, r: 0.6, e: lin},
+  // la pause : gros plan sur son pied, la fissure part vers le jeton ; on la suit (le sol gronde)
+  {t: Q.INJOUABLE - 0.4, x: -30, y: -30, z: 4.0, r: -2.0, e: EASE_WHIP},
+  {t: Q.INJOUABLE - 0.03, x: 20, y: -30, z: 3.9, r: -0.8, e: lin},
+  // « INJOUABLE » : le sol s'effondre ; ralenti, plongée dans le trou (anneaux qui tournent, débris)
+  {t: Q.INJOUABLE + 0.06, x: 190, y: 120, z: 1.7, r: 4.0, e: EASE_WHIP},
+  {t: Q.INJOUABLE + 0.5, x: 240, y: 150, z: 2.3, r: 7.0, e: lin},
+  // il bascule au bord, bras qui moulinent, et se rattrape ; puis le trou géant, le jeton au loin, inaccessible
+  {t: Q.INJOUABLE + 0.62, x: (t) => teteHeros(t).x + 20, y: (t) => teteHeros(t).y + 40, z: 3.4, r: -2.0, e: EASE_WHIP},
+  {t: Q.INJOUABLE + 0.95, x: (t) => teteHeros(t).x + 30, y: (t) => teteHeros(t).y + 30, z: 3.1, r: -0.5, e: lin},
+  {t: T_FIN_HOOK, x: 290, y: -330, z: 0.98, r: 0, e: EASE_MOVE},
+];
+// le sol gronde : la caméra tremble de plus en plus jusqu'à l'effondrement
+const trembleB = (t: number) => (t < Q.INJOUABLE ? 3.5 * prog(t, Q.INJOUABLE - 0.45, 0.45) ** 1.5 : 3.5 * (1 - prog(t, Q.INJOUABLE, 0.25)));
+const camHookB = camCles(CLES_B, trembleB);
+const cameraB = (t: number): CamState => (t < T_FIN_HOOK ? camHookB(t) : camBase(t));
+// la grille vibre derrière le jeton au début, puis tremble avec le grondement
+const vibreB = (t: number) => (t < I_SCANDALE + 0.4 ? 3 : 0) + 5 * win(t, Q.INJOUABLE - 0.45, Q.INJOUABLE + 0.15, 0.45, 0.1);
+
+// les traits de vitesse : il court, l'air file derrière lui (des traits qui partent de son dos, qui vibrent et filent)
+const TraitsVitesse: React.FC<{t: number}> = ({t}) => {
+  const f = win(t, T_COURSE + 0.25, T_ARRIVE - 0.15, 0.15, 0.15);
+  if (f <= 0.01) return null;
+  const x = xCoureur(t);
+  return (
+    <g opacity={f}>
+      {Array.from({length: 10}).map((_, k) => {
+        const ph = (t * 3.2 + rnd(k + 70)) % 1;                 // chaque trait file vers l'arrière puis renaît
+        const y = -215 + 190 * rnd(k + 71);
+        const L = (90 + 170 * rnd(k + 72)) * (0.7 + 0.3 * Math.abs(Math.sin(t * 23 + k)));
+        const x0 = x - 38 - 22 * rnd(k + 74) - 150 * ph;
+        return <path key={k} d={`M${x0} ${y} H${x0 - L}`} stroke="#F2F2F2" strokeWidth={3 + 3 * rnd(k + 73)} strokeLinecap="round" opacity={0.85 * (1 - ph) * (0.6 + 0.4 * Math.sin(t * 31 + k * 1.7))} />;
+      })}
+    </g>
+  );
+};
+
+// son cœur bat : un petit cercle rouge qui pulse sur sa poitrine (calé sur les battements du son : boum-boum, boum-boum)
+const BATTEMENTS = [Q.INJOUABLE - 1.0, Q.INJOUABLE - 0.78, Q.INJOUABLE - 0.48, Q.INJOUABLE - 0.26];
+const Coeur: React.FC<{t: number}> = ({t}) => {
+  const f = win(t, T_ARRIVE - 0.05, Q.INJOUABLE + 0.05, 0.1, 0.08);
+  if (f <= 0.01) return null;
+  const h = heros(t);
+  const a = (((h.pose.lean ?? 0) + (h.lean ?? 0)) * Math.PI) / 180;
+  const lx = 7, ly = -98; // la poitrine (repère du bonhomme)
+  const px = h.x + PS * (lx * Math.cos(a) - (ly + 20) * Math.sin(a)), py = h.y + PS * (-20 + lx * Math.sin(a) + (ly + 20) * Math.cos(a));
+  const coup = BATTEMENTS.reduce((m, tb) => Math.max(m, t >= tb ? Math.exp(-(t - tb) / 0.09) : 0), 0);
+  return (
+    <g opacity={f}>
+      <circle cx={px} cy={py} r={10 + 22 * coup} fill="none" stroke="#FF5A5A" strokeWidth={2.5} opacity={coup * 0.8} />
+      <circle cx={px} cy={py} r={7.5 * (1 + 0.55 * coup)} fill="#FF5A5A" stroke="#FFFFFF" strokeWidth={1.6} filter={fx('glowS')} />
+    </g>
+  );
+};
+
+const ONDES_B: Onde[] = [
+  {t0: 0.02, x: J0X, y: J0Y, col: C.goldHi, force: 0.7},
+  {t0: I_SCANDALE, x: J0X, y: J0Y, col: '#FF7A7A', force: 1, saute: true},
+  {t0: Q.X10, x: J0X, y: J0Y - 185, col: C.goldHi, force: 0.8},
+  {t0: Q.INJOUABLE, x: 45, y: 0, col: '#FFFFFF', force: 1, saute: true},
+  ...ONDES.slice(4),
+];
+const FLASHS_B: Flash[] = [{t0: I_SCANDALE, x: J0X, y: J0Y, force: 0.6}, {t0: Q.INJOUABLE, x: HX, y: 0, force: 0.35, rayon: 900}, ...FLASHS.slice(2)];
+const SECOUSSES_B: Secousse[] = [[0.02, 6], [I_SCANDALE, 26], [I_SCANDALE + 0.09, 10], [Q.INJOUABLE, 18], ...SECOUSSES.slice(3)];
+
 // ── 7. LA VIDÉO ─────────────────────────────────────────────────────────────
 // La bannière du HUD : « > JETON PIRATE », puis elle s'efface et tape « > CURSEUR MENTAL » au moment du CTA
 const banniere = (t: number) => {
@@ -746,6 +850,22 @@ export const Video_Scandale: React.FC = () => {
   return (
     <AbsoluteFill>
       <Cadre blocs={BLOCS} duree={DUREE} camera={camera} scene={Scene} flashs={FLASHS} voiles={VOILES} secousses={SECOUSSES} nom="scandale" />
+      <Hud t={t} serie={banniere(t)} etiquette="5 DÉC" bosses={[Q.H1920]} />
+    </AbsoluteFill>
+  );
+};
+
+// La version B du hook (directives visuelles du 06/12) : même monde, autre caméra et effets du hook
+const ECRAN: CamState = {x: 540, y: 960, z: 1, rot: 0}; // pour dessiner directement en pixels d'écran
+export const Video_ScandaleB: React.FC = () => {
+  const t = useCurrentFrame() / FPS;
+  return (
+    <AbsoluteFill>
+      <Cadre blocs={BLOCS} duree={DUREE} camera={cameraB} scene={(tt, cam) => Scene(tt, cam, 'B')} flashs={FLASHS_B} voiles={VOILES} secousses={SECOUSSES_B} nom="scandale" />
+      {/* « INJOUABLE » : le mot claque en rouge, façon terminal, et reste à l'écran (au-dessus de la caméra : toujours net) */}
+      <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{position: 'absolute', inset: 0}}>
+        <MotTerminal cam={ECRAN} t={t} t0={Q.INJOUABLE} t1={Q.INJOUABLE + 1.1} txt="INJOUABLE" y={1420} />
+      </svg>
       <Hud t={t} serie={banniere(t)} etiquette="5 DÉC" bosses={[Q.H1920]} />
     </AbsoluteFill>
   );

@@ -153,7 +153,10 @@ def nombre(s):
         return False
 
 # ── lecture de bruitages.txt et placement ─────────────────────────────────────
-chemin = os.path.join(dossier_code(nom), 'bruitages.txt')
+# facultatif : --plan <fichier> (un autre plan de bruitages, ex. une variante) et --sortie <fichier.wav>
+chemin = sys.argv[sys.argv.index('--plan') + 1] if '--plan' in sys.argv else os.path.join(dossier_code(nom), 'bruitages.txt')
+if not os.path.isabs(chemin):
+    chemin = os.path.join(RACINE, chemin)
 if not os.path.exists(chemin):
     sys.exit(f'❌ Je ne trouve pas src/videos/{nom}/bruitages.txt (la liste des sons à placer).')
 bus = np.zeros((int((DUREE + 2) * SR), 2), np.float32)
@@ -200,10 +203,12 @@ bus = bus[:int(DUREE * SR)]
 pic = np.abs(bus).max()
 if pic > 0.98:
     bus *= 0.98 / pic
-sortie = os.path.join(dossier_medias(nom), 'bruitages.wav')
+sortie = sys.argv[sys.argv.index('--sortie') + 1] if '--sortie' in sys.argv else os.path.join(dossier_medias(nom), 'bruitages.wav')
+if not os.path.isabs(sortie):
+    sortie = os.path.join(RACINE, sortie)
 ecrire_wav(sortie, bus)
 journal.sort()
 for t, s, v in journal:
     print(f'  {t:6.2f} s  {s:<14} {v:+.0f} dB')
-print(f'✅ {len(journal)} sons placés → medias/{nom}/bruitages.wav')
+print(f'✅ {len(journal)} sons placés → {os.path.relpath(sortie, RACINE)}')
 print(f'👉 Étape suivante :  npm run mix -- {nom}')

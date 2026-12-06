@@ -235,6 +235,9 @@ Un seul flash à la fois, le plus fort, avec un rayon de 250 à 900 px. Filtre �
 **Synthtopia Pt. 28** (`ttk_jeton.mp3`)
 - C'est la signature de la chaîne : toujours livrer une version Synthtopia. Si Fabian envoie un autre MP3, livrer les deux.
 - Repères dans le morceau : drop 1 à 5,124 s, drop 2 à 47,94 s, coupure à 42,5 s. Le drop 1 tombe sur « FOIS DIX ».
+  - Mesuré à 2 ms près le 06/12 : le coup de grosse caisse du drop 1 attaque à **5,138 s**, celui du drop 2 à **47,953 s**.
+  - Structure : intro douce 1,3 → 5,0 s ; partie énergique 5,1 → 42 s ; cassure 42,5 → 43,5 s ; partie douce 44,5 → 47,9 s ; partie énergique 47,9 → 85,7 s (les deux moitiés se ressemblent, décalées de 42,8 s). Volume de la partie énergique : −14,4 LUFS.
+- **Placement mesuré dans r7 (vidéo 29 d'origine)**, par corrélation avec le fichier : la vidéo démarre à la seconde 4,35 du morceau (drop à 0,77 s, sur le 1er mot fort) ; cassure presque muette à 18–19 s puis relance sur le drop à 20,45 s ; raccord à 36 s ; cassure à 67,5–71,5 s puis montée et drop à 73,1 s. Niveau de la musique ≈ −9 dB sous le fichier d'origine.
 - Vidéo 29 v2 : Synthtopia en musique principale ; compteur 100 → 10 000 ; un vrai compteur à la fin.
 
 **Autres MP3** : Killer Instinct (slowed) pour les v31-v32, crash.log (sped up) pour la v33, S0N6F0RMYD34TH pour la v35.
@@ -243,7 +246,16 @@ Un seul flash à la fois, le plus fort, avec un rayon de 250 à 900 px. Filtre �
 
 **Mix de la vidéo d'origine** : niveau de base de la musique, petites montées sur les mots forts, creux automatiques sous la voix, limiteur. Valeurs de la v33 : niveau 0,3 pour Synthtopia, creux visés à 9 dB, plancher 0,25, limiteur 0,74.
 
-⏸️ **Correction du son du 05/12 (musique fixe, sans pompage) :** mise de côté par défaut, comme tout ce qui date du 05/12. À réactiver seulement si Fabian le demande.
+✅ **Musique à niveau fixe (demandée par Fabian le 06/12/2026, à appliquer désormais)** : « la musique monte et descend sans arrêt, je veux le contraire ».
+- Aucun ducking ni sidechain, aucun compresseur ni limiteur sur la musique, aucune automation sauf les accents ci-dessous.
+- Volume fixe et présent : environ 6 dB sous la voix, le même du début à la fin. La voix reste claire grâce à SA compression (3:1).
+- Sur chaque mot crié : bosse de +2 dB sur la musique pile sur l'impact (la syllabe forte), retour immédiat, + un slam.
+- Drops : avant chaque grande séquence, coupure de 0,3 à 0,5 s (silence ou petit souffle), puis relance sur le drop du morceau pile sur l'attaque du mot fort.
+- Un seul passage calme (le noir), puis remontée jusqu'au drop maximal.
+- Les pistes sont additionnées sans normalisation ; `loudnorm` une seule fois sur le mix final (−14 LUFS, −1 dBTP), en mode linéaire.
+- Avant d'envoyer : la courbe de la musique seule sur toute la durée doit être plate, sauf les bosses, les relances de drop et le creux du noir.
+- Outil : `npm run mix-fixe -- <nom>` (plan dans `src/videos/<nom>/musique_fixe.txt`) ; il écrit le mix, les pistes séparées et la courbe de contrôle.
+- L'ancien mix du kit (`npm run mix`, creux automatiques sous la voix) n'est plus utilisé pour la série.
 
 ## 11. Bruitages
 

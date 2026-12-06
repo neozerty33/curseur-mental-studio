@@ -132,7 +132,9 @@ voix = np.pad(voix, (0, N - len(voix)))
 voix = np.stack([voix, voix], 1)
 
 # ── les bruitages (faits par « npm run bruitages ») ──────────────────────────
-pb = os.path.join(med, 'bruitages.wav')
+pb = option('--bruitages', os.path.join(med, 'bruitages.wav'))   # facultatif : une autre piste de bruitages (ex. une variante)
+if not os.path.isabs(pb):
+    pb = os.path.join(RACINE, pb)
 bruit = np.zeros((N, 2), np.float32)
 if os.path.exists(pb):
     b_ = f32(pb, 2)[int(T0 * SR):int(T0 * SR) + N]; bruit[:len(b_)] = b_
