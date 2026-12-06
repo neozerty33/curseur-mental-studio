@@ -49,7 +49,7 @@ Le détail et les mesures sont dans `docs/LISTE_decisions_et_assets.md`, section
    - Outil : `npm run aligner -- <nom>` (alignement forcé lettre par lettre, modèle wav2vec2 français), puis recopier les débuts (moins 0,046 s) dans `corrections.txt`. Validé le 06/12 contre une mesure à la main, phonème par phonème : écart ≤ 0,07 s.
 7. **Caméra calée au 1/60 s.** Un fouet ou un coup de zoom 0,05 s trop tôt se voit.
 
-**Son** (demandé par Fabian le 06/12/2026 ; détail dans la section 10 de la liste)
+**Son** (demandé par Fabian le 06/12/2026, validé sur la vidéo « scandale » publiée le jour même ; détail dans la section 10 de la liste)
 8. **Musique à niveau fixe**, environ 6 dB sous la voix, du début à la fin : jamais de ducking, de sidechain, de compresseur ni de limiteur sur la musique.
    - Seuls changements : +2 dB pile sur chaque mot crié (avec un slam), une coupure de 0,3 à 0,5 s puis la relance sur le drop pile sur le mot fort, et un seul passage calme.
    - Voix compressée à 3:1. `loudnorm` une seule fois sur le mix final (−14 LUFS, −1 dBTP), mode linéaire. Outil : `npm run mix-fixe -- <nom>`.

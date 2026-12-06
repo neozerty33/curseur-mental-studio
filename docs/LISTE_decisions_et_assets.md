@@ -366,6 +366,8 @@ Fabian a validé le hook 0–22 s le 06/12 (« ok je valide, note bien toutes le
 
 ## 15. Vidéo « C'est un SCANDALE ! » (06/12/2026)
 
+✅ **Publiée par Fabian le 06/12/2026** : « content du rendu ». Méthode, rythme, son et outils de cette vidéo = la base des prochaines.
+
 - Hook choisi par Fabian : la version A (0 → 6,3 s), avec le son corrigé. Consigne : « que tout soit net » → flou de mouvement des fouets réduit (`flou={0.25}` sur le Cadre).
 - Code en modules : `monde.ts` (ancres, repères, caméra à clés), `hub.tsx` (sol, trou, jeton, bonhomme du hook), `Video.tsx` (le hook + la vidéo), `suite.tsx` (les 8 sections de la suite, d'après les DIRECTIVES VISUELLES de Fabian).
 - Sous-titres : 244 débuts de mots calés par `npm run aligner` (Whisper était 0,1 à 0,5 s en avance).
