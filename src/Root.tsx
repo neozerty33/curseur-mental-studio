@@ -9,6 +9,7 @@ import {FPS, HAUTEUR, LARGEUR} from './theme';
 import {DUREE as DUREE_EXEMPLE, VideoExemple} from './videos/exemple/Video';
 import {Catalogue, DUREE_CATALOGUE} from './videos/catalogue/Catalogue';
 import {DUREE as DUREE_V29, Video29} from './videos/v29/Video';
+import {DUREE as DUREE_VIDEO_SCANDALE, Video_Scandale} from './videos/scandale/Video';
 // ↑ IMPORTS (npm run nouvelle ajoute ici)
 
 export const Racine: React.FC = () => (
@@ -16,6 +17,7 @@ export const Racine: React.FC = () => (
     <Composition id="exemple" component={VideoExemple} durationInFrames={Math.round(DUREE_EXEMPLE * FPS)} fps={FPS} width={LARGEUR} height={HAUTEUR} />
     <Composition id="catalogue" component={Catalogue} durationInFrames={Math.round(DUREE_CATALOGUE * FPS)} fps={FPS} width={LARGEUR} height={HAUTEUR} />
     <Composition id="v29" component={Video29} durationInFrames={Math.round(DUREE_V29 * FPS)} fps={FPS} width={LARGEUR} height={HAUTEUR} />
+    <Composition id="scandale" component={Video_Scandale} durationInFrames={Math.round(DUREE_VIDEO_SCANDALE * FPS)} fps={FPS} width={LARGEUR} height={HAUTEUR} />
     {/* ↑ VIDÉOS (npm run nouvelle ajoute ici) */}
   </>
 );

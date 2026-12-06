@@ -17,6 +17,7 @@
 #   --sans-resserrer     garde les silences tels quels
 #   --serre              resserre plus fort (vidéo très rythmée)
 #   --modele small       Whisper plus léger (ordinateur lent ; un peu moins précis). Défaut : medium
+#   --garder 4.82 …      garde intacts les blancs qui contiennent ces instants (secondes du fichier d'origine) : les pauses voulues
 # ═══════════════════════════════════════════════════════════════════════════
 import glob, json, os, sys
 import numpy as np
@@ -49,7 +50,17 @@ parle = np.where(e >= seuil)[0]
 if len(parle) == 0:
     sys.exit('❌ La voix semble vide (que du silence). Vérifie ton fichier.')
 # début et fin : on garde 0,05 s avant le premier mot et 0,4 s après le dernier
-a = a[max(0, parle[0] * hop - int(0.05 * sr)): min(len(a), parle[-1] * hop + hop + int(0.4 * sr))]
+debut_coupe = max(0, parle[0] * hop - int(0.05 * sr))
+a = a[debut_coupe: min(len(a), parle[-1] * hop + hop + int(0.4 * sr))]
+# --garder 4.82 [12.5 …] : les blancs qui contiennent ces instants (en secondes, dans le fichier d'origine) restent intacts
+# (une pause VOULUE, avant une révélation ou une punchline, ne se resserre pas)
+garder = []
+if '--garder' in sys.argv:
+    for v in sys.argv[sys.argv.index('--garder') + 1:]:
+        try:
+            garder.append(float(v))
+        except ValueError:
+            break
 avant = len(a) / sr
 if '--sans-resserrer' not in sys.argv:
     serre = '--serre' in sys.argv
@@ -66,7 +77,8 @@ if '--sans-resserrer' not in sys.argv:
             s, t = k * hop, j * hop
             d = (t - s) / sr
             garde = garde_long if d >= 0.45 else garde_moyen if d >= 0.25 else garde_court if d >= 0.12 else None
-            if s > 0 and t < len(a) - hop and garde is not None and d - garde >= 0.02:
+            protege = any(s <= g * sr - debut_coupe <= t for g in garder)
+            if s > 0 and t < len(a) - hop and garde is not None and d - garde >= 0.02 and not protege:
                 m, demi = (s + t) // 2, int((t - s) / 2) - int(garde * sr / 2)
                 coupes.append((m - demi, m + demi))
             k = j

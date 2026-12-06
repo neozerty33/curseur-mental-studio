@@ -1,0 +1,4 @@
+// LA MUSIQUE (facultative) : pose ton fichier dans medias/scandale/musique.mp3
+// drop = 0 ton            // le mot où tombe le moment fort de la musique (bloc + mot)
+// drop_musique = 12.4     // la seconde du fichier musique où se trouve ce moment fort
+volume = 0.27

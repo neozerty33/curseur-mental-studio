@@ -1,0 +1,2 @@
+// vérifié le 06/12 : réécoute par Whisper depuis l'attaque ; seul ce mot était en retard
+13 0 26.25
