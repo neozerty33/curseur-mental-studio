@@ -7,7 +7,7 @@ ETAPE="${1:-etape}"
 SLUG=$(printf '%s' "$ETAPE" | iconv -f utf-8 -t ascii//TRANSLIT 2>/dev/null | tr -cs 'A-Za-z0-9' '-' | sed 's/^-//; s/-$//' | tr 'A-Z' 'a-z')
 mkdir -p sauvegardes
 NOM="sauvegardes/$(date +%Y-%m-%d_%H%M)_${SLUG:-etape}.tgz"
-tar --exclude=./node_modules --exclude=./sauvegardes --exclude=./out --exclude=./.git \
+tar --exclude=./node_modules --exclude=./sauvegardes --exclude=./out --exclude=./.git --exclude=./public/ecoute \
     --exclude='./medias/*/*.wav' --exclude='./medias/*/*.mp3' --exclude='./medias/*/*.mp4' --exclude='./medias/*/*.mov' \
     --exclude='./medias/*/f*' --exclude='./medias/*/*.jpg' --exclude='./docs/*.pdf' \
     -czf "$NOM" .
