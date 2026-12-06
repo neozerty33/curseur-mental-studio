@@ -16,7 +16,7 @@
 #   • une ligne qui commence par // est un commentaire.
 #
 #  Les sons : tous les fichiers du dossier sons/ (CC0, BigSoundBank), plus des sons fabriqués ici :
-#   boom, montee, blip, ping, ding, erreur, tic, battement
+#   boom, montee, blip, ping, ding, erreur, tic, battement, grondement (monte et finit sur le mot), craquement, pas
 #  Raccourcis : « pop » (choisit pop_1…pop_4 à tour de rôle), « piece » (piece_1 / piece_2), « whoosh » (= whoosh_fouet).
 #  Calage automatique : les whoosh tombent avec leur « souffle » le plus fort SUR le mot ;
 #  « aspiration » et « montee » se TERMINENT sur le mot ; tous les autres COMMENCENT sur le mot.
@@ -78,9 +78,35 @@ def synth(nom_son, duree=None):
         a = _note(70, 45, 0.18, dec=0.06)
         x = np.zeros(int(0.5 * SR), np.float32); x[:len(a)] += a; x[int(0.22 * SR):int(0.22 * SR) + len(a)] += a * 0.7
         return x
+    if nom_son == 'grondement':  # un grondement de terre qui MONTE (se termine sur le mot) : souffle grave + basse qui vibre
+        d = duree or 1.0
+        t = _t(d); n = rng.standard_normal(len(t)).astype(np.float32)
+        for k in (40, 40, 40):  # bruit brun très grave (trois passes de lissage)
+            n = np.convolve(n, np.ones(k) / k, 'same')
+        n /= np.abs(n).max() + 1e-9
+        b = np.sin(2 * np.pi * np.cumsum(np.geomspace(38, 55, len(t))) / SR) * (0.6 + 0.4 * np.sin(2 * np.pi * 7 * t))
+        x = (0.8 * n + 0.5 * b) * (t / d) ** 1.6
+        x[-int(0.01 * SR):] *= np.linspace(1, 0, int(0.01 * SR))
+        return x.astype(np.float32)
+    if nom_son == 'craquement':  # le sol qui craque : un claquement sec + une queue de petits éclats
+        d = 0.7
+        x = np.zeros(int(d * SR), np.float32)
+        c = rng.standard_normal(int(0.012 * SR)).astype(np.float32) * np.exp(-np.arange(int(0.012 * SR)) / SR / 0.003)
+        x[:len(c)] += c
+        for k in range(26):  # les éclats, de plus en plus espacés et faibles
+            i = int((0.012 + 0.6 * (k / 26) ** 1.7) * SR); L = int(0.004 * SR)
+            e = rng.standard_normal(L).astype(np.float32) * np.exp(-np.arange(L) / SR / 0.0012) * 0.55 * (1 - k / 30)
+            x[i:i + L] += e
+        x += _note(140, 60, d, dec=0.12) * 0.35  # le corps grave du craquement
+        return x / (np.abs(x).max() + 1e-9) * 0.9
+    if nom_son == 'pas':  # un pas de course (petit choc sourd)
+        x = _note(150, 70, 0.07, dec=0.018) * 0.8
+        b = rng.standard_normal(int(0.02 * SR)).astype(np.float32) * np.exp(-np.arange(int(0.02 * SR)) / SR / 0.004) * 0.25
+        x[:len(b)] += np.convolve(b, np.ones(8) / 8, 'same')
+        return x
     return None
 
-SYNTH = ['boom', 'montee', 'blip', 'ping', 'ding', 'erreur', 'tic', 'battement']
+SYNTH = ['boom', 'montee', 'blip', 'ping', 'ding', 'erreur', 'tic', 'battement', 'grondement', 'craquement', 'pas']
 FICHIERS = {os.path.splitext(os.path.basename(f))[0]: f for f in glob.glob(os.path.join(RACINE, 'sons', '*.wav'))}
 _cache, _tour = {}, {'pop': 0, 'piece': 0}
 
@@ -151,14 +177,14 @@ for num, ligne in enumerate(open(chemin, encoding='utf-8'), 1):
         sys.exit(f"❌ Ligne {num} de bruitages.txt mal écrite : « {ligne} ».\n   Modèle :  0 demain -0.05 boom -8")
     t += dec
     vrai, a = charger(son, duree)
-    if duree and vrai != 'montee':
+    if duree and vrai not in ('montee', 'grondement'):
         a = a[:int(duree * SR)]
         f = min(len(a), int(0.05 * SR)); a[-f:] *= np.linspace(1, 0, f)[:, None]
     if vrai.startswith('whoosh'):  # le souffle le plus fort pile sur le mot
         hop = 480
         e = [np.sqrt((a[i:i + hop] ** 2).mean()) for i in range(0, max(1, len(a) - hop), hop)]
         debut = t - int(np.argmax(e)) * hop / SR
-    elif vrai in ('aspiration', 'montee'):  # se termine sur le mot
+    elif vrai in ('aspiration', 'montee', 'grondement'):  # se termine sur le mot
         debut = t - len(a) / SR
     else:
         debut = t

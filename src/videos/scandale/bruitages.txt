@@ -1,3 +1,37 @@
 // LES BRUITAGES : une ligne = un son (mode d'emploi en haut de atelier/bruitages.py)
 // bloc  mot   décalage  son   volume
-0       ton             pop   -18
+// Les mots criés : un « slam » (impact grave + coup) pile sur la syllabe forte (« s-CAN-dale » : +0,18 s).
+
+// ── HOOK (0 → 6,5 s) ──
+@0.02          impact_grave    -2
+0 scandale 0.14  whoosh_fouet  -14
+0 scandale 0.14  impact_grave   +2
+0 scandale 0.21  coup           -3
+1 dernier -0.05  whoosh_elan   -16
+@1.496        pas            -19
+@1.795        pas            -19
+@2.094        pas            -19
+@2.394        pas            -19
+@2.693        pas            -19
+@2.992        pas            -19
+@3.291        pas            -19
+@3.590        pas            -19
+@3.890        pas            -19
+1 boost -0.21    whoosh_court  -16
+1 10             pop            -2
+1 10 0.03        etincelles    -14
+1 10 0.51        whoosh_doux   -18
+// il tend la main : son cœur bat, le sol gronde et craque jusqu'à « INJOUABLE »
+1 injouable -1.0 battement      -4
+1 injouable -0.48 battement    -3
+1 injouable      grondement    -3   0.95
+1 injouable -0.42 craquement   -18
+1 injouable -0.2 craquement    -14
+// « INJOUABLE » : le sol s'effondre (craquement sec + slam + boom), la musique repart sur son drop
+1 injouable      craquement      0
+1 injouable      impact_grave   +2
+1 injouable      boom           -5
+1 injouable 0.07 whoosh_fouet  -16
+1 injouable 0.67 whoosh_court  -18
+2 bug -0.05      pop           -12
+2 bug            erreur         -3

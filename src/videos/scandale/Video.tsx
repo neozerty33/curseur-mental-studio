@@ -59,6 +59,9 @@ const Q = {
   COMM2: a(43, 'commentaire'), LIKE: a(43, 'like'), PROCHAINE: a(43, 'prochaine'),
   NOUVEL: a(44, 'nouvel'), ENERGIE: a(45, 'energie'), MENTAL2: a(46, 'mental'),
 };
+// l'impact des mots criés = l'attaque de la syllabe forte (mesurée sur la voix), là où tombent slam, coup de zoom et bosse de musique
+const I_SCANDALE = Q.SCANDALE + 0.18; // « s-CAN-dale » : le « CAN » éclate à 0,88 s
+
 // l'image du concert « pâle copie » (fichier envoyé par Fabian) ; vide = silhouette grise en attendant
 const IMG_TRAVIS = '';
 // la bannière du HUD passe à « > CURSEUR MENTAL » au moment du CTA
@@ -162,7 +165,7 @@ const camBase = creerCamera({x: JX, y: JY, z: 2.4}, SEGS, DUREE);
 type Cle = {t: number; x: number | ((t: number) => number); y: number | ((t: number) => number); z: number; r: number; e?: (p: number) => number};
 const lin = (p: number) => p;
 const val = (f: number | ((t: number) => number), t: number) => (typeof f === 'function' ? f(t) : f);
-const T_FIN_HOOK = 5.92;
+const T_FIN_HOOK = Q.INJOUABLE + 1.19;
 const xCoureur = (t: number) => courbe(t, COURSE);
 const teteHeros = (t: number) => {
   const h = heros(t);
@@ -172,32 +175,32 @@ const teteHeros = (t: number) => {
 const CLES: Cle[] = [
   // le jeton qui remplit presque l'écran (contre-plongée), on s'approche
   {t: 0, x: J0X, y: J0Y, z: 5.0, r: -2.5},
-  {t: Q.SCANDALE - 0.07, x: J0X + 2, y: J0Y - 2, z: 5.35, r: -0.8, e: lin},
+  {t: I_SCANDALE - 0.07, x: J0X + 2, y: J0Y - 2, z: 5.35, r: -0.8, e: lin},
   // « SCANDALE » : coup de zoom, les rubans s'abattent, puis on recule pour voir la croix
-  {t: Q.SCANDALE - 0.01, x: J0X + 2, y: J0Y - 5, z: 6.0, r: 2.5, e: EASE_WHIP},
-  {t: Q.SCANDALE + 0.19, x: J0X + 2, y: J0Y - 5, z: 5.7, r: 2.0, e: lin},
-  {t: 1.28, x: J0X - 10, y: J0Y - 50, z: 2.5, r: -1.0},
+  {t: I_SCANDALE - 0.01, x: J0X + 2, y: J0Y - 5, z: 6.0, r: 2.5, e: EASE_WHIP},
+  {t: I_SCANDALE + 0.19, x: J0X + 2, y: J0Y - 5, z: 5.7, r: 2.0, e: lin},
+  {t: Q.DERNIER - 0.39, x: J0X - 10, y: J0Y - 50, z: 2.5, r: -1.0},
   // « le dernier jour » : fouet vers le bonhomme qui court (on le suit), on se rapproche de son visage
-  {t: 1.62, x: (t) => xCoureur(t) + 150, y: -175, z: 2.6, r: 1.5, e: EASE_WHIP},
-  {t: 2.3, x: (t) => xCoureur(t) + 60, y: -205, z: 3.6, r: 0.5, e: lin},
+  {t: Q.DERNIER - 0.05, x: (t) => xCoureur(t) + 150, y: -175, z: 2.6, r: 1.5, e: EASE_WHIP},
+  {t: Q.DERNIER + 0.63, x: (t) => xCoureur(t) + 60, y: -205, z: 3.6, r: 0.5, e: lin},
   // « le boost » : contre-plongée sur le jeton, immense ; « ×10 » : coup de zoom sur l'étiquette
-  {t: 2.62, x: J0X + 40, y: -150, z: 2.0, r: -2.0, e: EASE_WHIP},
+  {t: Q.BOOST - 0.21, x: J0X + 40, y: -150, z: 2.0, r: -2.0, e: EASE_WHIP},
   {t: Q.X10 - 0.05, x: J0X + 30, y: -170, z: 2.2, r: -1.2, e: lin},
   {t: Q.X10 + 0.07, x: J0X, y: J0Y - 175, z: 3.4, r: 1.5, e: EASE_WHIP},
-  {t: 3.42, x: J0X - 15, y: J0Y - 140, z: 3.0, r: 1.0, e: lin},
+  {t: Q.X10 + 0.31, x: J0X - 15, y: J0Y - 140, z: 3.0, r: 1.0, e: lin},
   // il arrive ; gros plan sur sa main tendue vers le jeton
-  {t: 3.62, x: 40, y: -230, z: 1.5, r: -0.5, e: EASE_WHIP},
-  {t: 3.8, x: 110, y: -205, z: 2.6, r: 0},
-  {t: 4.2, x: 118, y: -208, z: 2.8, r: 0.8, e: lin},
+  {t: Q.X10 + 0.51, x: 40, y: -230, z: 1.5, r: -0.5, e: EASE_WHIP},
+  {t: Q.X10 + 0.69, x: 110, y: -205, z: 2.6, r: 0},
+  {t: Q.INJOUABLE - 0.53, x: 118, y: -208, z: 2.8, r: 0.8, e: lin},
   // la pause : gros plan sur son pied, la fissure part
-  {t: 4.32, x: 75, y: 5, z: 3.3, r: -1.5, e: EASE_WHIP},
+  {t: Q.INJOUABLE - 0.41, x: 75, y: 5, z: 3.3, r: -1.5, e: EASE_WHIP},
   {t: Q.INJOUABLE - 0.03, x: 85, y: 8, z: 3.6, r: -0.5, e: lin},
   // « INJOUABLE » : plongée sur le trou (ralenti)
   {t: Q.INJOUABLE + 0.07, x: 200, y: 110, z: 1.6, r: 3.0, e: EASE_WHIP},
-  {t: 5.28, x: 215, y: 100, z: 1.7, r: 1.5, e: lin},
+  {t: Q.INJOUABLE + 0.55, x: 215, y: 100, z: 1.7, r: 1.5, e: lin},
   // gros plan sur son visage au bord (choqué, sueur), puis on recule : le trou géant, le jeton au loin
-  {t: 5.4, x: (t) => teteHeros(t).x + 10, y: (t) => teteHeros(t).y, z: 4.2, r: -1.0, e: EASE_WHIP},
-  {t: 5.64, x: (t) => teteHeros(t).x + 15, y: (t) => teteHeros(t).y - 5, z: 3.9, r: -0.5, e: lin},
+  {t: Q.INJOUABLE + 0.67, x: (t) => teteHeros(t).x + 10, y: (t) => teteHeros(t).y, z: 4.2, r: -1.0, e: EASE_WHIP},
+  {t: Q.INJOUABLE + 0.91, x: (t) => teteHeros(t).x + 15, y: (t) => teteHeros(t).y - 5, z: 3.9, r: -0.5, e: lin},
   {t: T_FIN_HOOK, x: 290, y: -330, z: 0.98, r: 0, e: EASE_MOVE},
 ];
 const camHook = (t: number): CamState => {
@@ -210,13 +213,14 @@ const camHook = (t: number): CamState => {
   return {x: lerp(val(A.x, t), val(B.x, t), e) + (Math.sin(t * 1.3) * 6) / z, y: lerp(val(A.y, t), val(B.y, t), e) + (Math.cos(t * 1.1) * 4) / z, z, rot: lerp(A.r, B.r, e) + Math.sin(t * 0.9) * 0.4};
 };
 // la plongée : le trou s'arrondit quand la caméra plonge dessus
-const plongee = (t: number) => win(t, Q.INJOUABLE, 5.33, 0.12, 0.12);
+const plongee = (t: number) => win(t, Q.INJOUABLE, Q.INJOUABLE + 0.6, 0.12, 0.12);
 const camera = (t: number): CamState => (t < T_FIN_HOOK ? camHook(t) : camBase(t));
 
 // ── 4. LE BONHOMME (toi) : où il est, ce qu'il fait ─────────────────────────
 type Etat = {x: number; y: number; pose: PoseSet; flip?: boolean; lean?: number; nod?: number; gold?: number; bob?: number; op?: number; expr?: Expr; doigts?: number};
-const T_ARRIVE = Q.ET + 0.05;                 // il arrive au bord, main tendue
-const COURSE: [number, number][] = [[1.25, -1250], [T_ARRIVE, -70]];
+const T_ARRIVE = Q.X10 + 0.65;                // il arrive au bord, main tendue
+const T_COURSE = Q.DERNIER - 0.42;            // il entre dans le cadre en courant
+const COURSE: [number, number][] = [[T_COURSE, -1250], [T_ARRIVE, -70]];
 const SAUT0 = Q.TROUVAIT - 0.25;             // le saut (rattrapé par le « lag »)
 const ASSIS = Q.DEGOUTE - 0.2;               // il s'assoit au bord, les jambes dans le vide
 const PONT0 = Q.CROIRE - 0.2, PONT1 = Q.SECONDE + 0.1; // il court au-dessus du vide (les blocs d'or se posent)
@@ -330,8 +334,8 @@ const LeJeton: React.FC<{t: number}> = ({t}) => {
   const pale = prog(t, Q.AUCUN3, 0.3);
   const op = (1 - 0.6 * pale) * (1 - disparait) * (1 - win(t, Q.FINAL - 0.4, Q.SERVEURS2 - 0.5, 0.2, 0.3));
   if (op <= 0.01) return null;
-  const r1 = t > Q.SCANDALE - 0.04 ? 1 + 0.9 * (1 - eOut(prog(t, Q.SCANDALE - 0.04, 0.13))) : 0;
-  const r2 = t > Q.SCANDALE + 0.03 ? 1 + 0.9 * (1 - eOut(prog(t, Q.SCANDALE + 0.03, 0.13))) : 0;
+  const r1 = t > I_SCANDALE - 0.04 ? 1 + 0.9 * (1 - eOut(prog(t, I_SCANDALE - 0.04, 0.13))) : 0;
+  const r2 = t > I_SCANDALE + 0.03 ? 1 + 0.9 * (1 - eOut(prog(t, I_SCANDALE + 0.03, 0.13))) : 0;
   const {x: jx, y: jy} = jetonPos(t);
   return (
     <g opacity={op}>
@@ -342,9 +346,9 @@ const LeJeton: React.FC<{t: number}> = ({t}) => {
         const mx = jx + (rnd(k + 42) - 0.5) * 640 + 18 * Math.sin(t * 0.8 + k), my = jy + 260 - 560 * ph;
         return <circle key={k} cx={mx} cy={my} r={1.6 + 2.2 * rnd(k + 43)} fill="#FFF4D6" opacity={(1 - eteint) * 0.7 * Math.sin(Math.PI * ph) * (0.6 + 0.4 * Math.sin(t * 5 + k))} />;
       })}
-      <JetonTourne t={t} x={jx} y={jy} taille={0.42 * slam} lum={1.7 + bosse(t, Q.SCANDALE, 0.4, 0.2) - 0.7 * eteint} eteint={eteint} />
-      <Ruban x={jx} y={jy} ang={28 + 1.6 * Math.sin(t * 2.1) + 14 * (1 - eOut(prog(t, Q.SCANDALE - 0.04, 0.13)))} L={560} s={r1} gris={eteint} />
-      <Ruban x={jx} y={jy} ang={-28 + 1.6 * Math.sin(t * 2.4 + 1) - 14 * (1 - eOut(prog(t, Q.SCANDALE + 0.03, 0.13)))} L={560} s={r2} gris={eteint} />
+      <JetonTourne t={t} x={jx} y={jy} taille={0.42 * slam} lum={1.7 + bosse(t, I_SCANDALE, 0.4, 0.2) - 0.7 * eteint} eteint={eteint} />
+      <Ruban x={jx} y={jy} ang={28 + 1.6 * Math.sin(t * 2.1) + 14 * (1 - eOut(prog(t, I_SCANDALE - 0.04, 0.13)))} L={560} s={r1} gris={eteint} />
+      <Ruban x={jx} y={jy} ang={-28 + 1.6 * Math.sin(t * 2.4 + 1) - 14 * (1 - eOut(prog(t, I_SCANDALE + 0.03, 0.13)))} L={560} s={r2} gris={eteint} />
       <GoldTag x={jx} y={jy - 185} t="×10" size={48} s={pop(t, Q.X10 - 0.05, 0.35) * (1 - eteint)} />
     </g>
   );
@@ -353,7 +357,7 @@ const LeJeton: React.FC<{t: number}> = ({t}) => {
 // Le décor principal : le sol, le trou (après l'effondrement), la fissure, l'autre côté, la falaise
 const SceneTrou: React.FC<{t: number}> = ({t}) => {
   const ouvert = trouOuvert(t);
-  const fiss = eInOut(prog(t, 4.3, Q.INJOUABLE - 4.3));
+  const fiss = eInOut(prog(t, Q.INJOUABLE - 0.43, 0.43)); // la fissure part pendant la pause
   const u = uEffondrement(t);
   const chaud = 1 - 0.8 * eInOut(prog(t, Q.JETON1, 1.1)) * (1 - prog(t, Q.VRAIS, 0.5));
   return (
@@ -657,8 +661,8 @@ const Scene = (t: number, cam: CamState) => {
       {/* le bonhomme (il clignote quand le « lag » le renvoie au bord) */}
       <g opacity={lag > 0.01 && Math.sin(t * 90) > 0 ? 0.35 : 1}>{dessinerHeros()}</g>
       {/* la poussière sous ses pas pendant la course */}
-      {t > 1.3 && t < T_ARRIVE + 0.45 ? Array.from({length: 12}).map((_, n) => {
-        const tk = (Math.ceil((1.3 * 10.5) / Math.PI) + n) * (Math.PI / 10.5);
+      {t > T_COURSE + 0.05 && t < T_ARRIVE + 0.45 ? Array.from({length: 14}).map((_, n) => {
+        const tk = (Math.ceil(((T_COURSE + 0.05) * 10.5) / Math.PI) + n) * (Math.PI / 10.5);
         const d = t - tk;
         if (tk > T_ARRIVE || d < 0 || d > 0.45) return null;
         const fx0 = xCoureur(tk) - 6, q = d / 0.45;
@@ -671,7 +675,7 @@ const Scene = (t: number, cam: CamState) => {
       {SceneNoir(t, cam, dessinerHeros)}
       {/* premier plan : de gros morceaux de sol qui tombent devant la caméra pendant l'effondrement */}
       <Calque cam={cam} k={1.8}>
-        {t > Q.INJOUABLE && t < 5.36 ? [0, 1, 2].map((k) => {
+        {t > Q.INJOUABLE && t < Q.INJOUABLE + 0.63 ? [0, 1, 2].map((k) => {
           const u = Math.max(0, uEffondrement(t) - 0.05 * k);
           const x = [10, 230, 420][k], y = -330 + 3800 * u * u + 50 * k;
           const w = [150, 110, 180][k], hh = [62, 48, 70][k];
@@ -681,8 +685,8 @@ const Scene = (t: number, cam: CamState) => {
       <VoileSousTitres cam={cam} />
       {/* les impacts */}
       <Ring t={t} t0={0.02} x={JX} y={JY} r0={90} r1={700} d={0.8} color={C.goldHi} w={8} />
-      <Burst t={t} t0={Q.SCANDALE} x={JX} y={JY} r={260} n={18} color="#FF7A7A" />
-      <Ring t={t} t0={Q.SCANDALE} x={JX} y={JY} r0={120} r1={900} d={0.8} color="#FF5A5A" w={8} />
+      <Burst t={t} t0={I_SCANDALE} x={JX} y={JY} r={260} n={18} color="#FF7A7A" />
+      <Ring t={t} t0={I_SCANDALE} x={JX} y={JY} r0={120} r1={900} d={0.8} color="#FF5A5A" w={8} />
       <Ring t={t} t0={Q.RIEN} x={-30} y={-120} r0={60} r1={500} color="#8A8A8A" w={5} />
       <Eclatement x={130} y={-660} t={t} t0={Q.MIKU} s={1.4} />
       <Ring t={t} t0={Q.MIKU} x={130} y={-660} r0={120} r1={900} d={0.8} color="#FF5A5A" w={8} />
@@ -701,7 +705,7 @@ const Scene = (t: number, cam: CamState) => {
 // les points de la grille réagissent aux impacts (une onde de points plus brillants part du choc)
 const ONDES: Onde[] = [
   {t0: 0.02, x: J0X, y: J0Y, col: C.goldHi, force: 0.7},
-  {t0: Q.SCANDALE, x: J0X, y: J0Y, col: '#FF7A7A', force: 1},
+  {t0: I_SCANDALE, x: J0X, y: J0Y, col: '#FF7A7A', force: 1},
   {t0: Q.X10, x: J0X, y: J0Y - 185, col: C.goldHi, force: 0.8},
   {t0: Q.INJOUABLE, x: 45, y: 0, col: '#FFFFFF', force: 1},
   {t0: Q.MIKU, x: 130, y: -660, col: '#FF7A7A'},
@@ -711,7 +715,7 @@ const ONDES: Onde[] = [
   {t0: Q.MENTAL2, x: SQUAD_X(Q.MENTAL2) + 150, y: -200, force: 1},
 ];
 const FLASHS: Flash[] = [
-  {t0: Q.SCANDALE, x: JX, y: JY, force: 0.45},
+  {t0: I_SCANDALE, x: JX, y: JY, force: 0.45},
   {t0: Q.INJOUABLE, x: HX, y: 0, force: 0.25, rayon: 900},
   {t0: Q.MIKU, x: 130, y: -660, force: 0.4},
   {t0: Q.QUE, x: 520, y: -120, force: 0.4},
@@ -719,12 +723,12 @@ const FLASHS: Flash[] = [
   {t0: Q.MENTAL2, x: SQUAD_X(Q.MENTAL2) + 150, y: -200, force: 0.55, rayon: 1100},
 ];
 const VOILES: Voile[] = [
-  {t0: Q.SCANDALE, couleur: 'or', force: 0.18},
+  {t0: I_SCANDALE, couleur: 'or', force: 0.18},
   {t0: Q.VRAIS, couleur: 'or', force: 0.4},
   {t0: Q.MENTAL2, couleur: 'or', force: 0.35},
 ];
 const SECOUSSES: Secousse[] = [
-  [0.02, 6], [Q.SCANDALE, 14], [Q.INJOUABLE, 15], [Q.CONNEXION + 0.35, 5], [Q.AUCUNE, 6], [Q.TOUTLEMONDE, 6], [Q.H1920, 6], [Q.RIEN, 8],
+  [0.02, 6], [I_SCANDALE, 14], [Q.INJOUABLE, 15], [Q.CONNEXION + 0.35, 5], [Q.AUCUNE, 6], [Q.TOUTLEMONDE, 6], [Q.H1920, 6], [Q.RIEN, 8],
   [Q.CAPITAINE, 5], [Q.MIKU, 14], [Q.AUCUN1, 4], [Q.AUCUN2, 4], [Q.AUCUN3, 5], [Q.QUE, 11], [Q.VRAIS, 14], [Q.TOUTE, 6], [Q.VOUS1, 8], [Q.CUL, 9], [Q.MENTAL2, 13],
 ];
 

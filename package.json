@@ -11,6 +11,7 @@
     "sous-titres": "node --env-file-if-exists=.env atelier/py.mjs sous_titres.py",
     "bruitages": "node --env-file-if-exists=.env atelier/py.mjs bruitages.py",
     "mix": "node --env-file-if-exists=.env atelier/py.mjs mix.py",
+    "mix-fixe": "node --env-file-if-exists=.env atelier/py.mjs mix_fixe.py",
     "rendu": "node --env-file-if-exists=.env atelier/rendu.mjs",
     "export": "node atelier/export.mjs",
     "verifier": "node --env-file-if-exists=.env atelier/py.mjs verifier.py",
