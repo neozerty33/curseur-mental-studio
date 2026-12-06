@@ -1,0 +1,115 @@
+# CMD: cd /tmp/claude-0/-home-user/8aac651c-03b7-5939-8910-9efa6d484116/scratchpad/video; wc -l rm/parts42/*; cat tools/assemble_v33.py; grep -n "∞\|Infinity\|INF\|Orbit" rm/parts42/*.tsx | head -20
+    15 rm/parts42/a_head.tsx
+    31 rm/parts42/a_q.tsx
+    75 rm/parts42/b_world.tsx
+    52 rm/parts42/c_cam.tsx
+   210 rm/parts42/e_props.tsx
+   156 rm/parts42/e_props17.tsx
+   178 rm/parts42/e_props18.tsx
+   185 rm/parts42/e_props19.tsx
+   144 rm/parts42/e_props20.tsx
+   105 rm/parts42/e_props21.tsx
+   370 rm/parts42/e_props22.tsx
+   354 rm/parts42/e_props23.tsx
+   284 rm/parts42/e_props24.tsx
+   262 rm/parts42/e_props25.tsx
+   378 rm/parts42/e_props26.tsx
+   116 rm/parts42/e_props27.tsx
+   199 rm/parts42/e_props28.tsx
+   611 rm/parts42/e_props29.tsx
+   137 rm/parts42/e_props30.tsx
+   682 rm/parts42/e_scenes33.tsx
+   236 rm/parts42/e_world1.tsx
+    97 rm/parts42/h_main.tsx
+  4877 total
+import os, re
+os.chdir('/tmp/claude-0/-home-user/8aac651c-03b7-5939-8910-9efa6d484116/scratchpad/video/rm')
+L = open('src/Dix.tsx').read().split('\n')
+def rng(a, b): return '\n'.join(L[a-1:b]) + '\n'
+part = lambda n: open('parts42/' + n).read() + '\n'
+assert L[13].startswith('const C =') and L[45].startswith('// ═') and L[57] == '};'
+assert L[383].startswith('const holdPose') and L[421].startswith('// ═════════════ Lumière')
+assert L[448].startswith('// ═════════════ Texte') and L[558].startswith('// ═════════════ Éléments graphiques')
+assert L[607].startswith('const Lambo') and L[1486].startswith('const Defs') and L[1550].startswith('// ═════════════ Lumière en espace')
+assert L[1668].startswith('const useFonts')
+cam = rng(384, 421).replace('DUR4', 'DUR19')
+light = rng(422, 448).replace('const FLASH1 = Q.DIXK1 - 0.02;\n', '').replace('const FLASH2 = Q.ARRIVES - 0.02;\n', '')
+text = rng(449, 558).replace('DUR4', 'DUR19')
+# vidéo 19 : « …pas encore » → « SIR OSCAR II » s'enchaînent sans pause dans la voix : le bloc d'avant part plus vite (HOLD_OVR / FADE_OVR dans a_q.tsx)
+for a_, b_ in [('w.push({s, e: Math.max(nxt, last + MIN_HOLD)});', 'w.push({s, e: Math.max(nxt, last + (HOLD_OVR[k] ?? MIN_HOLD))});'),
+               ('const xo = eInOut(prog(t, end - 0.25, 0.25));', 'const xd = FADE_OVR[k] ?? 0.25;\n      const xo = eInOut(prog(t, end - xd, xd));')]:
+    assert text.count(a_) == 1, a_
+    text = text.replace(a_, b_)
+a = "style={{position: 'absolute', top: 262, left: 24, right: 24,"
+assert a in text; text = text.replace(a, "style={{position: 'absolute', top: 272, left: 110, width: 750,")
+a = 'Math.min(1, 950 / lineW(line))'
+assert a in text; text = text.replace(a, 'Math.min(1, 730 / lineW(line))')
+LT = rng(1551, 1607)
+for a_, b_ in [("const blur = (1 - e) * (tk.k === 's' ? 12 : 16);", "const blur = 0; // vidéo 16 : apparition nette (glissé + échelle), plus de flou"),
+               ("filter: xo > 0.01 ? `blur(${xo * 10}px)` : undefined, ", ""),
+               ("textShadow: `0 0 ${26 + 30 * pul}px rgba(233,199,123,${0.6 + 0.35 * pul}), ${TSHADOW}`", "textShadow: `0 0 ${8 + 16 * pul}px rgba(233,199,123,${0.45 + 0.35 * pul}), ${TSHADOW}`"),
+               ("textShadow: `0 0 ${26 + 36 * (1 - e)}px rgba(255,255,255,${0.35 + 0.4 * (1 - e)}), ${TSHADOW}`", "textShadow: `0 0 ${8 + 22 * (1 - e)}px rgba(255,255,255,${0.22 + 0.4 * (1 - e)}), ${TSHADOW}`"),
+               ("boxShadow: `0 0 ${22 + 50 * pul}px rgba(233,199,123,${0.55 + 0.4 * pul})`", "boxShadow: `0 0 ${8 + 24 * pul}px rgba(233,199,123,${0.45 + 0.4 * pul})`"),
+               ("boxShadow: '0 0 12px rgba(233,199,123,0.8)'", "boxShadow: '0 0 6px rgba(233,199,123,0.7)'")]:
+    assert a_ in text, a_[:50]
+    text = text.replace(a_, b_)
+x = 'r={500} fill={`url(#spot${FID})`} opacity={0.16 + 0.08 * gp}'
+assert x in LT; LT = LT.replace(x, 'r={780} fill={`url(#spot${FID})`} opacity={0.3 + 0.08 * gp}')
+def extractor(path):
+    E = open(path).read().split('\n')
+    def ex(name):
+        i = next(k for k, l in enumerate(E) if l.startswith('const ' + name + ' ') or l.startswith('const ' + name + ':'))
+        j = i + 1
+        while j < len(E) and not (E[j].startswith('const ') or E[j].startswith('// ') or E[j].startswith('type ')):
+            j += 1
+        return '\n'.join(E[i:j]) + '\n'
+    return ex
+e11 = extractor('parts11/e_elems.tsx'); e12 = extractor('parts12/e_elems.tsx')
+lib = '// ═════════════ Bibliothèque (vidéos 3 et 4) ═════════════\n' + ''.join(e11(n) for n in ['Lab', 'legPts', 'RunFig']) + ''.join(e12(n) for n in ['mixHex', 'FillFig', 'TermBubble', 'GoldTag'])
+# vidéo 21 : la largeur des bulles tient compte de l'espacement des lettres (la bulle « …LA VOISINE ? » était trop étroite, le « ? » dépassait)
+a_ = 'const w = (t.length + 2) * size * 0.6 + size * 1.3, h = size * 1.95;'
+assert lib.count(a_) == 1, a_
+lib = lib.replace(a_, 'const w = (t.length + 2) * (size * 0.6 + 1) + size * 1.3, h = size * 1.95;')
+w1 = extractor('parts20/e_world1.tsx'); w2 = extractor('parts20/e_world2.tsx'); hk = extractor('parts20/e_hook.tsx')
+shared = '// ═════════════ Repris de la vidéo 12 ═════════════\n' + ''.join(w1(n) for n in ['CG', 'NeonChest', 'CardIcon', 'Spark', 'Pad', 'BusShape', 'Balloon', 'Dust']) + ''.join(w2(n) for n in ['Panel', 'AngerMark']) + ''.join(hk(n) for n in ['SPIN_BASE', 'PERJ', 'GlitchNoise', 'GlitchDefs', 'TOKEN_W', 'JetonFace', 'TokGlitch', 'WorldToken']) + extractor('parts20/e_world3.tsx')('Glider') + ''.join(extractor('parts21/e_world3.tsx.v13livre')(n) for n in ['FightFx'])
+# ── vidéo 13 : l'ambiance (fond noir, halo d'ambiance terne) reste celle de la v1 ; ce sont les ÉLÉMENTS qui ressortent :
+#    halos néon doublés, halo large ajouté à glowS, et un filtre « pop » posé sur la scène seule (h_main)
+defs = rng(1487, 1550)
+x = 'r={780} fill={`url(#spot${FID})`} opacity={0.3 + 0.08 * gp}'
+assert x in LT; LT = LT.replace(x, 'r={780} fill={`url(#spot${FID})`} opacity={0}')  # vidéo 16 : plus de halo d'ambiance (fond noir pur)
+a3 = '        <feMergeNode in="b2" />\n        <feMergeNode in="b1" />\n        <feMergeNode in="SourceGraphic" />'
+assert defs.count(a3) == 3; defs = defs.replace(a3, '        <feMergeNode in="b2" />\n        <feMergeNode in="b2" />\n        <feMergeNode in="b1" />\n        <feMergeNode in="SourceGraphic" />')
+k = defs.index('id={`glowS${FID}`}')
+a1 = '      <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="b1" />\n      <feMerge>\n        <feMergeNode in="b1" />\n        <feMergeNode in="SourceGraphic" />'
+j = defs.index(a1, k)
+defs = defs[:j] + '      <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="b1" />\n      <feGaussianBlur in="SourceGraphic" stdDeviation="14" result="b2" />\n      <feMerge>\n        <feMergeNode in="b2" />\n        <feMergeNode in="b1" />\n        <feMergeNode in="b1" />\n        <feMergeNode in="SourceGraphic" />' + defs[j + len(a1):]
+for a_, b_ in [('stdDeviation="4" result="b1"', 'stdDeviation="2" result="b1"'), ('stdDeviation="12" result="b2"', 'stdDeviation="6" result="b2"'),
+               ('stdDeviation="5" result="b1"', 'stdDeviation="2.5" result="b1"'), ('stdDeviation="18" result="b2"', 'stdDeviation="9" result="b2"'),
+               ('stdDeviation="36" result="b3"', 'stdDeviation="18" result="b3"'), ('stdDeviation="14" result="b2"', 'stdDeviation="7" result="b2"')]:
+    assert a_ in defs, a_
+    defs = defs.replace(a_, b_)
+out = part('a_head.tsx') + rng(14, 45) + rng(46, 58) + part('a_q.tsx') + part('b_world.tsx') + part('c_cam.tsx') + cam + light + text + rng(559, 607) + lib + shared + part('e_world1.tsx') + part('e_props.tsx') + part('e_props17.tsx') + part('e_props18.tsx') + part('e_props19.tsx') + part('e_props20.tsx') + part('e_props21.tsx') + part('e_props22.tsx') + part('e_props23.tsx') + part('e_props24.tsx') + part('e_props25.tsx') + part('e_props26.tsx') + part('e_props27.tsx') + part('e_props28.tsx') + part('e_props29.tsx') + part('e_props30.tsx') + part('e_scenes33.tsx') + defs + LT + rng(1669, 1681) + part('h_main.tsx')
+assert all(d not in out for d in ['DUR4', 'DUR5', 'DUR6', 'DUR7', 'DUR10', 'DUR11', 'DUR12', 'DUR13', 'DUR14', 'DUR15', 'DUR16', 'DUR20', 'FPS20', 'FRAMES20', 'DUR21', 'FPS21', 'FRAMES21', 'DUR22', 'FPS22', 'FRAMES22', 'DUR23', 'FPS23', 'FRAMES23', 'DUR24', 'FPS24', 'FRAMES24', 'DUR25', 'FRAMES25', 'FPS25', 'DUR26', 'FPS26', 'FRAMES26', 'DUR27', 'FPS27', 'FRAMES27', 'DUR28', 'FPS28', 'FRAMES28'])
+out = out.replace('DUR19', 'DUR29').replace('FRAMES19', 'FRAMES29').replace('FPS19', 'FPS29').replace('DUR28', 'DUR29')
+x_ = "whiteSpace: 'nowrap'};"
+assert out.count(x_) == 1, 'base'
+out = out.replace(x_, "whiteSpace: 'nowrap', WebkitTextStroke: '10px #050505', paintOrder: 'stroke fill'};")
+x_ = "textShadow: 'none'}}>{tk.core}"
+assert out.count(x_) == 1, 'cartouche'
+out = out.replace(x_, "textShadow: 'none', WebkitTextStroke: '0px transparent'}}>{tk.core}")
+open('src/Jeton33.tsx', 'w').write(out)
+R = open('src/Root.tsx').read()
+if 'Jeton33' not in R:
+    lines = R.split('\n'); li = max(k for k, l in enumerate(lines) if l.startswith('import '))
+    lines.insert(li + 1, "import {DuoVideo, FRAMES29 as FRAMES_V33, FPS29 as FPS_V33} from './Jeton33';")
+    R = '\n'.join(lines); j = R.rfind('<Composition'); j2 = R.find('/>', j) + 2
+    R = R[:j2] + '\n      <Composition id="Duo" component={DuoVideo} durationInFrames={FRAMES_V33} fps={FPS_V33} width={1080} height={1920} />' + R[j2:]
+    open('src/Root.tsx', 'w').write(R)
+print('Jeton33.tsx', len(out.split('\n')), 'lignes')
+rm/parts42/b_world.tsx:2:const ZH = 0;      // le jeton dans son ∞ (le hook ; la fin, même image : boucle) ; les bulles « ? »
+rm/parts42/b_world.tsx:5:const ZQ1 = 12500; // question 1 : nouveau jeu ? NON ; la mise à jour ; le key art INFINITE (ZQ1 + 1500)
+rm/parts42/b_world.tsx:45:const INF_S = 1.25;              // la taille du ∞ autour du jeton (1re et dernière image)
+rm/parts42/e_props27.tsx:2:// le symbole ∞ (fil rouge) : gold 0 = cosmique (violet / rose / bleu), 1 = doré ; une étincelle file le long de la boucle
+rm/parts42/e_props30.tsx:123:// la trace lumineuse du jeton qui dessine le ∞ (de u = 0 à u = p · 2π), doré / rose / bleu
+rm/parts42/e_scenes33.tsx:317:      {/* les 3 lumières qui orbitent sur le ∞ (or / rose / bleu), devant le jeton */}
+Shell cwd was reset to /home/user

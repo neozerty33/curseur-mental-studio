@@ -1,0 +1,272 @@
+# CMD: cd /tmp/claude-0/-home-user/8aac651c-03b7-5939-8910-9efa6d484116/scratchpad/video/rm/parts42; cat a_head.tsx a_q.tsx b_world.tsx c_cam.tsx h_main.tsx
+import React, {useEffect, useState} from 'react';
+import {AbsoluteFill, continueRender, delayRender, Easing, Img, staticFile, useCurrentFrame} from 'remotion';
+import {BLOCKS, Tok} from './lambo/words33';
+
+// ═════════════ « La méthode duo ×10 » — vidéo 33 (DA nette : fond noir + grille de points dorés, lueurs serrées, sous-titres sans flou) ═════════════
+const VO = 0.25; // la voix commence à 0,25 s
+const LAST_TOK = BLOCKS[BLOCKS.length - 1].flat().slice(-1)[0];
+const T_END = LAST_TOK.t + VO;
+export const FPS19 = 60;
+export const DUR19 = Math.round((T_END + 1.95) * 60) / 60;
+export const FRAMES19 = Math.round(DUR19 * FPS19);
+const BPM = 120;
+const PHASE = 0;
+const BEAT = 60 / BPM;
+const TOKIMG = 'jeton11.png';
+const atb = (bi: number, w: string, n = 1) => {
+  let c = 0;
+  for (const tk of FLAT) {
+    if (tk.bi === bi && norm(tk.core) === norm(w)) {
+      c++;
+      if (c === n) return tk.t + VO;
+    }
+  }
+  throw new Error('ancre introuvable : ' + w + ' (bloc ' + bi + ')');
+};
+export const Q = {
+  MEILLEURE0: atb(0, 'meilleure'), JETON0: atb(0, 'jeton'), HEURE0: atb(0, 'heure'), CELLE1: atb(1, 'celle'), BOOSTE1: atb(1, 'booste'), FOISDIX1: atb(1, 'foisdix'),
+  VERSION2: atb(2, 'version'), DUO2: atb(2, 'duo'), UN3: atb(3, '1'), MEILLEUR3: atb(3, 'meilleur'), POTE3: atb(3, 'pote'),
+  CELUI4: atb(4, 'celui'), PRESENT4: atb(4, 'present'), CELUI5: atb(5, 'celui'), JAMAIS5: atb(5, 'jamais'), GARS6: atb(6, 'garssur'),
+  DEUX7: atb(7, '2'), CHACUN7: atb(7, 'chacun'), ATTERRIT7: atb(7, 'atterrit'), ZONE7: atb(7, 'zone'), EXEMPLE8: atb(8, 'exemple'),
+  TOI9: atb(9, 'toi'), BAGGY9: atb(9, 'baggy'), POTE10: atb(10, 'ton'), LILUZI10: atb(10, 'liluzi'), RATISSEZ11: atb(11, 'vous'), TOUT11: atb(11, 'tout'),
+  TROIS12: atb(12, '3'), CLE12: atb(12, 'lacle'), ATTERRISSEZ13: atb(13, 'atterrissez'), CHRONO13: atb(13, 'chrono'), MIN13: atb(13, '4minutes'), MAX13: atb(13, 'max'),
+  SONNE14: atb(14, 'sonne'), QUITTEZ15: atb(15, 'quittez'), RELANCEZ15: atb(15, 'relancez'), JOUEZ16: atb(16, 'jouez'), BOUT16: atb(16, 'bout'),
+  SIXSEPT17: atb(17, '6ou7'), HEURES17: atb(17, '2heures'), CHRONO18: atb(18, 'chrono'), QUINZAINE18: atb(18, 'quinzaine'),
+  DEUXFOIS19: atb(19, 'deuxfois'), COFFRES19: atb(19, 'coffres'), PARCOURS20: atb(20, 'parcours'), N80: atb(20, '80'), PARTIE20: atb(20, 'partie'),
+  N15: atb(21, '15'), N1200: atb(22, '1200'), COFFRES22: atb(22, 'coffres'), HEURES22: atb(22, '2heures'),
+  BOOST23: atb(23, 'boost'), CHANCE23: atb(23, 'chance'), DOUZE23: atb(23, '12'), SORTIR23: atb(23, 'sortir'), SURS24: atb(24, 'surs'), NOOBS24: atb(24, 'noobs'),
+  JOUER25: atb(25, 'avousdejouer'), OUBLIE26: atb(26, 'noublie'), SI26: atb(26, 'si'), TROUVE26: atb(26, 'trouve'), TOUS27: atb(27, 'touslesdeux'),
+  SAMEDI28: atb(28, 'samedi'), H1720: atb(28, '17h20'), ENREGISTRE29: atb(29, 'enregistre'), ENVOIE29: atb(29, 'envoiela'), ENTRAINER29: atb(29, 'sentrainer'),
+  COMPTEUR30: atb(30, 'compteur'), TOURNE30: atb(30, 'tourne'),
+};
+const FREEZE_A = 1e9, FREEZE_B = 1e9;
+const frozenAt = (t: number) => (t >= FREEZE_A && t < FREEZE_B ? 1 : 0);
+const tw = (t: number) => (frozenAt(t) ? FREEZE_A : t);
+const HOLD_OVR: Record<number, number> = {};
+const FADE_OVR: Record<number, number> = {};
+// ═════════════ Le monde (vidéo 30 « FAQ Fortnite Infinite ») ═════════════
+const ZH = 0;      // le jeton dans son ∞ (le hook ; la fin, même image : boucle) ; les bulles « ? »
+const ZL = 4000;   // le casier de skins avec le « ? » rouge (le hook ; puis la question des skins)
+const ZJ = 8000;   // Jonesy en or : en silhouette floutée (le hook), puis révélé ; la plateforme violette
+const ZQ1 = 12500; // question 1 : nouveau jeu ? NON ; la mise à jour ; le key art INFINITE (ZQ1 + 1500)
+const ZQ2 = 17500; // question 2 : après l'event ? le chapitre 7 ; Infinite ; la coupure (ZQ2 + 1500)
+const ZR = 23000;  // les questions rapides : payant (ZR), le jeton (ZR + 1500), le boost (ZR + 3000), mon pote (ZR + 4500)
+const GR = -150;
+const VAULT = {x: ZH, y: -560};
+const COSMO = '#B57BFF', COSMO2 = '#FF6CB8', COSMO3 = '#5BC8FF';
+// (images de la vidéo 21 : gardé pour ImgFig / GoldImg)
+const IMG_AR: Record<string, number> = {'miku21.png': 212 / 488, 'teto21.png': 200 / 493, 'asap21.png': 311 / 419, 'car21.png': 474 / 333, 'oscar2.png': 973 / 1207};
+const TEAM4 = ['#FFE3A3', '#57E389', '#4DB5FF', '#FF6CB8'];   // toi (doré) + ta squad
+const BS = 0.92, PS = 1.3;
+type Node = {t: number; x: number; y: number; ease?: 'out' | 'io' | 'lin' | 'in'};
+const easeOf = (e: Node['ease'], p: number) => (e === 'out' ? eOut(p) : e === 'io' ? eInOut(p) : e === 'in' ? p * p * p : p);
+const posAt = (nodes: Node[], t: number) => {
+  if (t <= nodes[0].t) return {x: nodes[0].x, y: nodes[0].y};
+  for (let i = 1; i < nodes.length; i++) {
+    const a = nodes[i - 1], b = nodes[i];
+    if (t <= b.t) {
+      const p = easeOf(b.ease, clamp((t - a.t) / Math.max(1e-6, b.t - a.t)));
+      return {x: lerp(a.x, b.x, p), y: lerp(a.y, b.y, p)};
+    }
+  }
+  const z = nodes[nodes.length - 1];
+  return {x: z.x, y: z.y};
+};
+const RED = '#FF5A5A', RED2 = '#FF6A5A', GREY = '#8A8A8A';
+const STORM = '#9B5CFF';   // la tempête
+const TWITCH = '#9146FF';  // le violet du live
+const GTA_COL = '#4DB5FF', GTA_COL2 = '#FF6CB8';
+// ── le défilé de coffres (des semaines) : la caméra file de coffre en coffre
+const PAR_N = 10, PAR_DX = 470, PAR_Y = -520;
+const PAR_A = 0, PAR_B = 1;
+const parX = (t: number) => 0 * t;
+// ── les 10 clones (×10 ! ×10 !)
+// ── la tempête : le parcours de la flèche (vue du dessus), les coffres, les ❌
+const SPTS: [number, number][] = [[-330, 300], [-250, 30], [-20, 230], [190, 70], [60, -170], [300, -260]];
+const SARR = [1e9, 1e9, 1e9, 1e9, 1e9, 1e9];
+const SX = [1e9, 1e9, 1e9, 1e9, 1e9, 1e9];
+const GROUND29 = -330;   // le sol du « monde réel » (le jeton y tombe)
+
+const TOK0 = {x: ZH, y: -760};   // le jeton du hook et de la fin
+const INF_S = 1.25;              // la taille du ∞ autour du jeton (1re et dernière image)
+const QY = -1000;                // la hauteur des cartes « QUESTION »// ═════════════ Vidéo 31 « La méthode squad ×10 » : la map (vue du dessus) en grand décor ═════════════
+const MS31 = 2400 / 1800;                                  // 1 px de l'image = MS31 unités du monde
+const mp = (px: number, py: number) => ({x: (px - 900) * MS31, y: (py - 506.5) * MS31});
+const ISLE = mp(890, 500);                                 // le centre de l'île
+const SQ_COL = ['#FFD23F', '#3FA9FF'];   // toi (jaune), ton pote (bleu)
+const SQ_NAME = ['NORD', 'NORD-EST'];
+const ZONE_NAME = ['PLAGE DE BAGGY', "FORTERESSE DE LIL' UZI"];
+const STOPS = [41, 39];
+// les tracés (pixels de la map, d'après les parcours de référence), rééchantillonnés en STOPS points réguliers = les coffres
+const PATHS: [number, number][][] = [
+  [[826, 163], [818, 172], [814, 186], [826, 193], [842, 190], [846, 178], [838, 168], [850, 160], [858, 150], [857, 138], [864, 128], [870, 140], [866, 152], [872, 164], [868, 176], [873, 189]],
+  [[1135, 52], [1112, 62], [1098, 68], [1088, 60], [1078, 57], [1069, 65], [1061, 58], [1052, 64], [1049, 78], [1058, 90], [1050, 102], [1058, 113], [1072, 108], [1083, 113], [1094, 104], [1088, 92], [1078, 96], [1071, 84], [1083, 77], [1095, 86]],
+];
+const resample = (pts: [number, number][], n: number) => {
+  const c = [0];
+  for (let i = 1; i < pts.length; i++) c.push(c[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+  const L = c[c.length - 1], out: {x: number; y: number}[] = [];
+  for (let k = 0; k < n; k++) {
+    const d = (L * k) / (n - 1); let i = 1;
+    while (i < pts.length - 1 && c[i] < d) i++;
+    const q = (d - c[i - 1]) / Math.max(1e-6, c[i] - c[i - 1]);
+    out.push(mp(lerp(pts[i - 1][0], pts[i][0], q), lerp(pts[i - 1][1], pts[i][1], q)));
+  }
+  return out;
+};
+const TRACKS: {x: number; y: number}[][] = PATHS.map((p, k) => resample(p, STOPS[k]));
+const trackMid = (k: number) => {
+  const tr = TRACKS[k]; const xs = tr.map((p) => p.x), ys = tr.map((p) => p.y);
+  return {x: (Math.min(...xs) + Math.max(...xs)) / 2, y: (Math.min(...ys) + Math.max(...ys)) / 2};
+};
+// ═════════════ Caméra virtuelle (vidéo 31) : un drone au-dessus de la map ═════════════
+type Pose = {x: number; y: number; z: number};
+type Seg = {s: number; d: number; e: (p: number) => number; to: (t: number) => Pose; sub?: (t: number) => {x: number; y: number}; drift?: number; slide?: {x: number; y: number}; blend?: number};
+const P = (x: number, y: number, z: number) => () => ({x, y, z});
+const S = (x: number, y: number) => () => ({x, y});
+const Z_SKY = 0.62;   // tout là-haut : l'île entière (1re et dernière image)
+const CAM_START: Pose = {x: ISLE.x, y: ISLE.y, z: Z_SKY};
+const SUB_START = {x: ISLE.x, y: ISLE.y};
+const START_DRIFT = 0.02;
+// les fenêtres où chaque parcours se dessine (la caméra suit chaque joueur)
+const DRAW: [number, number][] = [[Q.TOI9 - 0.45, Q.POTE10 - 0.15], [Q.POTE10 - 0.15, Q.RATISSEZ11 - 0.1]];
+const STAR = {x: ISLE.x + 70, y: -320};   // le cadre qui montre le centre + les 2 zones (au nord)
+// qualité : la vue d'ensemble (l'île sur toute la largeur) est à z ≈ 0,68 → zoom maximum ×3 = 2,0 (jamais au-delà)
+const Z_MAX = 1.6;   // vérifié à 100 % : à ×3 (2,0) la map 1800 px est floue → ×2,35
+const Z_ZONE = Z_MAX / 1.04;   // la dérive (+4 %) ne dépasse jamais Z_MAX
+const FINDER = 1;   // c'est le pote (Lil' Uzi, bleu) qui trouve le jeton
+const SEGS: Seg[] = [
+  // ── le hook : la plongée depuis le ciel, à travers les nuages, jusqu'au centre de l'île ; FOIS DIX ; DUO
+  {s: 0.35, d: 2.3, e: EASE_MOVE, to: P(ISLE.x, ISLE.y, 1.5), drift: 0.06},
+  {s: Q.FOISDIX1 - 0.04, d: 0.14, e: EASE_WHIP, to: P(ISLE.x, ISLE.y + 20, 1.6), drift: 0},
+  {s: Q.FOISDIX1 + 0.25, d: 0.5, e: EASE_MOVE, to: P(ISLE.x, ISLE.y, 1.35), drift: 0.04},
+  {s: Q.DUO2 - 0.04, d: 0.14, e: EASE_WHIP, to: P(ISLE.x, ISLE.y - 10, 1.55), drift: 0},
+  {s: Q.DUO2 + 0.3, d: 0.5, e: EASE_MOVE, to: P(ISLE.x, ISLE.y + 40, 1.5), drift: 0.03},
+  // ── 1 : le duo au centre ; présent, jamais (le check, le poing contre poing) ; GARS SÛR
+  {s: Q.PRESENT4 - 0.04, d: 0.14, e: EASE_WHIP, to: P(ISLE.x - 20, ISLE.y + 30, 1.5), drift: 0.02},
+  {s: Q.JAMAIS5 - 0.04, d: 0.14, e: EASE_WHIP, to: P(ISLE.x + 20, ISLE.y + 30, 1.55), drift: 0.02},
+  {s: Q.GARS6 - 0.04, d: 0.14, e: EASE_WHIP, to: P(ISLE.x, ISLE.y + 10, 1.6), drift: 0},
+  {s: Q.GARS6 + 0.3, d: 0.4, e: EASE_MOVE, to: P(ISLE.x, ISLE.y, 1.45), drift: 0.02},
+  // ── 2 : ils jaillissent vers leurs zones (dézoom) ; la caméra suit chaque joueur ; TOUT
+  {s: Q.CHACUN7 - 0.1, d: 1.0, e: EASE_MOVE, to: P(STAR.x, STAR.y, 0.95), drift: 0.03},
+  ...DRAW.map(([a, b], k): Seg => ({s: a - 0.2, d: b - a + 0.1, blend: 0.34, e: EASE_WHIP, to: () => ({...trackMid(k), z: Z_ZONE}), drift: 0.04})),
+  {s: Q.RATISSEZ11 - 0.1, d: 0.6, e: EASE_MOVE, to: P(STAR.x, STAR.y, 0.98), drift: 0},
+  {s: Q.TOUT11 - 0.04, d: 0.14, e: EASE_WHIP, to: P(STAR.x, STAR.y, 1.12), drift: 0.03},
+  // ── 3 : la clé, le chrono, quitter / relancer
+  {s: Q.CLE12 - 0.04, d: 0.14, e: EASE_WHIP, to: P(STAR.x, STAR.y - 40, 1.2), drift: 0.05},
+  {s: Q.MAX13 - 0.04, d: 0.14, e: EASE_WHIP, to: P(STAR.x - 20, STAR.y - 30, 1.28), drift: 0.03},
+  {s: Q.SONNE14 - 0.04, d: 0.14, e: EASE_WHIP, to: P(STAR.x + 30, STAR.y, 1.35), drift: 0.03},
+  {s: Q.RELANCEZ15 + 0.3, d: 0.16, e: EASE_WHIP, to: P(STAR.x, STAR.y, 1.05), drift: 0.03},
+  // ── les parties, ×2 ; les chiffres ; 1 chance sur 12 ; les noobs (la caméra survole l'île)
+  {s: Q.JOUEZ16 - 0.3, d: 5.5, e: EASE_MOVE, to: P(ISLE.x - 260, ISLE.y - 150, 1.0), drift: 0.02},
+  {s: Q.DEUXFOIS19 - 0.04, d: 0.14, e: EASE_WHIP, to: P(ISLE.x - 260, ISLE.y - 150, 1.15), drift: 0},
+  {s: Q.DEUXFOIS19 + 0.25, d: 5.6, e: EASE_MOVE, to: P(ISLE.x + 280, ISLE.y + 160, 0.95), drift: 0.02},
+  {s: Q.N1200 - 0.04, d: 0.14, e: EASE_WHIP, to: P(ISLE.x + 280, ISLE.y + 160, 1.1), drift: 0},
+  {s: Q.N1200 + 0.25, d: 4.0, e: EASE_MOVE, to: P(ISLE.x, ISLE.y, 0.85), drift: 0.02},
+  {s: Q.NOOBS24 - 0.04, d: 0.14, e: EASE_WHIP, to: P(ISLE.x + 30, ISLE.y, 0.95), drift: 0.02},
+  {s: Q.JOUER25 - 0.04, d: 0.14, e: EASE_WHIP, to: P(ISLE.x, ISLE.y, 1.02), drift: 0.02},
+  // ── la règle du duo : zoom rapide sur la zone du pote (bleu) ; il trouve le jeton ; TOUS LES DEUX : la lumière remonte et repart
+  {s: Q.OUBLIE26 - 0.1, d: 0.45, e: EASE_WHIP, to: () => ({...TRACKS[FINDER][TRACKS[FINDER].length - 1], z: Z_ZONE}), drift: 0.04},
+  {s: Q.TOUS27 - 0.25, d: 0.6, e: EASE_MOVE, to: P(STAR.x, STAR.y + 60, 0.95), drift: 0},
+  // ── la fin : la caméra remonte lentement vers le ciel → la 1re image (boucle)
+  {s: Q.TOUS27 + 0.6, d: DUR19 - Q.TOUS27 - 1.1, e: EASE_SLOW, to: P(ISLE.x, ISLE.y, Z_SKY), drift: 0},
+];
+// ═════════════ Composition — vidéo 33 ═════════════
+const POP_CURVE = '0 0.22 0.58 0.82 0.95 1', POP_A = 0.85, POP_SAT = 1.25;
+const SHAKES = (): [number, number][] => [
+  [Q.MEILLEURE0, 8], [Q.FOISDIX1, 24], [Q.DUO2, 16], [Q.GARS6, 14], [Q.TOUT11, 16], [Q.CLE12, 16], [Q.MAX13, 8], [Q.SONNE14, 16], [Q.RELANCEZ15, 12],
+  [Q.DEUXFOIS19, 20], [Q.N1200, 22], [Q.NOOBS24, 12], [Q.JOUER25, 16], [Q.TROUVE26, 8], [Q.TOUS27, 20], [Q.H1720, 10], [Q.TOURNE30, 12],
+];
+export const DuoVideo: React.FC = () => {
+  useFonts();
+  const frame = useCurrentFrame();
+  FID = '-f' + frame;
+  const t = frame / FPS19;
+  const T = tw(t);
+  const cam = camAt(T);
+  const cam0 = camAt(Math.max(0, T - 1 / 60));
+  const vx = (cam.x - cam0.x) * cam.z, vy = (cam.y - cam0.y) * cam.z, vz = Math.abs(cam.z - cam0.z) * 900;
+  const bx = Math.min(10, Math.abs(vx) * 0.3 + vz * 0.2), by = Math.min(10, Math.abs(vy) * 0.3 + vz * 0.2);
+  const mb = false; // vidéo 33 : jamais de flou de mouvement sur la map (consigne qualité)
+  const GE = TRACKS[FINDER][TRACKS[FINDER].length - 1];
+  const cands = [
+    {f: flashAt(t, Q.FOISDIX1 - 0.04) * 0.6, x: ISLE.x, y: ISLE.y, t0: Q.FOISDIX1 - 0.04},
+    {f: flashAt(t, Q.DUO2 - 0.04) * 0.4, x: ISLE.x, y: ISLE.y, t0: Q.DUO2 - 0.04},
+    {f: flashAt(t, Q.GARS6 - 0.04) * 0.4, x: ISLE.x, y: ISLE.y - 40, t0: Q.GARS6 - 0.04},
+    {f: flashAt(t, Q.TOUT11 - 0.04) * 0.45, x: ISLE.x, y: ISLE.y, t0: Q.TOUT11 - 0.04},
+    {f: flashAt(t, Q.CLE12 - 0.04) * 0.45, x: cam.x, y: cam.y + 100 / cam.z, t0: Q.CLE12 - 0.04},
+    {f: flashAt(t, Q.DEUXFOIS19 - 0.04) * 0.5, x: cam.x, y: cam.y + 500 / cam.z, t0: Q.DEUXFOIS19 - 0.04},
+    {f: flashAt(t, Q.N1200 - 0.04) * 0.55, x: cam.x, y: cam.y + 60 / cam.z, t0: Q.N1200 - 0.04},
+    {f: flashAt(t, Q.JOUER25 - 0.04) * 0.4, x: cam.x, y: cam.y + 340 / cam.z, t0: Q.JOUER25 - 0.04},
+    {f: flashAt(t, Q.TROUVE26 - 0.04) * 0.4, x: GE.x, y: GE.y - 75, t0: Q.TROUVE26 - 0.04},
+    {f: flashAt(t, Q.TOUS27 - 0.04) * 0.55, x: ISLE.x, y: ISLE.y, t0: Q.TOUS27 - 0.04},
+    {f: flashAt(t, Q.H1720 - 0.04) * 0.35, x: cam.x, y: cam.y - 310 / cam.z, t0: Q.H1720 - 0.04},
+  ];
+  const best = cands.reduce((a, b) => (b.f > a.f ? b : a));
+  const flash = best.f;
+  const fp = toScreen(cam, best.x, best.y);
+  const fr = lerp(250, 900, eOut(prog(t, best.t0, 0.5)));
+  const gf = (t0: number, a: number) => (t > t0 - 0.04 ? a * Math.exp(-(t - t0 + 0.04) / 0.3) : 0);
+  const goldFlash = Math.max(gf(Q.FOISDIX1, 0.4), gf(Q.DUO2, 0.25), gf(Q.GARS6, 0.2), gf(Q.TOUT11, 0.25), gf(Q.CLE12, 0.25), gf(Q.DEUXFOIS19, 0.3), gf(Q.N1200, 0.4), gf(Q.JOUER25, 0.25), gf(Q.TOUS27, 0.4));
+  const redFlash = Math.max(gf(Q.SONNE14, 0.35), gf(Q.QUITTEZ15 + 0.1, 0.15), gf(Q.NOOBS24, 0.18));
+  const bright = 1 + 0.35 * flash;
+  let sh = 0;
+  for (const [t0, a] of SHAKES()) {
+    const d = t - t0;
+    if (d >= 0 && d < 0.35) sh += a * Math.exp(-d * 14) * Math.cos(d * 2 * Math.PI * 15);
+  }
+  // un voile en haut quand des éléments clairs passent sous les sous-titres
+  const topShade = 0.55;
+  // inclinaison drone : 7° au ciel (début = fin), un peu plus près du sol, respire doucement
+  const tilt = 7 + 3 * clamp((cam.z - 0.9) / 1.8) + 1.2 * Math.sin(T * 0.6) * Math.sin(Math.PI * clamp(T / DUR19));
+  return (
+    <AbsoluteFill style={{background: OCEAN, overflow: 'hidden'}}>
+      <GlitchDefs d={0} dt={3} />
+      <div style={{position: 'absolute', inset: 0, transform: Math.abs(sh) > 0.05 ? `translate(${sh * 0.5}px, ${sh}px)` : undefined}}>
+        <div style={{position: 'absolute', inset: 0, filter: `brightness(${bright.toFixed(3)})`}}>
+          <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{position: 'absolute', inset: 0, transformOrigin: '50% 60%', transform: `perspective(2200px) rotateX(${tilt.toFixed(3)}deg) scale(1.08)`}}>
+            <Defs sumBlur={0} />
+            <defs>
+              <filter id={`pop${FID}`} filterUnits="userSpaceOnUse" x={0} y={0} width={1080} height={1920} colorInterpolationFilters="sRGB">
+                <feComponentTransfer in="SourceGraphic" result="c">
+                  <feFuncR type="table" tableValues={POP_CURVE} />
+                  <feFuncG type="table" tableValues={POP_CURVE} />
+                  <feFuncB type="table" tableValues={POP_CURVE} />
+                  <feFuncA type="gamma" amplitude={1} exponent={POP_A} offset={0} />
+                </feComponentTransfer>
+                <feColorMatrix in="c" type="saturate" values={String(POP_SAT)} />
+              </filter>
+              <filter id={`mblur${FID}`} x="-10%" y="-10%" width="120%" height="120%">
+                <feGaussianBlur stdDeviation={`${bx.toFixed(2)} ${by.toFixed(2)}`} />
+              </filter>
+            </defs>
+            <g filter={mb ? `url(#mblur${FID})` : undefined}>
+              <g transform={camTf(cam)}>
+                <MapLayer33 t={T} />
+              </g>
+              <g filter={`url(#pop${FID})`}>
+                <g transform={camTf(cam)}>
+                  <Scene t={T} />
+                </g>
+              </g>
+            </g>
+          </svg>
+          <Clouds33 t={T} z={cam.z} />
+          <Tokens33 t={T} cam={cam} />
+          <Light t={T} cam={cam} flash={flash} fx={fp.x} fy={fp.y} fr={fr} />
+        </div>
+        <div style={{position: 'absolute', inset: 0, opacity: topShade, background: 'linear-gradient(180deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.6) 14%, rgba(0,0,0,0.25) 26%, rgba(0,0,0,0) 34%)'}} />
+        <UI33 t={T} />
+        <GuideInset t={T} />
+        {goldFlash > 0.01 ? <div style={{position: 'absolute', inset: 0, background: 'radial-gradient(circle at 50% 50%, rgba(255,226,140,0.95) 0%, rgba(233,180,70,0.75) 45%, rgba(160,110,20,0.55) 100%)', opacity: goldFlash, mixBlendMode: 'screen'}} /> : null}
+        {redFlash > 0.01 ? <div style={{position: 'absolute', inset: 0, background: 'radial-gradient(circle at 50% 55%, rgba(255,90,90,0.85) 0%, rgba(200,30,30,0.5) 55%, rgba(90,0,0,0.3) 100%)', opacity: redFlash, mixBlendMode: 'screen'}} /> : null}
+      </div>
+      <div style={{position: 'absolute', inset: 0}}>
+        <TextLayer t={t} />
+      </div>
+      <Hud33 t={t} />
+    </AbsoluteFill>
+  );
+};
+Shell cwd was reset to /home/user

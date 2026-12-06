@@ -1,0 +1,288 @@
+# Reconstruction du moteur « Jeton » : décisions validées et assets (relecture du 06/12/2026)
+
+Sources relues :
+- le fichier complet de la conversation depuis le 04/12 (vidéo 33 → aujourd'hui) ;
+- les résumés et la liste des tâches des vidéos 10 à 33 ;
+- le code de l'ancien moteur encore présent dans l'historique (dossier `code_recupere/`) ;
+- le manuel technique du kit (`manuel_technique_texte.txt`) ;
+- `REGLES_SCRIPT.md` et `fiche_style.md`.
+
+Rien n'est inventé. Ce qui n'a pas été retrouvé est marqué ❓.
+
+**Consigne de Fabian (06/12) : ne pas tenir compte de ce qui a été réécrit le 05/12.** Ce jour-là, la machine venait d'être perdue et on essayait de réparer.
+
+On ne garde que l'état d'avant la perte (jusqu'au 04/12) : le code de l'ancien moteur, les résumés, les notes des tâches et le manuel du kit (écrit avant le 04/12).
+
+Sont écartés :
+- `REGLES_SCRIPT.md`, « reconstruites le 05/12 » ;
+- la palette `#FFD43B` / `#C9A227` / `#E53935` et la police Anton ;
+- `fiche_style.md` (05-06/12) ;
+- le moteur refait les 05-06/12 (`/home/user/work/rm` : Boost, Guide, G37…) ;
+- les fichiers retravaillés le 05/12 : le jeton détouré depuis `34.webp`, les skins recadrés, les polices re-téléchargées ;
+- la correction du son du 05/12, mise de côté par défaut : le mix suit celui de la vidéo d'origine, sauf si Fabian veut la garder.
+
+## 0. Constat
+
+**Le code de l'ancien moteur**
+- Il était sur la machine effacée entre le 04/12 au soir et le 05/12 : `Dix.tsx`, `parts11` à `parts43`, `JetonNN.tsx`, `tools/`.
+- **Retrouvé en entier dans l'historique :**
+  - vidéo 33 : `a_head`, `a_q`, `b_world`, `c_cam`, `h_main` ;
+  - vidéo 34 : `c_cam`, `e_scenes34`, `h_main` ;
+  - le script d'assemblage de la v33 ;
+  - le générateur de sous-titres (`gen_words33`) ;
+  - la plus grande partie du mix et des bruitages de la v33.
+- **Retrouvé en partie :**
+  - `e_scenes33` (environ 60 %) ;
+  - des extraits de `Jeton33.tsx` : caméra, poses, calendrier, lumière.
+- **Pas retrouvé :**
+  - le fichier de base `Dix.tsx` : sous-titres, filtres de lueur, polices, éléments graphiques ;
+  - `e_props29.tsx` (611 lignes : les objets de la vidéo 29) ;
+  - `e_props30.tsx` (cartes FAQ, tampons OUI/NON) ;
+  - `e_world1.tsx`.
+
+**Le kit** `Kit-Curseur-mental studio.zip` (30 Mo, sur le Drive de Fabian) contient la bibliothèque de composants tirée de ce moteur : `src/engine`, `src/components`, `theme.ts`, `public/fonts`. Fabian doit l'envoyer ici, car le Drive me limite à 10 Mo.
+
+**Numérotation**
+- Dans mon historique, la vidéo 29 = « Boost officiel ×10 » : coffre-fort → jeton libéré → dans la poche.
+- La vidéo avec la map et le travelling = la vidéo 31 « La méthode squad ×10 », reprise en 32 (trio) et 33 (duo) avec le même moteur.
+- La voix de la v33 commence par « La meilleure méthode pour avoir le jeton pendant la dernière Heure du trésor… ».
+
+## 1. Format et règles permanentes
+
+**Format et export**
+- 1080×1920, 60 i/s.
+- H.264 High 4.2, 18 Mb/s (min 15, max 22, buffer 44M), yuv420p, AAC 320 kb/s, `+faststart`.
+
+**Durée et voix**
+- Durée ≥ 1:01. La voix n'est jamais accélérée : on resserre seulement les blancs.
+- La voix démarre à 0,25 s.
+- Durée totale = dernier mot + 0,25 s + 1,95 s (boucle et encart guide).
+
+**Boucle et jeton**
+- La 1re image est identique à la dernière.
+- Le jeton est le fil rouge, présent dès la 1re image.
+
+**Qualité (depuis la v33)**
+- Zoom ≤ ×3 par rapport à la vue d'ensemble. Pour la map de 1800 px : zoom max 1,6, soit ×2,35.
+- Pas de flou de mouvement sur la map.
+- Textes ≥ 40 px, avec un contour net de 4 à 6 px, et pas de lueur sur les petits textes.
+- Ne jamais agrandir une image au-delà de sa taille d'origine.
+- Vérifier une image à 100 %.
+
+**Zones sûres TikTok**
+- Rien d'important dans les 400 px du bas ni dans les 120 px de droite.
+- Sous-titres dans un cadre de 750 px de large, à partir de 272 px du haut.
+- HUD vers 190 px du haut ; sujet autour de la ligne des 960 px.
+
+**Interdits et compteurs**
+- Aucun extrait d'autres créateurs. Les images de référence ne sont jamais montrées. Pas de casino.
+- Compteurs : chiffres seulement, par grands paliers. « Le compteur tourne » = un vrai compteur qui défile.
+
+## 2. Couleurs exactes (code de l'ancien moteur = `theme.ts` du kit)
+
+**Palette de base**
+
+| Rôle | Valeur |
+|---|---|
+| Fond | `#020202` |
+| Texte | `#FFFFFF` |
+| Or | `#E9C77B` |
+| Or clair (couleur reine) | `#FFE3A3` |
+| Or plein (pièce, silhouettes dorées) | `#F4C350` |
+| Encre | `#040404` |
+| Or atténué | `rgba(233,199,123,0.55)` |
+| Contour des textes | `#050505` |
+| Liseré des silhouettes | 9 px `#050505` |
+| Rouge (« non », alerte, 2-3 fois par vidéo) | `#FF5A5A` (variante `#FF6A5A`) |
+| Gris (éteint, perdu) | `#8A8A8A` |
+| Violet (tempête, rare) | `#9B5CFF` |
+
+**Fond** (DA d'avant la perte)
+- Noir `#020202` + grille de points dorés, depuis la vidéo 16 v2 (« DA nette : fond noir + grille de points dorés », en tête du code v33).
+- Plus de halo d'ambiance depuis la vidéo 16.
+- Demande du 06/12 : un visuel de fond (map, image) seulement quand Fabian l'indique.
+
+**Couleurs ponctuelles**
+- Équipe :
+  - squad : `#FFE3A3` (toi, doré), `#57E389`, `#4DB5FF`, `#FF6CB8` ;
+  - duo (v33) : `#FFD23F` (toi), `#3FA9FF` (ton pote).
+- Twitch `#9146FF`.
+- ∞ « cosmique » `#B57BFF` / `#FF6CB8` / `#5BC8FF`.
+- Badges : fond `#0B0B0B`, contour `#FFE3A3` 3 px.
+
+✅ **Tranché par Fabian le 06/12 :** les valeurs du 05/12 (`#FFD43B`, `#C9A227`, `#E53935`, Anton) sont écartées. On suit le code de l'ancien moteur, ci-dessus.
+
+## 3. Polices et tailles
+
+**Polices**
+- « JB » = JetBrains Mono, en 700 et 800 : sous-titres, HUD, étiquettes.
+- « SG » = Space Grotesk, en 700 : gros chiffres, tampons, horloges, mots criés.
+- L'ancien dossier contenait aussi `jbmono-i`, `inter`, `fraunces` et `playfair` pour d'autres vidéos. Pas d'Anton.
+
+**Tailles**
+- Sous-titres : 54 px (normal), 88 px (mot doré ou crié), 80 px (chiffre en cartouche).
+- HUD : 25 à 32 px (manuel) ; 40 px dans la v33 (règle ≥ 40 px).
+- Étiquettes : 30 à 60 px. Tampons : 40 à 96 px.
+
+## 4. Bandeau « > JETON PIRATE » (code exact v33)
+
+- **« > »** : x 60, y 206, JB 800, 40 px, or atténué, contour `#050505` 8 px (paint-order stroke).
+- **« JETON PIRATE »** : x 92, y 206, JB 800, 40 px, `#DCDCDC`, même contour.
+- **Badge date à droite** : centré en (930, 192), 184×60 px, coins de 12, fond `#0B0B0B`, contour `#FFE3A3` 3 px. Texte « 5 DÉC » en SG 700, 40 px, `#FFE3A3`.
+- **Pastille d'étape au centre** :
+  - centrée en (600, 192), 340×68 px, coins de 34, mêmes couleurs, SG 700, 40 px (« ÉTAPE 1/3 » … « RÈGLE DUO ») ;
+  - petit rebond à chaque changement ;
+  - apparaît à l'étape 1 et disparaît avant « samedi ».
+- **Ombre en haut de l'écran** pour la lisibilité : dégradé noir de 0 à 34 % de la hauteur, opacité 0,55.
+
+## 5. Sous-titres terminal
+
+**Rendu**
+- Ils commencent par un « > » doré et finissent par un curseur « _ » qui clignote.
+- Ils s'écrivent mot par mot, calés sur la voix (Whisper).
+- Cadre : top 272, left 110, largeur 750 px. Une ligne plus large que 730 px est réduite automatiquement.
+- Contour de 10 px `#050505` (5 px visibles).
+- Apparition nette, par glissé et échelle, sans flou depuis la v16. Lueur dorée réduite.
+
+**Balises**
+
+| Balise | Résultat |
+|---|---|
+| `#MOT#` | mot crié, gros, blanc |
+| `*mot*` | mot doré, souligné, qui brille |
+| `[12]` | chiffre dans une cartouche dorée, sans contour |
+| `/` | retour à la ligne |
+| `~` | espace insécable |
+
+**Règles d'écriture** : 3 lignes maximum, environ 20 caractères par ligne, un seul mot fort par bloc.
+
+## 6. Cartes QUESTION, tampons OUI/NON, pièce
+
+**Cartes QUESTION et tampons OUI/NON (vidéo 30, FAQ)**
+- Cartes qui se retournent, tampons OUI/NON et compteur de questions.
+- Cartes posées à y −1000 dans le monde. ❓ Leur code (`e_props30`) n'est pas dans l'historique.
+
+**Tampon (composant `Stamp`)**
+- Il tombe de ×3 à ×1 en 0,16 s.
+- Rouge, incliné d'environ −10°, taille 40 à 96 px.
+
+**Pièce / jeton (composant `Symbole`)**
+- Pièce d'or par défaut ; taille 1 = 400 px.
+- Réglages : `lum`, `eteint` (gris), `ecrase`, `tourne`, `reflets`.
+- Le jeton de la chaîne mesure environ 380 px à l'écran, avec lueur dorée, reflet qui glisse et étincelles.
+- Halo radial : `rgba(255,214,120,0.34)` → `rgba(233,199,123,0.10)`.
+- ∞ autour (×1,25) sur la 1re et la dernière image (v30-v33).
+
+❓ « Mascotte pièce » : je ne trouve pas d'autre mascotte que le jeton ou la pièce `Symbole`.
+
+## 7. Animations et caméra
+
+**Caméra**
+- Un seul plan continu : un drone au-dessus d'une « table » où les décors sont posés côte à côte.
+- Les quatre gestes :
+
+| Geste | Durée | Déclenchement |
+|---|---|---|
+| Fouet (`EASE_WHIP`) | 0,3 à 0,42 s | part 0,3 s avant le mot de la nouvelle idée |
+| Coup de zoom ×1,06-1,12 | 0,14 s | part 0,05 s avant le mot fort |
+| Mouvement doux (`EASE_MOVE`) | 0,4 à 0,8 s | — |
+| Dérive | continue | `drift` 0,02 |
+
+- Map (v31-v33) :
+  - plongée depuis le ciel (z 0,62) ;
+  - vue d'ensemble à z ≈ 0,68, zoom max 1,6 ;
+  - rotation douce de 0,4° qui boucle sur la durée ;
+  - inclinaison perspective de 7 à 10° ;
+  - à la fin, la caméra remonte au ciel, sur la même image que la 1re.
+
+**Impacts** (gros impact sur 3-4 mots par vidéo), dans cet ordre :
+1. tampon ;
+2. onde de choc (`Ring`) ;
+3. éclats (`Burst`) ;
+4. secousse de 0,35 s : forte de 12 à 15 (8 à 26 dans le code), légère de 4 à 7 ailleurs ;
+5. flash ;
+6. voile or, rouge ou blanc (3-4 par vidéo) ;
+7. son : boom et aspiration.
+
+Un seul flash à la fois, le plus fort, avec un rayon de 250 à 900 px. Filtre « pop » sur la scène : courbe 0 0,22 0,58 0,82 0,95 1, saturation 1,25.
+
+**Silhouettes**
+- Pictogrammes avec 11 poses : stand, hold, cheer, sit, sitIdle, scared, show, cry, slump, open, aim.
+- Lueur, puis liseré sombre de 9 px, puis forme nette par-dessus.
+
+**Encart guide en bas**
+- « 🎬 Tu veux faire des vidéos comme ça ? Le guide est dans ma bio 👆 ».
+- Marges de 60 px, 190 px de haut, coins de 28, fond `rgba(8,8,8,0.78)`.
+- Contour 3 px `#E9C77B`, lueur `0 0 18px rgba(233,199,123,0.45)`.
+- Texte SG 700, 46 px, blanc ; « dans ma bio » en `#FFE3A3` ; le doigt 👆 rebondit.
+
+**Rythme** : un changement visuel toutes les 1 à 2 s, toujours calé sur un mot. Une idée = un décor. Le sujet est au centre.
+
+## 8. Timings
+
+- Toutes les animations sont calées sur des ancres = l'heure d'un mot de la voix + 0,25 s.
+- Vidéo 33 : 61,48 s (3 689 images).
+- Vidéo 29 : voix de 87,3 s. ❓ Ses ancres sont perdues : à recaler sur la voix.
+
+## 9. Voix
+
+- ElevenLabs, voix « Justin Doré – Documentary Narrator » (clone pro).
+- Fabian génère les fichiers et les envoie. Ils se terminent par `…_pvc_s83_sim75_v4.mp3`.
+- ❓ L'ID ElevenLabs n'apparaît nulle part dans l'historique.
+
+## 10. Musique
+
+**Synthtopia Pt. 28** (`ttk_jeton.mp3`)
+- C'est la signature de la chaîne : toujours livrer une version Synthtopia. Si Fabian envoie un autre MP3, livrer les deux.
+- Repères dans le morceau : drop 1 à 5,124 s, drop 2 à 47,94 s, coupure à 42,5 s. Le drop 1 tombe sur « FOIS DIX ».
+- Vidéo 29 v2 : Synthtopia en musique principale ; compteur 100 → 10 000 ; un vrai compteur à la fin.
+
+**Autres MP3** : Killer Instinct (slowed) pour les v31-v32, crash.log (sped up) pour la v33, S0N6F0RMYD34TH pour la v35.
+
+**Mix** : −14 LUFS, voix toujours ≥ 4 dB au-dessus de la musique.
+
+**Mix de la vidéo d'origine** : niveau de base de la musique, petites montées sur les mots forts, creux automatiques sous la voix, limiteur. Valeurs de la v33 : niveau 0,3 pour Synthtopia, creux visés à 9 dB, plancher 0,25, limiteur 0,74.
+
+⏸️ **Correction du son du 05/12 (musique fixe, sans pompage) :** mise de côté par défaut, comme tout ce qui date du 05/12. À réactiver seulement si Fabian le demande.
+
+## 11. Bruitages
+
+- Très légers (niveau global −21 dB), 200 à 300 par vidéo.
+- Sources : BigSoundBank (CC0, par numéro, ex. 0339/0340 pour les pièces), plus des booms et des sons de synthèse.
+- Calés sur les mots. Boom et aspiration sur les gros impacts. Slam et petit whoosh pile sur la syllabe des mots criés.
+
+## 12. Assets
+
+**Retrouvés et utilisables** (fichiers d'origine de Fabian, non retravaillés)
+
+| Fichier | Source |
+|---|---|
+| `ttk_jeton.mp3` (Synthtopia Pt. 28) | Fichier d'origine renvoyé tel quel |
+| Vidéo de référence (semaine d'or) | Vidéo de la chaîne |
+| Vidéo 14 HD | Vidéo de la chaîne |
+| `logo_ref.jpg` | — |
+| Les 2 PDF du guide | Manuel écrit avant la perte |
+
+**Écartés**, retravaillés le 05/12 :
+- `jeton.png` (1186×1232), détouré le 05/12 depuis `34.webp` ;
+- les skins `skin_*.png`, recadrés le 05/12 ;
+- les polices re-téléchargées le 05/12 (à remplacer par celles du kit).
+
+**Manquants**, perdus avec l'ancienne machine :
+- MP4 final de la vidéo cible.
+- `Kit-Curseur-mental studio.zip`, avec ses polices (`public/fonts`).
+- Voix MP3 de la vidéo cible.
+- Le jeton d'origine :
+  - `jeton.png`, « sans ∞ » ;
+  - `jeton11.png` (800×800), utilisé par le moteur de la map.
+- Pour la v29 :
+  - `treasure29.jpg` (image officielle Treasure Hours 10X) ;
+  - `miku21.png`, `teto21.png`, `asap21.png`.
+- Pour la map :
+  - `map31.jpg` (1800 px) ou la map 4K ;
+  - MP3 Killer Instinct (slowed) et crash.log (sped up) ;
+  - `parcours31_1` à `parcours31_4.jpg` (références de tracé, jamais montrées à l'écran).
+- Autres vidéos seulement :
+  - `jonesy30.png`, `twitch30.png`, `keyart27.jpg`, `carte15*.webp` ;
+  - `oscar2.png`, `car21.png`, `profil_a.png`, `grain_*.png`, `jeton_dessin.png` ;
+  - MP3 « feu » (v15/v28), Montagem Supersonic (v10).

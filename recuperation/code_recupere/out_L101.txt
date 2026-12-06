@@ -1,0 +1,112 @@
+# CMD: cd /tmp/claude-0/-home-user/8aac651c-03b7-5939-8910-9efa6d484116/scratchpad/video; sed -n 30,200p tools/gen_words33.py; ls v42; 
+"donc #À~VOUS~DE~JOUER#~!",
+"et n'oublie pas~: / si un de vous deux / le trouve…",
+"vous l'avez / #TOUS~LES~DEUX#~!",
+"samedi, [17~h~20].",
+"enregistre cette vidéo, / envoie-la à ton duo / pour commencer / à s'entraîner.",
+"le compteur / #TOURNE#~!",
+]
+# équivalences d'alignement (affichage → ce que la voix dit, tel que Whisper l'écrit)
+ALIAS = {'foisdix': 'x10', 'liluzi': 'lillusie', 'lache': 'la', '12': 'douze'}
+VOICE = ""
+SPOKEN = {'13': 'treize', '5': 'cinq', '100%': 'centpourcent', '97': 'quatrevingtdixsept', '3%': 'troispourcent', '7': 'sept', '1': 'un',
+          '100': 'cent', '500': 'cinqcents', '99,9': 'quatrevingtdixneufvirguleneuf', '97%': 'quatrevingtdixseptpourcent'}
+SCALE = 1.107  # rythme réel de Fabian (vidéo 10 : 61,6 s réels pour 55,7 s estimés)
+NB = ' '
+def norm(s):
+    s = unicodedata.normalize('NFD', s.lower()); s = s.replace('œ', 'oe'); s = ''.join(c for c in s if unicodedata.category(c) != 'Mn')
+    return re.sub(r'[^a-z0-9]', '', s)
+toks = []
+for b, blk in enumerate(BLOCKS):
+    for l, line in enumerate(blk.split(' / ')):
+        for raw in line.split(' '):
+            raw = raw.replace('~', NB)
+            m = re.match(r'^(«' + NB + r')?([\*\#\[])(.+?)([\*\#\]])(.*)$', raw)
+            if m:
+                pre, op, core, cl, suf = m.groups(); pre = pre or ''
+                k = {'*': 'e', '#': 'h', '[': 'x'}[op]
+            else:
+                mm = re.match(r'^(«' + NB + r')?(.*?)((?:' + NB + r')?[.,:;?!…»]*(?:' + NB + r'[?»]+)*)$', raw)
+                pre, core, suf = mm.group(1) or '', mm.group(2), mm.group(3); k = 's'
+            toks.append(dict(b=b, l=l, k=k, pre=pre, core=core.replace('¤', '*'), suf=suf))
+if sys.argv[1] == '--provisoire':
+    words = []; t = 0.0
+    for w in VOICE.split(' '):
+        if w == '¦':
+            t += 1.0; continue
+        key = re.sub(r'[.,:;?!…»«]+$', '', w)
+        n = len(SPOKEN.get(key, norm(w))); d = 0.09 + 0.027 * n
+        words.append({'w': w, 's': round(t, 2), 'e': round(t + d, 2)}); t += d + 0.02
+        if re.search(r"[.?!…»]$", w): t += 0.24
+        elif re.search(r"[,:]$", w): t += 0.08
+    for w in words: w['s'] = round(w['s'] * SCALE, 3); w['e'] = round(w['e'] * SCALE, 3)
+else:
+    words = json.load(open(sys.argv[1]))
+def key(t): return ALIAS.get(norm(t['core']), norm(t['core']))
+sc = []; sidx = []
+for i, t in enumerate(toks):
+    for c in key(t): sc.append(c); sidx.append(i)
+wc = []; winfo = []
+for j, w in enumerate(words):
+    n = norm(w['w'])
+    for p, c in enumerate(n): wc.append(c); winfo.append((j, p, len(n)))
+sm = difflib.SequenceMatcher(None, sc, wc, autojunk=False)
+mapc = {}
+for a, bb, size in sm.get_matching_blocks():
+    for k in range(size): mapc[a + k] = bb + k
+first = {}
+for ci, ti in enumerate(sidx): first.setdefault(ti, ci)
+times = []
+for i, t in enumerate(toks):
+    ci = first[i]; L = len(key(t))
+    cand = [c for c in range(ci, ci + L) if c in mapc]
+    if cand:
+        j, p, n = winfo[mapc[cand[0]]]; w = words[j]; off = cand[0] - ci  # vidéo 20 : décalage DANS le mot affiché (avant : indices de deux suites différentes)
+        times.append(w['s'] + (w['e'] - w['s']) * max(0, p - off) / max(1, n))
+    else: times.append(None)
+for i in range(len(times)):
+    if times[i] is None:
+        prev = next((times[j] for j in range(i - 1, -1, -1) if times[j] is not None), 0)
+        nxt = next((times[j] for j in range(i + 1, len(times)) if times[j] is not None), prev + 0.3)
+        times[i] = prev + (nxt - prev) * 0.5
+for i in range(1, len(times)):
+    if times[i] < times[i - 1]: times[i] = times[i - 1] + 0.02
+# attaques réelles mesurées sur la voix finale (Whisper place mal ces mots) : (bloc, n° du mot dans le bloc)
+import os, wave as _wave, numpy as _np
+_w = _wave.open(sys.argv[1].replace('mots_final.json', 'voix33_final.wav')); _sr = _w.getframerate()
+_a = _np.frombuffer(_w.readframes(_w.getnframes()), _np.int16).astype(_np.float32) / 32768
+_hop = int(0.005 * _sr)
+_db = _np.array([20 * _np.log10(_np.sqrt((_a[i:i + _hop] ** 2).mean()) + 1e-9) for i in range(0, len(_a) - _hop, _hop)])
+def onset(t):
+    i0, i1 = int((t - 0.3) / 0.005), int((t + 0.25) / 0.005)
+    c = [i * 0.005 for i in range(max(8, i0), min(len(_db), i1)) if _db[i] > -38 and (_db[i - 8:i] < -45).all()]
+    return min(c, key=lambda x: abs(x - t)) if c else None
+AUTO = []
+# attaques mesurées à la main sur la voix finale (silence → attaque) : (bloc, n° du mot) → secondes de la voix
+MANUAL = {}
+cnt = {}
+for i, t in enumerate(toks):
+    k = (t['b'], cnt.get(t['b'], 0)); cnt[t['b']] = k[1] + 1
+    if k in MANUAL:
+        print('attaque (mesurée)', k, t['core'], '%.3f → %.3f' % (times[i], MANUAL[k])); times[i] = MANUAL[k]
+    elif k in AUTO:
+        o = onset(times[i])
+        if o is not None:
+            print('attaque', k, t['core'], '%.3f → %.3f' % (times[i], o)); times[i] = o
+for i in range(1, len(times)):
+    if times[i] < times[i - 1] + 0.02: times[i] = times[i - 1] + 0.02
+for t, tm in zip(toks, times): t['t'] = round(tm, 3)
+out = [[[] for _ in blk.split(' / ')] for blk in BLOCKS]
+for t in toks: out[t['b']][t['l']].append({k: t[k] for k in ('k', 'pre', 'core', 'suf', 't')})
+open(sys.argv[2], 'w').write('// généré automatiquement — vidéo 33 « La méthode duo ×10 »\nexport type Tok = {k: "s" | "e" | "h" | "x"; pre: string; core: string; suf: string; t: number};\nexport const BLOCKS: Tok[][][] = ' + json.dumps(out, ensure_ascii=False) + ';\n')
+print(len(toks), 'tokens; ratio', round(sm.ratio(), 3), '| dernier mot à %.2f s' % times[-1])
+# repères utiles
+for b, blk in enumerate(BLOCKS):
+    tt = [t['t'] for t in toks if t['b'] == b]
+    print('%5.2f  %s' % (tt[0], blk))
+in_img
+in_voix
+mots_src.json
+voix44.wav
+voix_t1.wav
+Shell cwd was reset to /home/user

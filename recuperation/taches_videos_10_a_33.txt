@@ -1,0 +1,122 @@
+#1 Voix de Fabian : nettoyer, resserrer les blancs, aligner les sous-titres
+   Fait : voix enregistrée par Fabian (70,2 s) → blancs resserrés par le volume (62,6 s, sans accélération) → EQ (−4 dB à 250 Hz, −2 dB à 420 Hz, +4,5 dB à 3,4 kHz, +2 dB à 8,5 kHz), dé-esseur, compresseur 3:1 → v13/voix10.mp3. Sous-titres recalés sur le texte réellement dit (words10.ts), VO 0,42 s.
+
+#2 Construire l'animation de la vidéo 10 (parts18)
+   Animation construite et validée sur timeline provisoire (images de contrôle OK, éléments agrandis). Reste : recaler sur la vraie voix (regénérer words10.ts avec gen_words10.py), vérifier quelques images, puis rendu.
+
+#3 Son vidéo 10 : Montagem Supersonic + bruitages + mix
+   Prêt : music/supersonic_v10.wav (coupé à 12,82 s, drop à 1,815 s), tools/sfx_v10.py (158 événements), tools/mix_v10.py (attend v13/voix10.mp3). Relancer sfx_v10 puis mix_v10 avec la vraie voix.
+
+#4 Rendu complet, contrôles et livraison de la vidéo 10
+   render_par.sh image par image, mux, contrôles (YAVG, LUFS, crête), copie dans tests-da + dossier des vidéos finales, fiche video10_script.md, envoi à Fabian.
+
+#8 Vidéo 11 : timeline provisoire et sous-titres du texte de Fabian
+   words11 (blocs de sous-titres, mots-clés or), temps provisoires au rythme de sa voix (vidéo 10), seconde de silence, ancres Q.
+
+#9 Vidéo 11 : construire l'animation dans le moteur 10K (parts19)
+   Monde + caméra + lumières façon 10K/vidéo 10 : jeton de Fabian, coffres néon détaillés (4 états), barre JETON PIRATE, compte à rebours, toutes les scènes du script.
+
+#10 Vidéo 11 : musique, bruitages, mix, rendu et livraison
+   Musique calée (drop sur « Il explose »), bruitages, mix -14 LUFS, rendu 60 i/s, contrôles (YAVG, true peak), livraison dans tests-da.
+
+#11 Vidéo 11 : nouveau hook (jeton visible dès le début, dézoom jusqu'au bug sur « disparaît »)
+   Gros plan sur le jeton dès l'image 0, reflet, claque sur le drop, dézoom lent jusqu'au bug sur « disparaît ». Extrait de 5 s à faire valider.
+
+#12 Vidéo 11 : caler la vidéo sur la voix ElevenLabs de Fabian
+   À réception : transcription faster-whisper, blancs resserrés (sans accélérer), seconde de silence à 1 s, gen_words11 avec les vrais temps, rendu complet, mix avec voix (−17,5 LUFS, musique 0,27, drop 0,85), contrôles, livraison.
+
+#13 Vidéo 12 « T'as pas voulu » : voix, sous-titres, animation, son, rendu, livraison
+   Voix ElevenLabs de Fabian resserrée (65,9 s), words12 alignés, parts20 dans le moteur 10K (zone A : P et « quelqu'un », zone C : bus, saut, loot, tempête, explosion), Synthtopia (drops avant « MAIS » et sur « LANCE UNE GAME »), bruitages, mix −14 LUFS, rendu, contrôles, livraison.
+
+#14 Vidéo 13 « Petit frère » : voix, sous-titres, animation, son, rendu HQ, livraison
+   Voix resserrée + pause « la quatrième… » ; sous-titres (mots en CAPITALES surlignés) ; animation parts21 dans le moteur 10K (jeton, coffres néon, petit frère vs toi) ; Synthtopia calée ; bruitages ; mix −14 LUFS ; rendu ; export HQ (crf 15 / 22M / AAC 320k) ; lien dans « Curseur Mental - vidéos finales » ; envoi à Fabian.
+
+#15 Vidéo 13 v2 : plus lumineuse, blancs resserrés, son moins présent
+   Retours de Fabian : « ça manque de luminosité, ça paraît terne », « resserre les blancs, plus dynamique », « le son moins fort, c'est trop là ». Lumière/halos/vignettage, voix 75,6 s (seuil −40 dB, pause 0,6 s), musique et bruitages baissés sous la voix, recalage musique, rendu, export HQ, livraison.
+
+#16 Vidéo 14 « Le jeton tombe » : sablier, voix, sous-titres, animation, son, rendu HQ, livraison
+   Voix + script + nouveau MP3 de Fabian. Hook : jeton enseveli au fond d'un sablier ancien (J-10 gravé), le dernier grain le recouvre sur « Pour TOUJOURS », puis enchaînement dynamique sur le scroll. Règles 13 : fond sombre + éléments qui brillent (pop), persos avec liseré, blancs serrés, musique encore plus basse. Rendu, export HQ, liens finals, envoi.
+
+#17 Vidéo 15 « Lève-toi, c'est un ordre » : carte au trésor qui brûle, voix, sous-titres, animation, bruitages (sans musique), rendu HQ, livraison
+   Hook : carte au trésor pirate, jeton doré sur le X, 4 pions (équipe), sceau de cire « 5 DÉC », le bord brûle et le feu avance vers le X (accélère sur POUR TOUJOURS), les 4 pions tombent (dernier = TOI), TOI se relève et fonce sur « C'EST UN ORDRE ». Jeton net et brillant dès la 1re image, mouvement dès la 1re frame, pas de fondu. Fin : le jeton sauvé juste avant les flammes. Pas de musique (Fabian la mettra en post-prod) → livrer aussi les pistes voix / bruitages.
+
+#18 Vidéo 15 v2 : refaire le hook (carte tête de mort vieux papier, 4 persos colorés, sablier 5 DÉCEMBRE, feu MP3 de Fabian)
+   Carte au trésor en forme de tête de mort (même forme que le modèle, effet vieux papier), croix rouge au centre avec le jeton ; 4 persos normaux lumineux (vert, bleu, rose, jaune = lui/TOI) au lieu des pions ; sablier glowy « 5 DÉCEMBRE » en bas au milieu, sceau rouge supprimé ; feu = début du MP3 « Gasoline fire » de Fabian (plus mon crépitement). Appliquer le même look aux retours de la carte (dix jours, s'écoule, fin). Rendu, export HD, stems, livraison.
+
+#19 Vidéo 16 « Le 6 décembre / chez mamie » : voix, sous-titres, animation fond noir net, son, rendu HQ, livraison
+   Nouvelle voix (Justin Doré) + script de Fabian (marqueurs retirés, fautes corrigées : PLU → PLUS). Jeton en gros dès la 1re image. Nouvelle DA nette : fond noir pur (pas de halo, vignettage, grain, poussières), lueurs 2× plus serrées, pas de lueur globale, sous-titres sans flou. Voix resserrée sans accélérer (pause « [short pause] » avant « Il EXPLOSE » protégée). Bruitages + MP3 de Fabian (même morceau que 14/15) calé sur les drops, −14 LUFS, stems. Rendu, contrôles, export HD, lien dans les finales, notes.
+
+#20 Vidéo 16 v2 : fond en grille de points dorés, rendu, export HD, livraison
+   Fabian a choisi « que dots, mets-les en dorée » : grille de points dorés fixe à l'écran (point plus gros tous les 4). Rendu complet, export HD, contrôles, remplacement dans les finales, notes (règle DA : fond en points dorés).
+
+#21 Vidéo 16 v3 : Synthtopia (le MP3 des « 12 jours ») calé sans redémarrage, voix sans mot mâché, rendu, livraison
+   Retour Fabian : même MP3 que « Dans 12 jours, ce jeton disparaît » (Synthtopia Pt. 28), calé sur le BPM ; le hook trop accéléré mâchait « TikTok » (coupes de 0,08 s dans les mots) → seuil remis à 0,12 s + hook plus aéré ; le morceau ne doit pas repartir au début (saut de 10 mesures inaudible, drop de la section 2 sur « il EXPLOSE »). Rendu, export HD, versions avec/sans musique, stems, notes.
+
+#22 Vidéo 17 « Le 5 décembre, tout peut changer » : voix, sous-titres, animation, son, rendu HQ, livraison
+   Voix + script de Fabian (marqueurs retirés). Hook : le jeton s'éteint (presque noir) puis se rallume d'un coup, doré éclatant ; compteur 5 DÉC. DA nette + grille de points dorés. Voix resserrée (blancs ≥ 0,12 s, hook plus aéré, temps de 0,3 s avant « Il EXPLOSE »). Synthtopia au niveau de la vidéo 11 (0,27 / 0,95), calée sur le BPM, sans redémarrage (saut de mesures inaudible), drop 1 sur le rallumage du jeton, drop 2 sur « Il EXPLOSE ». Rendu, export HD (avec et sans musique), stems, finales, notes.
+
+#23 Vidéo 18 « Samedi, la Semaine d'or commence » : voix, sous-titres, animation, son, rendu HQ, livraison
+   Voix de Fabian (86,8 s) resserrée avec les réglages v17 v2 ; hook : jeton dans un coffre ouvert, décor gris, tampon SAM. 28 NOV, éclat doré sur TOUT, trésors qui sortent un par un ; Synthtopia ; arrêt sur image avant LE JETON ; rendu HQ, finals, stems, notes.
+
+#24 Vidéo 19 « Sir Oscar II » : voix, sous-titres, animation, son, rendu HQ, livraison
+   Voix de Fabian (100,8 s → 95,1 s) ; hook : jeton qui brille + silhouette noire « ? » (Sir Oscar II détouré), flash doré sur TOUT, IL TE LE FAUT, révélation ; Synthtopia ; arrêt sur image avant « ça EXPLOSE » ; rendu HQ, finals, stems, notes.
+
+#25 Vidéo 20 « T'as pas vraiment lâché » : voix, sous-titres, animation, son, rendu HQ, livraison
+   Voix Justin Doré (MP3 de Fabian) : transcription, écarts au script vérifiés, blancs resserrés (réglages v11, pauses avant les mots forts, hook aéré, 1 s figée avant « Il EXPLOSE »). Hook : jeton + manette éteinte poussiéreuse, lueur faible, zoom lent, rallumage doré sur « PUTAIN ». Scènes pour tout le script, Synthtopia, bruitages, mix, rendu, export HQ, contrôles, livraison.
+
+#26 Vidéo 21 « La Semaine dorée a commencé » : voix corrigée (Miku), sous-titres, animation, son, rendu HQ, livraison
+   Voix Justin Doré : remplacer la phrase « MIKU EN OR EST DE RETOUR, PUTAIN ! YEEES ! » par le bout de correction de Fabian ; transcription, blancs (réglages v11, pauses avant mots forts, hook aéré, 1 s figée avant « Il EXPLOSE »). Hook : jeton dans un coffre ouvert, vague dorée sur « commence », Miku (image) jaillit + confettis + « MIKU IS BACK », puis Teto / A$AP Rocky / voitures en or (images) + J-7. Scènes pour tout le script, Synthtopia, bruitages, mix, rendu, export HQ, contrôles, livraison.
+
+#27 Vidéo 20 v2 : remplacer la séquence « ferme les yeux… tues MAINTENANT » par le nouvel audio
+   Nouvel audio (11 s) : « Mais y'a une phrase… six décembre. / Et si j'avais continué ? (chuchoté) / Cette question-là… / pause / Sauf si tu la tues MAINTENANT. » Visuels : assombrissement, 6 DÉC, jeton qui s'éteint ; phrase-pensée au centre qui s'écrit, grossit/se fissure ; image figée silencieuse ; explosion de la phrase, flash, jeton doré, musique qui repart d'un coup + impact. Musique : démarre à 0 s, bas → crescendo jusqu'au rallumage du jeton du hook ; baisse dès la phrase 1, très basse, quasi coupée à la pause, retour plein sur MAINTENANT. Recaler toute la suite. Rendu HQ, export, finals, notes.
+
+#28 Vidéo 22 « Ce soir, 20 h » (Heures du trésor) : voix, sous-titres, animation, son, rendu HQ, livraison
+   Script Heures du trésor (créneaux 20h-22h / 3h-5h, ×15, recette du jeton, imagine samedi 21h30, explosion, fin « Ce soir, VINGT HEURES »). Hook : jeton + grande horloge dorée qui s'arrête sur 20:00 sur « CE SOIR », jeton qui tombe et rebondit sous une pluie de pièces, « ÇA VA TOMBER », jauge DROP. Horloge fil rouge (20:00 → 21:30 → 20:00, boucle). Musique non précisée → Synthtopia. Gel 1 s + silence sur « tu retiens ton souffle ».
+
+#29 Vidéo 23 « Une Heure du trésor SPÉCIALE » (annonce scellée) : voix, sous-titres, animation, son, rendu HQ, livraison
+   Script + voix + indications visuelles de Fabian (parchemin scellé EPIC, horloge 2 h 20, frise 40 MIN, tableau d'enquête, carte au trésor croix rouge, jauge, coffre géant, bateau, remotivation, 3 cartes, boucle).
+
+#30 Vidéo 24 « C'est OFFICIEL » (5 déc., boost, skin gold garanti) : voix, sous-titres, animation, son, rendu HQ, livraison
+   Script + voix + indications de Fabian : tampon OFFICIEL, jauge BOOST qui casse le cadre, trailer chapitre 8, loupe 17:00→19:20, graphique saison, machine à sous, coffre GARANTI roulette, Miku + manette qui explose, avalanche de commentaires, frise du 5 déc., remotivation, CTA tampon 5 DÉC. 17:00.
+
+#31 Guide vendable + starter kit + PDF
+   Modules 0-10 + glossaire en Markdown (guide/), starter kit Remotion testé (moteur + ~45 composants + vidéo d'exemple + atelier Python + README) en zip, PDF dans la DA.
+
+#32 Vidéo 25 « Fortnite 2 arrive » : voix, sous-titres, animation, son, rendu HQ, livraison
+   Voix ElevenLabs de Fabian (76 s), texte et direction visuelle fournis. Pipeline habituel (Jeton24 → Jeton25) : resserrer les blancs, transcription, blocs, animation, bruitages, musique Synthtopia, mix −14 LUFS, rendu image par image, export HQ, livraison.
+
+#33 Vidéo 26 « Le prix d'un skin » (pub du guide) : voix, sous-titres, animation, son, rendu HQ, livraison
+   Voix ElevenLabs 45 s + HOPUR, directives visuelles de Fabian (silhouette « ? », 19,99 €, flèche vers le profil, porte dorée, boucle).
+
+#34 Kit « 100 % Claude » : installateurs Windows/Mac, export sans bash, CLAUDE.md (méthode + style), dossier unique
+   Le débutant ne tape aucune commande : double-clic pour installer, puis il parle à Claude dans l'app (onglet Code, sur son ordinateur).
+
+#35 Nouveau guide court dans le style de Fabian (100 % Claude), PDF noir & or, zip de livraison
+   20-30 pages, tutoiement punchy, captures à chaque clic, prompts à copier ; ancien guide technique en annexe.
+
+#36 Kit : chemin principal en cloud (claude.ai/code + GitHub), Studio local en bonus ; adapter LIS-MOI, guide, CLAUDE.md, README
+   Demande de Fabian : « fais une alternative en cloud comme ici », le Studio en bonus pour plus tard.
+
+#37 Vidéo 27 « Fortnite Infinite / le prime revient » : voix, sous-titres, animation (teaser + key art), son, rendu HQ, livraison
+   Teaser dans un lecteur pour le hook, key art de la map, ∞ en fil rouge (cosmique → doré), bascule noir + or, Synthtopia pt 28.
+
+#38 Vidéo 28 « Le casier qui brûle » (3 jours) : voix corrigée, sous-titres, animation feu → or, son, rendu HQ, livraison
+   Voix avec les 2 extraits corrigés (3 jours, « mec »), Synthtopia pt 28 + feu MP3, fil rouge feu + jeton (phénix).
+
+#39 Vidéo 29 « Boost officiel ×10 » : voix, sous-titres, animation (coffre-fort → jeton libéré → dans la poche), son, rendu HQ, livraison
+   Voix 87,3 s, image officielle Treasure Hours 10X, Miku/Teto/A$AP en or, partie humour (plan), tempête, explosion ; rendu en mémoire (disque plein).
+
+#40 Vidéo 29 v2 : Synthtopia, compteur 100 → 10 000, vrai compteur à la fin
+   Remettre Synthtopia (la marque de fabrique) comme musique principale ; compteur du défilé en chiffres seulement (100, 200… 1 000… 10 000) ; à la fin, un vrai compteur qui tourne à la place de l'anneau vide. Re-rendre les passages modifiés, mixer, exporter, livrer.
+
+#41 Vidéo 30 « FAQ Fortnite Infinite » : voix, sous-titres, animation, son (Synthtopia), rendu HQ, livraison
+   Format FAQ (cartes qui se retournent, tampons OUI/NON, compteur de questions), jeton dans le ∞ en boucle, casier « ? », Jonesy en or révélé, logo Twitch.
+
+#42 Vidéo 31 « La méthode squad ×10 » : voix, sous-titres, animation map, son (Killer Instinct + Synthtopia), rendu, livraison
+   Map vue du dessus en décor, caméra drone, 4 parcours colorés, chrono 8 min, chiffres, règle squad, CTA + encart guide, boucle.
+
+#43 Vidéo 32 « La méthode trio ×10 » : voix, sous-titres, map 3 parcours, son (Killer Instinct + Synthtopia), rendu, livraison
+   Même moteur que la v31 (parts40 → parts41), 3 joueurs, parcours redessinés, bambi, 119/partie, 1 800 coffres, 1 chance sur 8.
+
+#44 Vidéo 33 « La méthode duo ×10 » : voix, sous-titres, map 2 parcours, son (crash.log + Synthtopia), rendu, livraison
+   Duo version of v32; crash.log drop on FOIS DIX; quality rules (zoom ≤ ×3, text ≥ 40 px, no map blur).

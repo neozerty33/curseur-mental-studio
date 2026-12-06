@@ -1,0 +1,82 @@
+// LES BRUITAGES DE LA VIDÉO D'EXEMPLE — un son = une ligne (le mode d'emploi est en haut de atelier/bruitages.py)
+// bloc  mot           décalage  son            volume  (durée)
+
+// le hook : la pièce, puis DEMAIN tamponné (encore et encore)
+@0.05                           piece          -22
+0     demain          -0.03     aspiration     -18
+0     demain                    boom           -8
+0     demain                    tampon         -13
+0     demain                    impact_grave   -15
+1     demain                    tampon         -18
+1     encore                    tampon         -18
+
+// les 3 habitudes
+2     voila           -0.3      whoosh         -17
+2     3                         boom           -12
+2     procrastiner    -0.25     pop            -18
+2     procrastiner    -0.15     pop            -18
+2     procrastiner    -0.05     pop            -18
+3     change          -0.05     whoosh_court   -20
+3     change                    ding           -18
+
+// habitude 1 : l'horloge, 2 minutes, MAINTENANT
+4     habitude        -0.3      whoosh         -17
+4     regle                     tic            -20
+4     2minutes        -0.2      tic            -22
+4     2minutes                  tic            -22
+4     2minutes        0.2       tic            -22
+5     maintenant      -0.03     aspiration     -17
+5     maintenant                boom           -8
+5     maintenant                tampon         -13
+6     pas                       erreur         -22
+6     soir                      erreur         -22
+
+// habitude 2 : les notifications, le téléphone, la jauge FOCUS
+7     habitude        -0.3      whoosh         -17
+7     habitude        0.1       ping           -24
+7     habitude        0.25      ping           -25
+7     habitude        0.4       ping           -25
+7     habitude        0.55      ping           -26
+7     distractions              boom           -12
+7     distractions              verre_casse    -20     0.6
+8     telephone       -0.1      pop            -18
+8     piece           -0.1      whoosh_doux    -20
+8     table                     tampon         -16
+9     yeux                      pop            -20
+9     cerveau                   pop            -18
+10    notification    -0.2      pop            -18
+10    20minutes                 erreur         -18
+10    20minutes                 tampon         -16
+
+// habitude 3 : 5 minutes, démarrer, lancé
+11    habitude        -0.3      whoosh         -17
+12    heure                     erreur         -22
+12    5minutes                  ding           -18
+13    demarrer                  tampon         -16
+14    lance           -0.1      whoosh_elan    -18
+14    seul                      pop            -18
+
+// 7 jours, un mois ENTIER
+15    fais            -0.3      whoosh         -17
+15    7jours                    ding           -20
+16    avancer         -0.1      montee         -18     1.6
+16    entier          -0.03     aspiration     -17
+16    entier                    boom           -8
+16    entier                    etincelles     -18
+16    entier                    jackpot        -20
+
+// la différence : ils COMMENCENT
+17    difference      -0.3      whoosh         -17
+17    autres                    pop            -20
+17    reussissent               pop            -18
+18    commencent      -0.03     aspiration     -17
+18    commencent                boom           -7
+18    commencent                impact_grave   -14
+18    commencent      0.1       whoosh_elan    -20
+
+// la fin : abonne-toi, envoie à ton pote
+19    alors           -0.3      whoosh_long    -18
+19    quoi                      etincelles     -20
+20    abonnetoi                 clic           -16
+20    envoie                    whoosh_doux    -20
+20    pote                      ping           -22

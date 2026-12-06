@@ -1,0 +1,3282 @@
+Des vidéos noir & or,
+      > LE GUIDE + LE STARTER KIT
+
+
+
+
+  façon terminal
+  Du texte à la vidéo TikTok verticale, sans
+ savoir coder : Claude code, toi tu diriges.
+Le chemin
+> SOMMAIRE
+
+
+
+
+> MODULE 0 · Ce que tu vas obtenir
+
+> MODULE 1 · Les outils et les comptes
+
+> MODULE 2 · Le setup initial, pas à pas
+
+> MODULE 3 · La charte visuelle
+
+> MODULE 4 · Le pipeline de A à Z
+
+> MODULE 5 · La bibliothèque de visuels
+
+> MODULE 6 · Le kit de prompts
+
+> MODULE 7 · Reproduire un style à partir d'une vidéo de référence
+
+> MODULE 8 · Adapter à ta niche
+
+> MODULE 9 · Dépannage
+
+> MODULE 10 · La checklist avant publication
+
+> ANNEXE · Le glossaire
+Ce que tu vas obtenir
+> MODULE 0
+
+
+
+
+ En une phrase : à la fin de ce guide, tu sors une vidéo TikTok verticale d'environ 1
+ minute, avec le même rendu « noir & or, façon terminal » que la série Curseur Mental.
+ Tu n'écris pas une ligne de code toi-même : c'est Claude qui code, toi tu diriges.
+🎬 Le résultat final
+Une vidéo comme celle-ci, c'est :
+  Un format vertical 1080 × 1920, en 60 images par seconde : la qualité max acceptée par
+  TikTok.
+  Un fond noir profond avec une grille de petits points dorés, comme une table de jeu vue
+  de haut.
+  Des sous-titres façon « terminal d'ordinateur » : une petite flèche dorée > , un
+  curseur _ qui clignote, et les mots qui s'écrivent un par un, pile au moment où la
+  voix les prononce.
+  Un objet doré au centre (ton « objet-symbole » : une pièce, un trophée, une ampoule… ce
+  que tu veux). Il brille, rebondit, s'allume et s'éteint au rythme de l'histoire.
+  Une caméra qui ne s'arrête jamais : elle glisse, zoome et file d'une scène à l'autre
+  d'un coup sec, comme au cinéma. Il n'y a aucun « cut » : toute la vidéo est un seul
+  plan continu.
+  Des impacts sur les mots forts : un tampon qui s'écrase, une onde de choc, l'écran qui
+  tremble, un flash doré.
+  Des pictogrammes (des petits bonshommes stylisés) et des objets en néon pour illustrer
+  chaque idée.
+  Un son travaillé : la voix toujours au premier plan, une musique calée sur l'histoire
+  (le « drop » tombe sur le mot fort) et 200 à 300 petits bruitages discrets.
+
+
+
+
+De gauche à droite : 1. le hook (« DEMAIN » tamponné sur la pièce) · 2. un gros chiffre et
+des cartes · 3. les sous-titres terminal, avec un mot doré en cartouche · 4. le tampon «
+MAINTENANT » qui s'écrase, avec onde de choc · 5. un flash doré sur « ILS COMMENCENT » ·
+6. l'écran de fin (abonne-toi, envoie à ton pote).
+
+
+
+🧠 Comment ça marche ? (la version simple)
+Imagine un orchestre.
+
+ Dans l'orchestre       Dans ta vidéo
+
+ 🎼 La partition         Ta voix off. Tout part d'elle. Chaque mot est une note, avec une heure
+                        précise.
+
+ 🎻 Les musiciens        Les éléments visuels : l'objet doré, les pictogrammes, les tampons, les
+                        sous-titres.
+ Dans l'orchestre      Dans ta vidéo
+
+ 🧑‍🎤 Le chef           Claude Code. Il lit la partition et dit à chaque musicien : « toi, tu
+ d'orchestre           entres pile sur ce mot ».
+
+ 🏛️ La salle de        Remotion, le logiciel qui « joue » la vidéo et l'enregistre image par
+ concert               image.
+
+
+La règle d'or de ce style : rien ne bouge au hasard, tout bouge sur un mot.
+Si tu changes ta voix, toute la vidéo se recale toute seule, comme un orchestre qui suit
+le chef s'il accélère.
+
+  💡 Pourquoi du code et pas un logiciel de montage classique ? Dans un logiciel de
+  montage, tu places chaque élément à la main, à la souris. Pour 1 minute de ce style,
+  ça ferait des centaines d'éléments à caler au millième de seconde : des jours de
+  travail. Avec du code, tu décris une seule fois « le tampon s'écrase sur le mot
+  OFFICIEL », et la machine fait le reste. Tu n'as pas besoin de savoir coder : tu le
+  demandes en français à Claude, il écrit le code à ta place.
+
+
+
+
+🗺️ Le chemin, en 6 grandes étapes
+   1. LA VOIX         →   tu crées ta voix off (outil de voix IA)
+   2. LES SOUS-TITRES → Claude repère chaque mot et son heure exacte
+   3. LES SCÈNES      → Claude construit le décor et la caméra, mot par mot
+   4. LE SON          →   bruitages + musique, calés sur les mots
+   5. LE RENDU        →   l'ordinateur « photographie » chaque image (4 000+ images)
+   6. LE CONTRÔLE     →   on vérifie le volume, les images, la synchro, puis on exporte
+
+
+Chaque étape a son module, avec :
+  ce que tu fais ;
+  le message exact à copier-coller à Claude ;
+  comment vérifier que c'est bon.
+
+
+
+
+⏱️ Combien de temps ça prend ?
+ Étape                                      La 1re fois       Ensuite
+
+ Installer les outils (une seule fois)      45 min à 1 h      —
+
+ Créer ta voix                              15 min            10 min
+
+ Sous-titres + scènes + corrections         2 à 3 h           45 min à 1 h 30
+
+ Son                                        20 min            10 min
+ Étape                                 La 1re fois     Ensuite
+
+ Rendu (la machine travaille, toi tu   30 à 60 min     30 à 60 min
+ attends)
+
+ Contrôle et export                    15 min          10 min
+
+ Total                                 une demi-       2 à 3 h, dont 1 h où tu n'as rien à
+                                       journée         faire
+
+
+  🕐 Le rendu est long parce que l'ordinateur dessine chaque image une par une, comme un
+  dessinateur d'animation. Une vidéo d'1 min 10, c'est plus de 4 000 dessins. Tu lances,
+  tu vas boire un café, tu reviens.
+
+
+
+
+🎒 Ce qu'il te faut avant de commencer
+Obligatoire
+   Un ordinateur (Windows, Mac ou Linux) avec au moins 10 Go de libre et une connexion
+  internet. Pas d'ordinateur ? Tout peut se faire depuis ton smartphone : voir la
+  variante « sans ordinateur » au module 2.
+   Un abonnement Claude qui donne accès à Claude Code : c'est ton assistant monteur-
+  animateur. On le configure au module 1.
+   Un compte ElevenLabs (gratuit pour commencer) : c'est l'outil qui fabrique ta voix
+  off. On le crée ensemble au module 1.
+   Le starter kit fourni avec ce guide (le fichier starter-kit.zip ) : un projet déjà
+  prêt, avec tous les éléments visuels du style.
+Recommandé
+   Ton texte (le script de ta vidéo, environ 150 à 200 mots pour 1 minute). Ce guide ne
+  t'apprend pas à l'écrire : il part du principe que tu l'as.
+   Ton objet-symbole : une image PNG de l'objet qui sera la « star » de tes vidéos, si
+  possible sur fond transparent ou uni. Pas d'image ? Le kit fournit une pièce d'or
+  dessinée, et Claude peut en dessiner d'autres.
+   Une musique libre de droits que tu aimes (on t'explique où en trouver au module 1).
+Pas besoin de
+  ❌ savoir coder ;
+  ❌ savoir monter une vidéo ;
+  ❌ une carte graphique puissante ;
+  ❌ un micro (la voix est générée).
+
+🚫 Ce que ce guide ne couvre pas
+  L'écriture des scripts (quoi dire, comment accrocher).
+  Les stratégies de viralité (quand publier, quels hashtags).
+Ce guide, c'est la fabrication : comment transformer un texte en une vidéo qui a ce rendu-
+là.
+
+
+
+
+📖 Comment lire ce guide
+Tu vas croiser ces repères partout :
+
+ Repère            Ce que ça veut dire
+
+ 🎯 Objectif        Ce qu'on cherche à obtenir dans cette étape.
+
+ 👉 Action          Ce que tu fais, une seule chose à la fois.
+
+ 📋 Prompt à        Un message prêt à coller tel quel dans Claude Code. Les parties {{ENTRE
+ copier            ACCOLADES}} sont à remplacer par tes infos.
+
+ ✅ Résultat        Ce que tu dois voir si tout s'est bien passé.
+ attendu
+
+ 🔍 Vérifier        Comment t'assurer que c'est vraiment bon.
+
+ 🆘 Si ça           La solution aux soucis les plus courants (et le module 9 pour le reste).
+ bloque
+
+ 💡                 Une explication simple d'un mot ou d'une idée technique.
+
+
+Exemple de prompt à copier :
+
+  Bonjour Claude. Je débute complètement et je suis le guide « Curseur Mental ».
+  Explique-moi chaque chose que tu fais en une phrase simple, sans jargon.
+  Avant toute action qui supprime ou remplace un fichier, demande-moi d'abord.
+
+
+
+  💡 Un « prompt », c'est simplement le message que tu écris à Claude. Plus il est
+  précis, mieux il travaille. C'est pour ça que ce guide te les donne tout prêts.
+
+
+
+
+➡️ La suite
+Module 1 — Les outils et les comptes : on crée ensemble tes comptes (Claude et ElevenLabs)
+et on fait le tour des outils, chacun expliqué en une phrase.
+Les outils et les comptes
+> MODULE 1
+
+
+
+
+  En une phrase : tu vas créer 2 comptes (Claude et ElevenLabs), repérer 2 sites
+  gratuits (sons et musique), et découvrir les outils que Claude installera pour toi au
+  module 2. Rien de compliqué : c'est comme préparer ses ustensiles avant de cuisiner.
+
+
+
+
+🧰 Ta boîte à outils, en un coup d'œil
+Pense à une cuisine :
+
+ Outil                    Son rôle dans la cuisine       Prix                    Qui
+                                                                                 l'installe ?
+
+ Claude Code              👨‍🍳 Le chef : il lit ta        Payant (abonnement      Toi (5 min)
+                          recette et fait tout le        Claude)
+                          travail
+
+ ElevenLabs               🎙️ Le narrateur : il lit ton   Gratuit pour tester,    Toi (5 min)
+                          texte avec une vraie voix      payant pour monétiser
+
+ BigSoundBank             🥫 Le garde-manger de sons :    Gratuit                 Personne (un
+                          impacts, whoosh, pièces…                               site)
+
+ Une musique libre de     🎵 La musique de fond           Gratuit                 Personne (un
+ droits                                                                          site)
+
+ Remotion                 🔥 Le four : il « cuit »        Gratuit                 Claude
+                          chaque image de la vidéo
+
+ Node.js                  ⚡ L'électricité qui fait       Gratuit                 Claude
+                          marcher le four
+
+ FFmpeg                   🔪 Le couteau suisse de la      Gratuit                 Claude
+                          vidéo et du son
+
+ Python + Whisper         👂 L'oreille qui repère         Gratuit                 Claude
+                          chaque mot de ta voix
+
+ Les polices (JetBrains   ✍️ L'écriture du style         Gratuit                 Déjà dans le
+ Mono, Space Grotesk)                                                            kit
+
+
+👉 Toi, tu ne t'occupes que des 4 premières lignes. Le reste, c'est Claude qui l'installe
+pour toi au module 2, avec des prompts à copier-coller.
+1️⃣ Claude Code — ton chef d'orchestre
+À quoi ça sert : c'est une version de Claude qui peut agir sur ton ordinateur (ou sur un
+ordinateur dans le cloud). Il crée des fichiers, écrit le code, lance les programmes,
+regarde les images produites et corrige ses erreurs. Tu lui parles en français, il fait.
+
+  💡 La différence avec le Claude « normal » : le Claude classique te répond. Claude
+  Code fait. C'est la différence entre un ami qui t'explique une recette et un chef qui
+  la cuisine dans ta cuisine.
+
+Prix : il faut un abonnement Claude Pro au minimum (les offres Max et supérieures marchent
+aussi). Le plan gratuit de Claude ne donne pas accès à Claude Code.
+Lien : claude.ai
+
+👉 Étapes
+1. Va sur claude.ai et crée ton compte (avec ton e-mail ou ton compte Google).
+
+
+
+
+2. Prends l'abonnement Pro : menu en bas à gauche → Paramètres → Abonnement.
+3. Choisis où tu vas utiliser Claude Code. Il y a 3 portes d'entrée, et elles mènent au
+   même chef :
+
+ Porte d'entrée            Pour qui                      Comment l'ouvrir
+
+ 🖥️ L'application Claude   Tu as un ordinateur et tu     Télécharge l'app sur
+ pour ordinateur (onglet   veux le plus simple           claude.ai/download, installe-la,
+ « Code »)                                               connecte-toi, puis ouvre l'onglet
+                                                         Code
+
+ 🌐 Claude Code dans le     Pas envie d'installer quoi    Sur claude.ai, clique sur Code dans
+ navigateur                que ce soit, ou tu veux       le menu
+                           travailler depuis n'importe
+                           où
+
+ 📱 L'app Claude sur        Tu n'as pas d'ordinateur      Installe l'app Claude, connecte-toi,
+ smartphone                                              ouvre l'onglet Code
+
+
+  🧭 Notre conseil : si tu as un ordinateur, prends l'application pour ordinateur. Tes
+  fichiers restent chez toi, tu peux ouvrir tes vidéos d'un double-clic, et le rendu va
+  plus vite. La version navigateur ou smartphone est parfaite pour travailler en
+  déplacement (on t'explique tout au module 2).
+
+✅ Résultat attendu : tu as une fenêtre de conversation Claude Code ouverte, qui attend
+ton premier message.
+2️⃣ ElevenLabs — ta voix off
+À quoi ça sert : tu colles ton texte, tu choisis une voix, et tu récupères un fichier
+audio (MP3) avec une voix humaine très réaliste. Tu peux même lui indiquer l'émotion :
+chuchoter, crier, s'énerver…
+
+  💡 Les « balises d'émotion » : avec le modèle Eleven v3, tu écris des indications
+  entre crochets dans ton texte, et la voix les joue. Par exemple : [whispering] Tu
+  retiens ton souffle. [shouting] Il EXPLOSE ! C'est comme donner des indications de jeu à
+  un acteur. On verra comment bien s'en servir au module 4.
+
+Lien : elevenlabs.io
+
+💶 Gratuit ou payant ? Commence gratuit.
+Pour démarrer, l'offre gratuite suffit largement. Elle donne environ 10 minutes de voix
+par mois : de quoi suivre ce guide, tester des voix et sortir tes premières vidéos.
+
+  🌱 Sois tranquille : tant que ton compte TikTok n'est pas monétisé, tu n'as pas besoin
+  de payer. Et pour être monétisé (le programme Creator Rewards de TikTok), il faut
+  d'abord atteindre 10 000 abonnés. Tu as le temps de voir venir.
+
+
+ Quand                         Offre             Pourquoi
+
+ Au début (tests, premières    Gratuite          Pour apprendre et lancer ta série sans dépenser
+ vidéos, moins de 10 000                         un centime. ElevenLabs demande juste d'être
+ abonnés)                                        crédité (par exemple « Voix : ElevenLabs » dans
+                                                 ta description).
+
+ Dès que ton compte gagne de   Starter           L'offre gratuite n'autorise pas l'usage
+ l'argent (monétisation,       (quelques euros   commercial. Starter te donne la licence
+ partenariats, pubs)           par mois)         commerciale, et plus de minutes.
+
+ Plus tard, si tu veux         Offres            Encore plus de minutes, et le clonage de voix
+                               supérieures       (ta propre voix, ou une voix unique pour ta
+                                                 série).
+
+
+  ⚠️ Le bon réflexe : le jour où tu actives la monétisation, passe à Starter. Les tarifs
+  et conditions évoluent : jette un œil à la page « Pricing » du site à ce moment-là.
+
+
+👉 Étapes
+1. Va sur elevenlabs.io → Sign up (inscription), avec ton e-mail ou Google.
+2. Ouvre Text to Speech (synthèse vocale) dans le menu de gauche.
+
+
+
+
+3. Choisis le modèle Eleven v3 (c'est lui qui comprend les balises d'émotion).
+4. Clique sur la voix en cours → parcours la Voice Library (bibliothèque de voix) → teste-
+   en quelques-unes. Pour ce style, cherche une voix grave, posée, avec de l'autorité
+   (type « narrateur de documentaire »).
+5. Colle une phrase test, clique sur Generate (générer), écoute.
+✅ Résultat attendu : tu as entendu ta phrase lue par la voix choisie, et tu sais où
+télécharger le fichier (le bouton de téléchargement à côté du lecteur).
+🔗 Relier ElevenLabs à Claude (optionnel, mais pratique)
+Tu as 2 façons de travailler. Choisis celle qui te plaît :
+🅰️ La façon simple (recommandée pour démarrer). Tu génères ta voix sur le site ElevenLabs,
+tu télécharges le MP3, tu le glisses dans la conversation Claude Code. C'est ce qu'on fait
+pour la série Curseur Mental.
+🅱️ La façon « tout depuis Claude ». Tu connectes ElevenLabs à Claude, et tu peux dire à
+Claude : « génère la voix de ce texte avec telle voix ». Il le fait directement, et les
+minutes sont décomptées de ton compte ElevenLabs.
+
+  💡 Un « connecteur », c'est comme donner à Claude une clé de ta maison ElevenLabs : il
+  peut y entrer pour générer des voix à ta place, mais seulement avec ta permission, et
+  tu peux reprendre la clé quand tu veux.
+
+Pour la façon   🅱️ :
+1. Sur claude.ai : Paramètres → Connecteurs → Ajouter un connecteur personnalisé.
+2. Nom : ElevenLabs . URL : https://api.elevenlabs.io/v1/mcp
+3. Valide, connecte-toi à ton compte ElevenLabs dans la fenêtre qui s'ouvre, puis accepte
+   les autorisations.
+Si tu utilises Claude Code dans un terminal, colle plutôt ce prompt dans Claude Code :
+📋 Prompt à copier
+  Connecte ElevenLabs à Claude Code pour que tu puisses générer mes voix off.
+  Utilise le serveur officiel : https://api.elevenlabs.io/v1/mcp
+  Guide-moi pas à pas pour la connexion à mon compte ElevenLabs (je n'ai jamais fait ça).
+  Ne me demande jamais de coller une clé secrète dans la conversation.
+
+
+
+  🔐 Sécurité : ne colle jamais une clé secrète (une « API key ») dans une conversation,
+  un fichier partagé ou une capture d'écran. La connexion par le connecteur passe par
+  une page de connexion officielle : c'est fait pour ça.
+
+
+
+
+3️⃣ BigSoundBank — ton garde-manger de sons
+À quoi ça sert : une immense banque de bruitages (impacts, whoosh, pièces, foule, portes,
+tampons…) en très bonne qualité. C'est là que Claude ira chercher les sons de tes vidéos.
+Prix : gratuit, y compris pour un usage commercial. Les sons sont sous licence CC0
+(domaine public) : tu peux les utiliser sans demander la permission et sans obligation de
+créditer. Créditer le site reste un joli geste.
+Lien : bigsoundbank.com
+  💡 Pourquoi une banque de sons plutôt que des sons « fabriqués » par ordinateur ?
+  Claude peut fabriquer des sons avec des formules mathématiques (un bip, un clic…).
+  Mais un « boom », un « whoosh » ou une pièce qui tombe fabriqués ainsi sonnent faux et
+  bon marché, comme un jeu vidéo des années 90. Les sons d'une banque ont été
+  enregistrés pour de vrai, avec de vrais objets et de vrais micros : ils ont du grain,
+  de l'espace, de la vie. 👉  Notre règle : les sons « réels » viennent de la banque
+  (impacts, souffles, objets). On ne fabrique que les tout petits sons d'interface : un
+  clic de touche, un bip, une montée de tension.
+
+👉 Action : rien à faire pour l'instant. Ouvre le site, écoute 2 ou 3 sons pour voir. Au
+module 4, tu demanderas à Claude de télécharger ceux dont tu as besoin.
+
+
+
+
+4️⃣ Une musique libre de droits
+À quoi ça sert : la musique de fond. Dans ce style, elle n'est pas posée « en vrac » :
+Claude la cale sur ta voix (le gros « drop » du morceau tombe pile sur ton mot fort).
+Où en trouver gratuitement :
+  Pixabay Music : des milliers de morceaux gratuits, utilisables dans des vidéos, sans
+  compte obligatoire.
+  La bibliothèque de musique commerciale de TikTok (dans l'app, au moment de publier) :
+  sûre pour TikTok, mais tu ne peux pas la caler toi-même au montage.
+Ce qui marche bien pour ce style : de la musique électronique, du « synthwave », de la «
+phonk » ou de l'épique moderne, avec un drop net (le moment où tout explose après une
+montée).
+  ⚠️ Droits d'auteur : une musique trouvée sur YouTube ou Spotify n'est pas libre de
+  droits. Ta vidéo peut être coupée, rendue muette, ou ton compte pénalisé. Lis toujours
+  la licence du morceau. Même sur les sites gratuits, certains morceaux demandent de
+  créditer l'artiste.
+
+👉 Action : télécharge 1 ou 2 morceaux qui te plaisent (en MP3) et garde-les dans un
+dossier musique .
+
+
+
+
+5️⃣ Ce que Claude installera pour toi (module 2)
+Pas besoin de les télécharger toi-même. Voici juste ce que c'est, pour que tu ne sois pas
+surpris :
+
+ Outil        À quoi il sert, en une phrase
+
+ Node.js      Le « moteur » qui permet de faire tourner Remotion sur ton ordinateur.
+
+ Remotion     Un outil qui transforme du code en vidéo : chaque image est dessinée par un
+              programme, puis enregistrée. Il a un Studio, une fenêtre où tu vois ta vidéo en
+              direct.
+
+ FFmpeg       Le couteau suisse : il convertit tes fichiers audio, assemble les images en vidéo,
+              mesure le volume.
+
+ Python       Un langage qui fait tourner les petits « outils d'atelier » du kit (nettoyer la
+              voix, placer les bruitages, mixer).
+
+ Whisper      Une IA qui écoute ta voix et note chaque mot avec l'heure exacte où il est
+              prononcé, comme un sténographe au chronomètre.
+
+ Le starter   Le projet tout prêt avec les éléments visuels du style : moteur de caméra, sous-
+ kit          titres terminal, objet doré, tampons, pictogrammes…
+
+
+  💡 Remotion, en image : un dessin animé, c'est des milliers de dessins qui défilent
+  très vite. Remotion, c'est un dessinateur ultra-rapide à qui tu donnes une consigne
+  écrite (« à 2,3 secondes, le tampon est ici, en grand »). Il dessine les 60 images de
+  chaque seconde, puis il les colle bout à bout en vidéo.
+
+
+
+
+✅ Checklist de fin de module
+    J'ai un compte Claude avec l'abonnement Pro (ou plus).
+    J'ai ouvert Claude Code (app ordinateur, navigateur ou smartphone).
+    J'ai un compte ElevenLabs et j'ai généré une phrase test avec le modèle Eleven v3.
+    (Optionnel) J'ai connecté ElevenLabs à Claude.
+    J'ai jeté un œil à BigSoundBank.
+    J'ai téléchargé 1 ou 2 musiques libres de droits.
+    J'ai le fichier starter-kit.zip.
+➡️ La suite
+Module 2 — Le setup initial : avec 5 prompts à copier-coller, Claude installe tout, ouvre
+le starter kit et te montre ta première vidéo d'exemple dans le Studio. Variante incluse :
+tout faire depuis ton smartphone.
+Le setup initial, pas à pas
+> MODULE 2
+
+
+
+
+  En une phrase : tu ouvres le starter kit avec Claude Code, tu colles 5 messages, et 30
+  à 45 minutes plus tard la vidéo d'exemple tourne sous tes yeux.
+
+🎯 Objectif du module : à la fin, tu as tout installé, tu as vu la vidéo d'exemple dans le
+Studio, et tu as fabriqué tes 3 premières secondes de vidéo.
+
+
+
+
+🖥️ Le terminal en 2 minutes (pour ne pas avoir peur)
+Tu vas voir passer des lignes de texte dans une fenêtre noire ou blanche : c'est le
+terminal.
+
+  💡 Le terminal, c'est une façon d'écrire des ordres à ton ordinateur au lieu de
+  cliquer. Exemple : npm run studio veut dire « lance le Studio ». C'est un peu comme
+  parler au majordome de l'ordinateur.
+
+Bonne nouvelle : c'est Claude qui tape les commandes. Toi, tu lis ses explications et tu
+valides.
+
+Trois choses à savoir :
+1. Une commande = une ligne. Claude te demande parfois l'autorisation avant de la lancer.
+   Lis la phrase d'explication, puis accepte.
+2. Une erreur n'est pas une catastrophe. C'est un message en anglais, souvent rouge.
+   Claude le lit et corrige. Si tu bloques, copie-colle le message à Claude.
+3. Une commande qui tourne longtemps, c'est normal (installation, rendu). Ne ferme pas la
+   fenêtre.
+
+
+
+
+📦 Le starter kit, en une image
+Le kit est une maison déjà meublée. Tu n'as qu'à poser tes affaires (ta voix, ton texte)
+dans les bonnes pièces.
+  starter-kit/
+  ├── src/                         ← L'ATELIER DE DESSIN (le code de la vidéo)
+  │     ├── theme.ts               ← la charte : couleurs, polices, zones sûres (un seul endroit pour
+  tout changer)
+  │   ├── engine/                  ← LE MOTEUR : caméra, sous-titres terminal, lumière, objet doré… (on
+  n'y touche presque jamais)
+  │     ├── components/            ← LA BIBLIOTHÈQUE : tampons, horloges, personnages, coffres, jauges…
+  (module 5)
+  │     ├── videos/
+  │     │   ├── exemple/           ← la vidéo d'exemple (« 3 habitudes pour arrêter de procrastiner »)
+  │     │   │    ├── blocs.txt         ton texte découpé en sous-titres
+  │     │   │    ├── mots.ts           les mots avec leur heure (fabriqué par la machine)
+  │     │   │    ├── Video.tsx         les scènes et la caméra
+  │     │   │    ├── bruitages.txt     la liste des sons à placer
+  │     │   │    └── musique.txt       les réglages de la musique (facultatif)
+  │     │   └── catalogue/         ← une vidéo qui montre TOUS les éléments visuels, un par un
+  │     └── Root.tsx               ← la liste de tes vidéos
+  ├── atelier/                     ← LES MACHINES : voix, sous-titres, bruitages, mix, rendu, export,
+  vérification
+  ├── sons/                        ← 21 bruitages libres de droits (BigSoundBank, CC0)
+  ├── public/fonts/                ← les 2 polices du style (JetBrains Mono, Space Grotesk)
+  ├── medias/                      ← TES FICHIERS LOURDS, un dossier par vidéo : voix, musique, images,
+  vidéo finale
+  ├── .env.example                 ← le modèle de tes réglages privés (voir plus bas)
+  └── package.json                 ← la liste des outils et des commandes « npm run … »
+
+
+
+
+  💡 Pourquoi deux dossiers par vidéo ( src/videos/<nom> et medias/<nom> ) ? Le premier
+  contient des fichiers texte légers (le « plan »). Le second contient les fichiers
+  lourds (sons, 4 000 images…). On garde le plan propre et on peut vider les médias sans
+  rien casser.
+
+
+
+
+🅰️ Sur ton ordinateur (recommandé)
+Étape 1 — Ranger le kit
+👉 Action : décompresse starter-kit.zip dans un dossier simple, sans accent ni espace dans
+le chemin. Par exemple :
+   Windows : C:\videos\starter-kit
+   Mac : Documents/videos/starter-kit
+
+✅ Résultat attendu : tu vois les dossiers src , atelier , sons … quand tu ouvres starter-
+kit .
+
+🆘 Si ça bloque : un chemin comme C:\Users\Jérémy\Mes vidéos\ (accent, espace) fait planter
+certains outils. Déplace le dossier.
+Étape 2 — Ouvrir Claude Code sur ce dossier
+👉 Action : ouvre l'app Claude sur ton ordinateur, va dans l'onglet Code, puis choisis le
+dossier starter-kit comme dossier de travail.
+
+
+
+
+✅ Résultat attendu : Claude Code est ouvert, et le dossier starter-kit est indiqué comme
+dossier de travail.
+
+Étape 3 — Installer les outils (prompt 1/5)
+Ce message demande à Claude d'installer Node.js, FFmpeg et Python, puis de vérifier que
+tout répond. Ça prend 10 à 20 minutes.
+📋 Prompt à copier :
+  Bonjour Claude. Je débute complètement et je suis le guide « Curseur Mental ».
+  Je suis dans le dossier du starter kit. Explique chaque action en une phrase simple.
+
+  Installe ce qu'il manque sur mon ordinateur, en vérifiant d'abord ce qui est déjà là :
+  1. Node.js version 22 (LTS) ;
+  2. FFmpeg ;
+  3. Python 3.11 ou plus récent, puis les modules Python : numpy et faster-whisper.
+
+  À la fin, montre-moi un petit tableau : outil, version installée,✅ ❌.ou
+  Avant toute action qui supprime ou remplace un fichier, demande-moi.
+
+
+✅ Résultat attendu : un tableau avec 4 lignes ✅ (node, ffmpeg, python, faster-whisper).
+🔍 Vérifier : demande « refais le tableau des versions ». Les numéros doivent s'afficher
+sans erreur.
+🆘 Si ça bloque :
+  Sur Windows, l'installation peut demander ton accord (fenêtre « Autoriser cette
+  application à apporter des modifications ? ») : clique Oui.
+  Un outil installé mais « introuvable » : ferme puis rouvre Claude Code (l'ordinateur
+  doit relire la liste des programmes).
+Étape 4 — Installer le projet (prompt 2/5)
+Ce message télécharge les « pièces détachées » du projet (Remotion et ses amis). C'est le
+dossier node_modules , lourd (environ 500 Mo) mais automatique.
+📋 Prompt à copier :
+  Installe les dépendances du projet avec « npm install », puis vérifie le code avec « npm run
+  verifier-code ».
+  Dis-moi simplement si tout est vert. S'il y a une erreur, explique-la-moi en une phrase et
+  corrige-la.
+
+
+✅ Résultat attendu : npm install se termine sans ERR! , et npm run verifier-code
+n'affiche rien (rien = aucune erreur 🎉).
+
+  💡 npm, c'est le magasin de pièces détachées de Node.js. npm install lit la liste de
+  courses ( package.json ) et va tout chercher.
+
+
+Étape 5 — Ouvrir le Studio (prompt 3/5)
+Le Studio Remotion, c'est ta salle de projection : une page dans ton navigateur où tu vois
+la vidéo en direct, image par image.
+📋 Prompt à copier :
+  Lance le Studio Remotion avec « npm run studio » et donne-moi l'adresse à ouvrir dans mon
+  navigateur.
+  Laisse-le tourner.
+
+
+👉 Action : ouvre l'adresse donnée (en général http://localhost:3000 ). Dans la colonne de
+gauche, clique sur exemple.
+✅ Résultat attendu : la vidéo d'exemple s'affiche. Appuie sur la barre d'espace : elle se
+lit. La pièce d'or, le tampon « DEMAIN », les sous-titres qui s'écrivent…
+🔍 Vérifier : clique aussi sur catalogue : tous les éléments visuels du kit défilent, un
+toutes les 2,5 secondes, avec leur nom.
+
+  💡 Pas de son dans le Studio ? C'est normal : le Studio montre l'image. Le son (voix,
+  bruitages, musique) est fabriqué à part, puis assemblé à l'export (module 4). La vidéo
+  finie, avec le son, est dans medias/exemple/finale.mp4 , et sa voix d'origine dans
+   medias/exemple/voix_source.mp3 : tu peux t'entraîner au module 4 avec elle.
+
+
+Étape 6 — Fabriquer tes 3 premières secondes (prompt 4/5)
+On teste toute la chaîne : le rendu dessine chaque image, puis FFmpeg les assemble en
+vidéo.
+📋 Prompt à copier :
+  Fais un rendu test des 3 premières secondes de la vidéo d'exemple :
+  npm run rendu -- exemple --de 0 --a 3
+  Puis dis-moi où se trouve la vidéo d'aperçu et combien de temps ça a pris.
+
+
+✅ Résultat attendu : le fichier medias/exemple/apercu_muet.mp4 existe. Ouvre-le : 3
+secondes de vidéo, sans son.
+
+  🕐 La première fois, Remotion télécharge son propre navigateur (environ 100 Mo) :
+  patience. Ensuite, compte 1 à 3 minutes par seconde de vidéo selon ton ordinateur.
+  💡 Le message .env not found. Continuing without it. est normal : tu n'as pas (encore)
+  de fichier de réglages privés.
+
+
+Étape 7 — Les images de contrôle (prompt 5/5)
+Tu n'as pas besoin de rendre toute la vidéo pour la vérifier. Les images de contrôle, ce
+sont des photos prises à des moments précis. C'est l'outil n°1 pour repérer un défaut.
+📋 Prompt à copier :
+  Fais des images de contrôle de la vidéo d'exemple à 1, 10, 25, 40 et 55 secondes :
+  npm run rendu -- exemple --images 1,10,25,40,55
+  Puis assemble-les en une seule planche côte à côte et montre-la-moi.
+
+
+✅ Résultat attendu : une planche de 5 images. Les sous-titres sont en haut, le décor au
+centre, rien ne déborde.
+
+
+
+
+🔐 Tes réglages privés : le fichier              .env
+
+
+  💡 Une variable d'environnement, c'est un post-it collé sur ton ordinateur, que les
+  programmes lisent sans qu'il soit écrit dans le code. On y met les réglages personnels
+  (un chemin, une clé secrète). Comme ça, le jour où tu partages ton projet, tu ne
+  partages jamais tes secrets.
+
+Le kit n'a besoin d'aucune clé pour fonctionner. Le fichier .env.example est un modèle, au
+cas où.
+Pour créer ton .env (seulement si tu en as besoin) :
+1. Copie le fichier .env.example .
+2. Renomme la copie en .env (avec le point devant).
+3. Remplis la ligne voulue, par exemple NAVIGATEUR=/chemin/vers/chrome .
+Ou demande à Claude :
+  Crée mon fichier .env à partir de .env.example. Ne mets aucune valeur pour l'instant.
+  Vérifie que .env est bien listé dans .gitignore.
+
+
+
+  ⚠️ Règle d'or : une clé API (ElevenLabs ou autre) ne va jamais dans un fichier de
+  code, ni dans un message public. Toujours dans .env . Si Claude te propose d'écrire
+  une clé dans le code, réponds : « Non, mets-la dans .env et lis-la avec une variable
+  d'environnement. »
+
+
+
+
+🅱️ Variante « sans ordinateur » : tout depuis ton smartphone
+Claude Code existe aussi dans le navigateur (claude.ai → Code) et dans l'app iPhone. Dans
+ce cas, Claude travaille sur un ordinateur dans le cloud, pas sur le tien.
+Ce qui change :
+   Le projet doit être dans un dépôt GitHub (un « coffre en ligne » pour ton code). Crée
+   un compte gratuit sur github.com.
+   Pas de Studio en direct sur le téléphone : tu travailles avec les images de contrôle,
+   que Claude t'envoie dans la conversation.
+   Les rendus prennent 30 à 60 minutes dans le cloud.
+Les étapes :
+1. Mets le kit sur GitHub, une seule fois. Sur github.com, crée un dépôt privé, puis « Add
+   file → Upload files » et dépose le contenu du kit (décompressé). Cette étape est plus
+   simple depuis un ordinateur, même emprunté.
+2. Ouvre Claude Code (claude.ai → Code, ou l'app) et choisis ce dépôt.
+3. Envoie le prompt 1 ci-dessus, en ajoutant cette phrase : Je suis dans une session cloud :
+   utilise le navigateur Chromium déjà installé pour le rendu (variable NAVIGATEUR dans .env) si
+   Remotion ne peut pas télécharger le sien.
+4. Envoie ta voix (le MP3) en pièce jointe quand le module 4 te le demande. Si la pièce
+   jointe n'est pas acceptée, dépose le fichier dans le dépôt GitHub
+   ( medias/<nom>/voix_source.mp3 ).
+5. Récupère la vidéo finale : demande à Claude de te l'envoyer dans la conversation, ou de
+   la déposer dans le dépôt.
+🆘 Si ça bloque dans le cloud :
+   « Accès refusé » en téléchargeant Whisper ou un navigateur : l'environnement cloud
+   limite internet par sécurité. Dans les réglages de l'environnement, autorise
+    huggingface.co (pour Whisper). Demande à Claude : « Quel site est bloqué, et comment
+   l'autoriser dans les réglages de mon environnement ? »
+   Une session cloud est temporaire : demande à Claude de sauvegarder (« commit et push »)
+   ton travail sur GitHub avant de partir. Garde aussi ta vidéo finale.
+✅ Checklist de fin de module
+    Node.js, FFmpeg, Python et faster-whisper répondent (tableau tout ✅  ).
+     npm install est passé, et npm run verifier-code n'affiche aucune erreur.
+    J'ai vu la vidéo exemple et le catalogue dans le Studio.
+    J'ai un fichier medias/exemple/apercu_muet.mp4 de 3 secondes.
+    J'ai vu ma première planche d'images de contrôle.
+
+
+➡️ La suite
+Module 3 — La charte visuelle : les règles du style, expliquées simplement. Pourquoi ces
+couleurs, où placer les choses, et la « grammaire » de la caméra.
+La charte visuelle
+> MODULE 3
+
+
+
+
+  En une phrase : ce style tient sur une poignée de règles simples. Les connaître, c'est
+  savoir pourquoi une image « fait Curseur Mental », et donc savoir quoi demander à
+  Claude.
+
+🎯 Objectif du module : comprendre les couleurs, les polices, les zones sûres, la
+grammaire de la caméra et des impacts, et l'écriture des sous-titres.
+
+  💡 Toutes les valeurs de ce module sont rangées dans un seul fichier : src/theme.ts .
+  C'est le tableau de bord du style. Tu changes une couleur là-dedans, toute la vidéo
+  suit.
+
+
+
+
+🎨 1. Les couleurs : du noir, de l'or, un peu de blanc
+Imagine une salle de coffre-fort plongée dans le noir, avec une seule lampe dorée. C'est
+l'ambiance.
+
+ Rôle            Nom dans    Code                     Quand l'utiliser
+                  theme.ts
+
+ Le fond         C.bg         #020202                 Partout. Un noir presque pur, plus
+                                                      doux que le noir total.
+
+ Le texte        C.fg         #FFFFFF                 Les sous-titres, les mots criés.
+
+ L'or clair      C.goldHi     #FFE3A3                 La couleur reine : contours,
+ ⭐                                                    étiquettes, mots dorés.
+
+ L'or            C.gold       #E9C77B                 Les détails, les traits secondaires.
+ principal
+
+ L'or plein      OR_PLEIN     #F4C350                 Les surfaces pleines : la pièce, les
+                                                      silhouettes dorées.
+
+ Le rouge        ROUGE        #FF5A5A                 Le danger, le « non », les tampons
+                                                      d'alerte. Avec parcimonie.
+
+ Le gris         GRIS         #8A8A8A                 Ce qui est éteint, perdu, « les autres
+                                                      ».
+
+ L'équipe        SQUAD        #FFE3A3   #57E389       Quand il y a plusieurs personnages
+                              #4DB5FF   #FF6CB8       (toi en or + 3 amis).
+
+ Le violet       VIOLET       #9B5CFF                 Le mystère, la tempête. Très rare.
+
+
+Les 3 règles :
+1. L'or = ce qui compte. Si tout est doré, plus rien n'est important. Garde l'or pour
+   l'objet-symbole, les mots forts et ce qui « gagne ».
+2. Le rouge = un coup de poing. 2 ou 3 fois par vidéo, pas plus.
+3. Le gris = l'opposé de l'or. Un personnage qui devient gris, c'est un personnage qui
+   perd.
+
+  💡 Un code couleur comme #FFE3A3 , c'est la « recette » d'une couleur : un dosage de
+  rouge, de vert et de bleu. Tu peux en tester sur n'importe quel site « color picker ».
+
+
+
+
+🔤 2. Les polices : deux, pas une de plus
+ Police      Nom      Pour quoi             Pourquoi
+             court
+
+ JetBrains    JB      Sous-titres, HUD,     Une police « machine à écrire » de programmeur :
+ Mono                 étiquettes            chaque lettre a la même largeur. C'est elle qui
+                                            donne le côté terminal.
+
+ Space        SG      Gros chiffres,        Ronde et moderne : elle claque en grand.
+ Grotesk              tampons, horloges,
+                      mots criés
+
+
+Les deux sont libres (licence OFL) et déjà dans public/fonts/ .
+Les tailles de référence :
+   Sous-titres : 54 px (normal) · 88 px (mot doré ou mot crié) · 80 px (chiffre en
+   cartouche).
+   HUD (le bandeau du haut) : 25 à 32 px.
+   Étiquettes : 30 à 60 px.
+   Tampons : 40 à 96 px.
+
+
+
+
+📐 3. Les zones sûres : là où TikTok ne cache rien
+TikTok pose son interface par-dessus ta vidéo : le nom du compte et la légende en bas, les
+boutons (j'aime, commentaires, partage) à droite. Tout ce qui est dessous est perdu.
+ Zone                           Règle
+
+ Le bas (400 px)                Rien d'important. C'est là que s'affichent la légende et la
+                                musique.
+
+ La colonne de droite (120      Rien d'important. Ce sont les icônes.
+ px)
+
+ Les sous-titres                Dans un cadre de 750 px de large, à partir de 272 px du haut.
+
+ Le HUD                         À environ 190 px du haut.
+
+ Le sujet                       Au centre, autour de la ligne des 960 px.
+
+ Le décor                       Il commence sous les sous-titres (vers 480 px quand le bloc fait 3
+                                lignes).
+
+
+👉 Pour voir les zones dans le Studio : dans src/theme.ts , passe MONTRER_ZONES à true .
+Les zones interdites s'affichent en rouge, la zone des sous-titres en pointillés bleus.
+Remets false avant le rendu final.
+📋 Prompt à copier :
+  Active le calque des zones sûres (MONTRER_ZONES = true dans src/theme.ts),
+  fais des images de contrôle de ma vidéo {{NOM}} toutes les 5 secondes,
+  et liste-moi chaque moment où un élément important touche une zone rouge ou la zone des sous-
+  titres.
+  Ensuite remets MONTRER_ZONES à false.
+
+
+
+
+🎥 4. La caméra : un seul plan, qui ne s'arrête jamais
+C'est le secret du style. Il n'y a aucun cut : toute la vidéo est un plan-séquence, comme
+un drone qui survole une immense table de jeu.
+
+  💡 Le monde et la caméra. Les décors sont posés côte à côte sur une table géante (le «
+  monde ») : la scène 1 à gauche, la scène 2 un peu plus loin à droite, etc. Les décors
+  ne bougent jamais. C'est la caméra qui se déplace de l'un à l'autre. Comme un drone
+  au-dessus d'une maquette de train.
+
+Dans le code, une position de caméra s'écrit P(x, y, zoom) . Exemple : P(3600, -700, 1.0) =
+« regarde le décor posé à x = 3600, à hauteur normale ».
+
+Les 4 gestes de la caméra
+ Geste         Durée         Courbe       Quand                         L'effet
+
+ Le fouet      0,3 à         EASE_WHIP    À chaque nouvelle idée (on    La caméra part d'un coup et
+               0,42 s                     change de décor).             freine net. Avec un flou de
+                                                                        vitesse.
+ Geste            Durée      Courbe        Quand                           L'effet
+
+ Le coup de       0,14 s      EASE_WHIP    Sur un mot fort.                Un mini « punch » vers
+ zoom                                                                      l'avant (zoom × 1,06 à
+                                                                           1,12).
+
+ Le               0,4 à       EASE_MOVE    Pour recadrer (après un         Lent, rapide, lent : comme
+ mouvement        0,8 s                    coup de zoom, pour suivre       un travelling de cinéma.
+ doux                                      un personnage).
+
+ La dérive        en         —             Tout le temps, entre deux       La caméra « respire » à
+                  continu                  gestes.                         peine ( drift: 0.02 ).
+                                                                           L'image n'est jamais figée.
+
+
+     💡 Une courbe d'accélération (« easing »), c'est la façon dont un mouvement démarre et
+     s'arrête. Une voiture qui démarre doucement et freine doucement : c'est EASE_MOVE . Un
+     coup de fouet qui part sec et s'arrête sec : c'est EASE_WHIP . Ce sont deux courbes de
+     Bézier, des formules qui dessinent ces accélérations.
+
+La règle des mots : chaque geste commence sur un mot. Un fouet part 0,3 s avant le mot de
+la nouvelle idée, pour arriver pile dessus. Un coup de zoom part 0,05 s avant le mot fort.
+Extrait réel de la vidéo d'exemple ( src/videos/exemple/Video.tsx ) :
+
+     const SEGS: Seg[] = [
+       {s: Q.DEMAIN - 0.05, d: 0.14, e: EASE_WHIP, to: P(ZH, -760, 1.12), drift: 0},    // coup de zoom
+     sur « DEMAIN »
+       {s: Q.DEMAIN + 0.3, d: 0.5, e: EASE_MOVE, to: P(ZH, -720, 0.95), drift: 0.02},   // on se recule
+     doucement
+       {s: Q.VOILA - 0.3, d: 0.42, e: EASE_WHIP, to: P(ZB, -700, 1.0), drift: 0.02},    // FOUET vers
+     le décor suivant
+     ];
+
+
+Lis-le comme une partition : s = quand ça commence (en secondes), d = combien de temps
+ça dure, e = la courbe, to = où on va.
+
+
+
+
+💥 5. Les impacts : la ponctuation de la vidéo
+Un mot fort, c'est un point d'exclamation visuel. On l'empile en couches, comme un batteur
+qui frappe caisse claire, cymbale et grosse caisse en même temps.
+
+La recette d'un gros impact (sur 3 ou 4 mots par vidéo, pas plus) :
+
+ Couche     Élément du        Ce que ça fait
+            kit
+
+ 1           Stamp            Il tombe de très haut (× 3) et s'écrase en 0,16 s.
+            (tampon)
+ Couche     Élément du      Ce que ça fait
+            kit
+
+ 2           Ring           Une onde de choc qui s'agrandit et s'efface.
+            (anneau)
+
+ 3           Burst          Des petits traits qui jaillissent en étoile.
+            (éclats)
+
+ 4          Secousse        L'écran tremble 0,35 s ( SECOUSSES ).
+
+ 5          Flash           Un halo de lumière autour de l'impact ( FLASHS ).
+
+ 6          Voile           Toute l'image se teinte d'or, de rouge ou de blanc une fraction de
+                            seconde ( VOILES ).
+
+ 7          Son             Un « boom » + une « aspiration » juste avant (module 4).
+
+
+La recette d'un petit impact (mots importants, mais pas énormes) : un pop (l'élément
+apparaît en rebondissant) + un petit son.
+Les dosages :
+
+     Flashs et voiles : 3 ou 4 par vidéo. Au-delà, ça fatigue l'œil.
+     Secousses : forte (12 à 15) sur les 3 ou 4 gros impacts, légère (4 à 7) ailleurs.
+     Un changement visuel toutes les 1 à 2 secondes, toujours calé sur un mot.
+
+
+
+
+💬 6. Les sous-titres « terminal »
+Les sous-titres s'écrivent mot par mot, pile quand la voix les prononce, avec une flèche
+ > au début du bloc et un curseur _ qui clignote. Comme quelqu'un qui tape dans un
+terminal en même temps qu'il parle.
+Tu les écris dans src/videos/<nom>/blocs.txt , une ligne = un bloc (ce qui s'affiche en même
+temps à l'écran).
+
+ Tu écris                          Tu obtiens
+
+ tu remets tout à #DEMAIN#.        DEMAIN en gros, blanc, « crié »
+
+ la règle des *2 minutes*          un mot doré, souligné, qui brille
+
+ voilà [3] habitudes               un chiffre dans une cartouche dorée
+
+  et demain, / tu remets           / = retour à la ligne dans le bloc (3 lignes maximum)
+ encore.
+
+ [2~minutes]                        ~ = un espace qui ne se coupe jamais (les deux mots restent
+                                   ensemble)
+
+ // une note                       une ligne de commentaire, ignorée
+
+
+Les règles d'écriture :
+1. Un bloc = une respiration de la voix (une phrase courte ou un morceau de phrase).
+2. 3 lignes maximum, environ 20 caractères par ligne.
+3. Un seul mot fort par bloc ( #…# ou *…* ), sinon plus rien n'est fort.
+4. Les chiffres en cartouche […] : ils accrochent l'œil.
+5. Ce qui est dit est montré. Chaque idée importante prononcée a aussi son image dans le
+   décor.
+
+
+
+
+🪙 7. L'objet-symbole : la star de ta série
+Chaque vidéo de la série tourne autour d'un objet doré au centre : il brille, s'éteint,
+rebondit, se rallume au rythme de l'histoire. C'est ton logo vivant.
+
+Dans le kit, c'est le composant Symbole . Par défaut, il dessine une pièce d'or (aucune
+image nécessaire).
+
+Comment on a fait le nôtre
+Pour Curseur Mental, l'objet est un jeton. On a pris une image, Claude l'a détourée
+(retiré le fond pour ne garder que l'objet, en PNG transparent), puis il l'a animée dans
+le code : halo, reflet qui passe, lueur qui pulse, extinction en gris, rallumage avec un
+flash.
+
+Pour le tien : deux chemins
+Chemin 1 — Tu as une image (un PNG de ton objet, idéalement sur fond uni) :
+📋 Prompt à copier :
+  Voici l'image de mon objet-symbole : {{CHEMIN_DE_L_IMAGE}}.
+  1. Détoure-la : retire le fond pour garder seulement l'objet, en PNG transparent, carré, environ
+  800 × 800 px.
+  2. Enregistre-la dans public/symbole.png.
+  3. Dans ma vidéo {{NOM}}, utilise-la dans le composant Symbole avec image="symbole.png".
+  4. Fais une image de contrôle pour me montrer le résultat.
+
+
+Chemin 2 — Tu n'as pas d'image : demande à Claude de la dessiner en code (SVG), dans le
+style néon doré du kit.
+📋 Prompt à copier :
+  Dessine en SVG un objet-symbole pour ma série : {{TON_OBJET : une ampoule, un haltère, un
+  cerveau…}}.
+  Style : néon doré comme la pièce du composant Symbole (contour #FFE3A3, remplissage #F4C350, lueur
+  glowS).
+  Fais-en une variante du composant Symbole, avec les mêmes réglages (lum, eteint, reflets),
+  puis montre-le-moi dans une image de contrôle.
+  💡 Sois créatif. L'objet, c'est ce qui rend ta série reconnaissable en un dixième de
+  seconde. Choisis-le simple (lisible en petit), lié à ta niche, et garde-le dans toutes
+  tes vidéos.
+
+
+  ⚠️ Les droits : n'utilise pas un logo ou un personnage qui appartient à quelqu'un
+  d'autre (marque, jeu vidéo, célébrité) dans une vidéo que tu monétises. Prends une
+  image que tu as le droit d'utiliser, ou dessine-la.
+
+
+
+
+🧭 8. Les autres règles de composition
+1. Une idée = un décor. Nouvelle idée → fouet vers un nouveau décor.
+2. Le sujet au centre, toujours. L'œil ne doit pas chercher.
+3. Ce qui sort, sort vraiment. Un objet qui s'envole doit quitter l'écran ou s'effacer,
+   jamais rester coincé par-dessus les sous-titres.
+4. La première image est forte : l'objet-symbole est là dès la 1re image.
+5. La fin peut boucler : si la dernière image ressemble à la première, la vidéo se relance
+   sans couture (et on la regarde deux fois).
+6. Le HUD en haut rappelle la série ( > TA SÉRIE ) et le sujet du jour (l'étiquette dorée à
+   droite).
+
+
+
+
+✅ Checklist de fin de module
+    Je sais où changer les couleurs ( src/theme.ts ).
+    Je connais les 4 gestes de la caméra (fouet, coup de zoom, mouvement doux, dérive).
+    Je sais empiler un gros impact (tampon + anneau + éclats + secousse + flash + son).
+    Je sais écrire un bloc de sous-titres avec * , # , [ ] , / et ~ .
+    J'ai une idée de mon objet-symbole.
+
+
+➡️ La suite
+Module 4 — Le pipeline de A à Z : on fabrique une vidéo complète, de ta voix jusqu'au
+fichier prêt à publier.
+Le pipeline de A à Z
+> MODULE 4
+
+
+
+
+  En une phrase : 16 étapes courtes, toujours dans le même ordre, de ton texte jusqu'au
+  fichier MP4 prêt à publier. Chaque étape a sa commande et son prompt.
+
+🎯 Objectif du module : fabriquer ta première vraie vidéo, de bout en bout.
+
+🗺️ La carte du voyage
+   TEXTE ──► 1. nouvelle vidéo ──► 2. blocs ──► 3. maquette (on voit déjà la vidéo, sans voix)
+                                                   │
+   VOIX ───► 4. voix ElevenLabs ──► 5. npm run voix ──► 6. npm run sous-titres
+                                                   │
+   IMAGE ──► 7. décors + ancres ──► 8. caméra ──► 9. scènes ──► 10. planche de contrôle
+                                                   │
+   SON ────► 11. bruitages ──► 12. musique ──► 13. mix
+                                                   │
+   SORTIE ─► 14. rendu ──► 15. export ──► 16. vérification et rangement
+
+
+
+  💡 Le principe qui sauve des heures : tout est calé sur les mots, pas sur des
+  secondes. Si tu refais ta voix plus tard, tu relances les étapes 5, 6, 11 et 13 :
+  toute la vidéo se recale toute seule.
+
+Les commandes, en un coup d'œil (remplace <nom> par le nom de ta vidéo) :
+
+ Commande                                      Ce qu'elle fait
+
+ npm run nouvelle -- <nom>                     Crée le dossier d'une nouvelle vidéo.
+
+ npm run maquette -- <nom>                     Sous-titres avec un minutage estimé (sans voix).
+
+ npm run voix -- <nom>                         Prépare la voix et repère chaque mot.
+
+ npm run sous-titres -- <nom>                  Cale les sous-titres sur la vraie voix.
+
+ npm run studio                                Ouvre la salle de projection.
+
+ npm run rendu -- <nom> --images 2,10,30       Images de contrôle.
+
+ npm run bruitages -- <nom>                    Place les sons.
+
+ npm run mix -- <nom>                          Mélange voix, musique, bruitages.
+
+ npm run rendu -- <nom>                        Dessine toutes les images.
+
+ npm run export -- <nom>                       Fabrique le MP4 final.
+ Commande                                       Ce qu'elle fait
+
+ npm run verifier -- <nom>                      Le contrôle technique.
+
+
+  💡 Le -- dans npm run voix -- routine-matin veut dire : « ce qui suit est pour le
+  script, pas pour npm ». Ne l'oublie pas.
+
+Tu peux taper ces commandes toi-même, ou simplement demander à Claude : « lance npm run
+voix -- routine-matin ».
+
+
+
+
+ÉTAPE 1 — Créer la nouvelle vidéo
+🎯 Avoir un dossier propre pour ta vidéo, déjà branché au Studio.
+👉 Choisis un nom court, en minuscules, sans accent ni espace (des tirets si besoin) :
+routine-matin , 3-erreurs-argent …
+
+📋 Prompt à copier :
+  Crée une nouvelle vidéo nommée {{NOM}} avec « npm run nouvelle -- {{NOM}} ».
+
+
+✅ Tu as src/videos/{{NOM}}/ (le plan) et medias/{{NOM}}/ (les fichiers lourds). La vidéo
+apparaît dans la liste du Studio.
+
+
+
+
+ÉTAPE 2 — Découper ton texte en blocs
+🎯 Transformer ton script en blocs de sous-titres (module 3, partie 6).
+📋 Prompt à copier :
+  Voici le script de ma vidéo {{NOM}} :
+  """
+  {{COLLE TON TEXTE ICI}}
+  """
+  Écris-le dans src/videos/{{NOM}}/blocs.txt en suivant les règles du guide :
+  - une ligne = un bloc = une respiration de la voix ;
+  - 3 lignes maximum par bloc (séparées par « / »), environ 20 caractères par ligne ;
+  - un seul mot fort par bloc : #MOT# pour un mot crié, *mot* pour un mot doré ;
+  - les chiffres importants en cartouche : [3], [2~minutes] ;
+  - ne change AUCUN mot de mon texte, seulement le découpage et le balisage.
+  Montre-moi le résultat, bloc par bloc, numérotés à partir de 0.
+
+
+✅ Un fichier blocs.txt avec tes blocs, numérotés à partir de 0.
+🔍 Relis : chaque mot de ton texte est là, dans l'ordre. Les numéros de bloc te serviront
+tout le temps (« bloc 4, mot maintenant »).
+ÉTAPE 3 — La maquette (voir la vidéo avant d'avoir la voix)
+🎯 Avoir des sous-titres qui défilent à un rythme réaliste, pour construire les scènes
+avant d'enregistrer la voix.
+📋 Prompt à copier :
+  Lance « npm run maquette -- {{NOM}} » puis dis-moi la durée estimée de la vidéo.
+
+
+✅ Dans le Studio, ta vidéo affiche les sous-titres au rythme d'une voix posée (environ
+2,3 mots par seconde).
+
+  💡 Pourquoi c'est utile ? Tu peux travailler les images pendant que tu peaufines ta
+  voix. Quand la vraie voix arrive (étape 6), tout se recale, puisque chaque scène est
+  accrochée à un mot.
+
+
+
+
+ÉTAPE 4 — Créer ta voix sur ElevenLabs
+🎯 Un fichier MP3 propre de ta voix off.
+👉 Dans ElevenLabs (module 1) :
+1. Ouvre Text to Speech, choisis le modèle Eleven v3.
+2. Choisis ta voix (toujours la même pour toute la série : c'est ton identité sonore).
+3. Colle ton texte tel quel, avec les balises d'émotion si tu veux ( [excited] ,
+    [whispers] , [pause] …).
+4. Génère, écoute, regénère les phrases ratées.
+5. Télécharge le MP3.
+6. Range-le dans medias/{{NOM}}/ et renomme-le voix_source.mp3 .
+Avec le connecteur ElevenLabs relié à Claude (module 1), tu peux le demander directement :
+
+  Avec ElevenLabs, génère ma voix off avec le modèle Eleven v3 et la voix {{NOM_DE_LA_VOIX}}.
+  Le texte est dans src/videos/{{NOM}}/blocs.txt (enlève les balises * # [ ] / ~ et les lignes //).
+  Enregistre le résultat dans medias/{{NOM}}/voix_source.mp3.
+
+
+🆘 La voix lit « astérisque » ou « crochet » ? Tu as collé le texte balisé. Colle la
+version sans * # [ ] / .
+
+
+
+
+ÉTAPE 5 — Préparer la voix (            npm run voix   )
+🎯 Une voix au bon format, aux bons silences, au bon volume, avec l'heure exacte de chaque
+mot.
+📋 Prompt à copier :
+  Lance « npm run voix -- {{NOM}} ». Explique-moi le résultat en 3 phrases :
+  combien de blancs ont été resserrés, la durée avant/après, et ce que Whisper a entendu.
+
+
+Ce que fait la machine :
+
+1. Elle convertit la voix au format de travail.
+2. Elle resserre les blancs : les silences trop longs entre deux phrases sont raccourcis
+   (0,18 s gardé pour un long silence, 0,08 s pour un court). C'est ce qui donne ce rythme
+   tendu, sans temps mort.
+3. Elle règle le volume à −17,5 LUFS.
+4. Whisper écoute et note l'heure de chaque mot ( medias/{{NOM}}/mots_voix.json ).
+
+  ⚠️ Pourquoi on n'accélère JAMAIS la voix : une voix accélérée sonne « robot pressé »,
+  et le cerveau du spectateur le sent tout de suite. On ne coupe que dans les silences,
+  avec des fondus de 10 millisecondes. La voix garde son naturel, la vidéo gagne en
+  rythme.
+
+
+  💡 LUFS, c'est l'unité du volume ressenti par l'oreille (pas juste la hauteur de la
+  vague). TikTok joue tout autour de −14 LUFS.
+
+Options utiles :
+   npm run voix -- {{NOM}} --serre : resserre plus fort (vidéo très rythmée).
+   npm run voix -- {{NOM}} --sans-resserrer : garde tes silences tels quels.
+   npm run voix -- {{NOM}} --modele small : ordinateur lent (un peu moins précis).
+
+🆘 La première fois, Whisper se télécharge (environ 1,5 Go) : 5 à 10 minutes. Ensuite, 1 à
+3 minutes par vidéo.
+
+
+
+
+ÉTAPE 6 — Caler les sous-titres sur la voix (                 npm run sous-titres   )
+🎯 Chaque mot affiché pile au moment où il est prononcé.
+📋 Prompt à copier :
+  Lance « npm run sous-titres -- {{NOM}} ».
+  Dis-moi le pourcentage d'alignement et liste les mots « à vérifier ».
+  Pour chaque mot à vérifier, écoute la forme d'onde de medias/{{NOM}}/voix.wav autour de ce moment
+  et dis-moi si la correction proposée est juste. Si oui, ajoute-la dans
+  src/videos/{{NOM}}/corrections.txt,
+  puis relance la commande.
+
+
+✅ Alignement : 9X % . Au-dessus de 90 %, c'est bon.
+Les deux outils de correction :
+ Fichier            Quand                                                     Exemple de ligne
+
+ corrections.txt    Un mot apparaît un peu en retard (souvent le 1er           4 0 12.35 = bloc 4,
+                    mot après un silence : Whisper le place trop tard).       mot n°0, à 12,35 s
+
+ alias.txt          Whisper entend mal un mot (souvent un nom propre).         miku = miscoup = «
+                                                                              affiché = entendu »
+
+
+🔍 Dans le Studio, lis la vidéo avec le son : chaque mot doit s'écrire au moment exact où
+tu l'entends.
+🆘 Alignement sous 80 % ? Le texte de blocs.txt ne correspond pas à ce qui est dit (une
+phrase changée pendant l'enregistrement). Corrige blocs.txt pour qu'il colle mot pour mot
+à la voix.
+
+
+
+
+ÉTAPE 7 — Découper en décors et poser les ancres
+🎯 Décider quelles idées auront leur décor, et sur quels mots les choses arrivent.
+ 💡 Une ancre, c'est une punaise plantée sur un mot de la voix. Dans le code :
+  Q.MAINTENANT = a(5, 'maintenant') = « le moment où le mot maintenant du bloc 5 est
+  prononcé ». Toutes les animations s'accrochent à ces punaises.
+
+📋 Prompt à copier :
+  Pour ma vidéo {{NOM}}, lis src/videos/{{NOM}}/blocs.txt et src/videos/exemple/Video.tsx (le
+  modèle).
+  1. Propose-moi un découpage en décors : une idée = un décor. Pour chacun : son nom, les blocs
+  qu'il couvre,
+     et ce qu'on y voit (en t'aidant des composants du catalogue, module 5 du guide).
+  2. Liste les ancres nécessaires (mots clés, mots forts, chiffres), au format Q.NOM = a(bloc,
+  'mot').
+  3. Repère les 3 ou 4 GROS impacts (tampon + anneau + flash + secousse).
+  Ne code rien encore : présente-moi le plan sous forme de tableau.
+  {{TES INDICATIONS VISUELLES, si tu en as : « sur ce mot je veux voir… »}}
+
+
+✅ Un tableau : décor, blocs, visuels, ancres. Valide-le ou corrige-le avant de passer à
+la suite. C'est ton storyboard.
+
+
+
+
+ÉTAPE 8 — Écrire la caméra
+🎯 Le plan-séquence : un mouvement par idée, calé sur les mots (module 3, partie 4).
+📋 Prompt à copier :
+  Code maintenant dans src/videos/{{NOM}}/Video.tsx, en suivant exactement l'organisation de la
+  vidéo d'exemple :
+  les ANCRES, le MONDE (un décor tous les 4000 px environ en x), puis la CAMÉRA (SEGS) :
+  - un fouet (EASE_WHIP, 0,42 s, qui démarre 0,3 s avant le mot) à chaque nouveau décor ;
+  - un coup de zoom (0,14 s, zoom 1,06 à 1,12) sur chaque mot fort, suivi d'un recul doux
+  (EASE_MOVE) ;
+  - une dérive de 0.02 entre les mouvements.
+  Pour l'instant, mets juste l'objet-symbole et une étiquette GoldTag avec le nom de chaque décor,
+  pour tester le trajet.
+  Vérifie avec « npm run verifier-code », puis fais des images de contrôle au milieu de chaque
+  décor.
+
+
+✅ Dans le Studio, la caméra file de décor en décor, au rythme des mots.
+
+ÉTAPE 9 — Poser les scènes, une par une
+🎯 Remplir chaque décor avec ses visuels, chacun déclenché par un mot.
+👉 Procède décor par décor. Un prompt par scène, puis une vérification. C'est plus sûr
+qu'un énorme prompt.
+📋 Prompt à copier (à répéter pour chaque scène) :
+  Scène « {{NOM_DE_LA_SCÈNE}} » (blocs {{X}} à {{Y}}) de ma vidéo {{NOM}}.
+  Ce que dit la voix : « {{LA PHRASE}} ».
+  Ce que je veux voir :
+  - sur « {{MOT 1}} » : {{ce qui apparaît / bouge}} ;
+  - sur « {{MOT 2}} » : {{…}} ;
+  - sur « {{MOT FORT}} » : un gros impact (Stamp + Ring + Burst + secousse + flash).
+  Utilise en priorité les composants du kit (src/components). Respecte la charte : sujet centré,
+  rien dans les zones interdites, rien par-dessus les sous-titres.
+  Ensuite : « npm run verifier-code », puis des images de contrôle sur chacun de ces mots, en
+  planche.
+
+
+✅ Chaque visuel apparaît sur son mot, au centre, sans chevaucher les sous-titres.
+ 💡 « Tout ce qui est dit est montré » : si la voix dit « 2 minutes », on voit une
+  horloge et « 2 MINUTES ». Si elle dit « ton téléphone dans une autre pièce », on voit
+  le téléphone partir dans une autre pièce. C'est la règle qui rend le style si clair.
+
+
+
+
+ÉTAPE 10 — La planche de contrôle
+🎯 Repérer les défauts sans faire le rendu complet.
+📋 Prompt à copier :
+  Fais une planche de contrôle de ma vidéo {{NOM}} : une image toutes les 2 secondes, plus une image
+  sur chaque
+  ancre importante. Regarde chaque image et liste les problèmes : élément coupé au bord,
+  chevauchement avec les
+  sous-titres, zone interdite, écran vide, texte illisible. Propose une correction pour chacun.
+
+
+✅ Une liste de problèmes, avec leur correction. Corrige, refais la planche, jusqu'à ce
+qu'elle soit propre.
+🔍 Les 5 défauts les plus fréquents :
+1. Un élément coupé au bord pendant un mouvement de caméra.
+2. Un décor qui monte sous les sous-titres quand le bloc fait 3 lignes.
+3. Un objet qui reste coincé à l'écran au lieu de sortir.
+4. Un écran vide (la caméra arrive avant que le décor apparaisse).
+5. Deux éléments l'un sur l'autre (un tampon sur un personnage).
+
+
+
+
+ÉTAPE 11 — Les bruitages
+🎯 200 à 300 petits sons discrets, chacun sur un mot ou un mouvement.
+Les sons sont listés dans src/videos/{{NOM}}/bruitages.txt , une ligne par son :
+
+  // bloc mot             décalage son           volume
+  0     demain           -0.03    aspiration    -18
+  0     demain                    boom          -8
+  2     voila            -0.3     whoosh        -17
+
+
+Les sons disponibles : les 21 fichiers du dossier sons/ (whoosh, pop, tampon, impact
+grave, pièces, verre cassé, étincelles, jackpot…) plus 8 sons fabriqués par la machine :
+ boom , montee , blip , ping , ding , erreur , tic , battement .
+
+La grammaire du son (elle suit celle de l'image) :
+
+ À l'image                            Le son
+
+ Un fouet de caméra                   whoosh (son souffle le plus fort tombe pile sur le mot)
+
+ Un élément qui apparaît              pop (discret, −18 à −20)
+
+ Un gros impact                       aspiration juste avant + boom + tampon ou impact_grave
+
+ Une notification                     ping
+
+ Une bonne réponse / une mauvaise     ding / erreur
+
+ Une montée de tension                montee (avec une durée : montee -18 1.6 )
+
+
+📋 Prompt à copier :
+  Écris les bruitages de ma vidéo {{NOM}} dans src/videos/{{NOM}}/bruitages.txt,
+  en suivant la grammaire du son du guide et l'exemple src/videos/exemple/bruitages.txt :
+  un whoosh sur chaque fouet de caméra, un pop sur chaque apparition, aspiration + boom sur les gros
+  impacts.
+  Reste discret : la plupart des sons entre −16 et −22. Puis lance « npm run bruitages -- {{NOM}} ».
+
+
+
+  ⚠️ Moins, c'est mieux. Des bruitages trop forts « font cheap ». Ils doivent se sentir
+  plus que s'entendre : environ 19 dB sous la voix.
+
+
+
+
+ÉTAPE 12 — La musique (facultative)
+🎯 Une musique qui porte la vidéo sans jamais couvrir la voix, avec son moment fort (le «
+drop ») pile sur ton mot fort.
+👉 Pose ta musique libre de droits dans medias/{{NOM}}/musique.mp3 .
+ 💡 Le drop, c'est le moment où la musique « explose » après une montée. Si ce moment
+  tombe sur ton mot fort (le tampon qui s'écrase), l'effet est décuplé.
+
+Les réglages vont dans src/videos/{{NOM}}/musique.txt :
+
+  drop = 0 demain       // le mot où doit tomber le drop (bloc + mot)
+  drop_musique = 12.4   // la seconde du fichier musique où se trouve ce drop
+  volume = 0.27         // le volume sous la voix (0.27 = le réglage de la série)
+  fort = 16 entier      // facultatif : la musique remonte un instant sur ce mot
+
+
+📋 Prompt à copier :
+  J'ai posé ma musique dans medias/{{NOM}}/musique.mp3. Trouve la seconde exacte de son premier gros
+  drop
+  (analyse le volume des basses), et règle src/videos/{{NOM}}/musique.txt pour que ce drop tombe sur
+  le mot
+  « {{TON MOT FORT}} » du bloc {{N}}. Vérifie que la musique couvre toute la vidéo SANS jamais
+  repartir du début.
+
+
+Les règles appliquées automatiquement :
+  la musique est jouée une seule fois (jamais de boucle audible) ;
+  elle reste à 0,27 sous la voix, remonte à 0,58 sur le drop ;
+  là où un mot est couvert, elle se creuse un instant (« creux automatiques ») ;
+  elle remonte après le dernier mot, puis s'éteint.
+ÉTAPE 13 — Le mix (         npm run mix   )
+🎯 Une seule bande-son, à −14 LUFS, la voix toujours au premier plan.
+📋 Prompt à copier :
+  Lance « npm run mix -- {{NOM}} » puis « npm run verifier -- {{NOM}} ».
+  Dis-moi le volume final et si un mot est couvert par la musique.
+
+
+✅ Mix : -14.0 LUFS , et dans la vérification : « La voix passe au-dessus de la musique sur
+TOUS les mots ».
+Ce que tu obtiens dans medias/{{NOM}}/ :
+   mix.wav : la bande-son finale ;
+   mix_sans_musique.wav : la même sans musique (utile si TikTok bloque ta musique, ou pour
+  mettre un son tendance de l'app) ;
+   stems/ : chaque piste séparée (voix, musique, bruitages).
+
+🆘 « Mots couverts par la musique » ? Baisse volume dans musique.txt (0,22 au lieu de
+0,27), puis relance le mix.
+
+
+
+
+ÉTAPE 14 — Le rendu (          npm run rendu   )
+🎯 Dessiner les 3 600 à 4 500 images de ta vidéo.
+📋 Prompt à copier :
+  Lance le rendu complet de ma vidéo {{NOM}} : « npm run rendu -- {{NOM}} ».
+  Donne-moi des nouvelles toutes les 5 minutes (pourcentage et temps restant).
+
+
+✅ ✅ 3696 images en 18.4 min et un aperçu medias/{{NOM}}/apercu_muet.mp4 .
+ 💡 Pourquoi image par image ? Le rendu « vidéo » classique de Remotion va plus vite,
+  mais il livre parfois une image ratée (un halo coupé, un morceau de décor collé), qui
+  se voit comme un flash. Ici, chaque image est dessinée dans une page neuve : plus
+  lent, mais zéro image ratée.
+
+🆘 Le rendu s'est arrêté (coupure, veille, fermeture) ? Relance la même commande : il
+reprend là où il s'était arrêté.
+
+
+
+
+ÉTAPE 15 — L'export (         npm run export   )
+🎯 Le fichier MP4 final, en qualité maximale pour TikTok.
+📋 Prompt à copier :
+  Lance « npm run export -- {{NOM}} ».
+
+
+✅ medias/{{NOM}}/finale.mp4 (et finale_sans_musique.mp4 ).
+Les réglages, et pourquoi :
+
+ Réglage       Valeur                    Pourquoi
+
+ Format        1080 × 1920, 60           Le maximum accepté par TikTok : mouvements fluides.
+               images/s
+
+ Codec         H.264 (x264),             Le format que TikTok lit partout sans souci.
+               profil High 4.2
+
+ Qualité       crf 15 , preset           Très haute qualité : TikTok recompresse ta vidéo, alors on
+               slow                      lui donne le meilleur original possible.
+
+ Débit max     22 Mb/s                   Assez pour les dorés et les lueurs, sans dépasser ce que
+                                         TikTok accepte.
+
+ Son           AAC 320 kb/s              La meilleure qualité AAC courante.
+
+ +faststart    —                         La vidéo commence à se lire avant d'être entièrement
+                                         téléchargée.
+
+
+
+
+ÉTAPE 16 — Vérifier et ranger
+🎯 Le contrôle technique final, puis un projet rangé.
+📋 Prompt à copier :
+  Lance « npm run verifier -- {{NOM}} » et explique-moi chaque ligne qui n'est pas   ✅.
+✅ Bilan sans ❌. Les ⚠️ sont à regarder (un « changement de lumière très bref » peut être
+un de tes flashs voulus).
+Ranger :
+
+1. Copie finale.mp4 là où tu ranges tes vidéos publiées, avec un nom clair : 2026-12-01
+   Routine du matin.mp4 .
+2. Libère de la place : le dossier medias/{{NOM}}/images/ pèse 500 Mo à 1 Go. Une fois la
+   vidéo publiée et sauvegardée, tu peux le supprimer (tu pourras toujours refaire le
+   rendu).
+📋 Prompt à copier :
+  Ma vidéo {{NOM}} est publiée et sauvegardée. Supprime le dossier medias/{{NOM}}/images/
+  pour libérer de la place, et dis-moi combien d'espace j'ai récupéré. Ne touche à rien d'autre.
+
+
+Passe ensuite la checklist du module 10 avant de publier.
+🔁 Et si je change quelque chose après coup ?
+ Tu changes…                             Tu relances…
+
+ La voix (nouvel enregistrement)          voix → sous-titres → bruitages → mix → rendu →
+                                          export
+
+ Le texte d'un bloc (sans changer la      sous-titres → rendu → export
+ voix)
+
+ Une scène (image)                        rendu → export
+
+ Les bruitages ou la musique              bruitages et/ou mix → export (pas besoin de refaire
+                                         le rendu !)
+
+
+📋 Prompt à copier :
+  J'ai remplacé la voix de ma vidéo {{NOM}} (nouveau medias/{{NOM}}/voix_source.mp3).
+  Relance toute la chaîne son et sous-titres (voix, sous-titres, bruitages, mix),
+  vérifie que toutes les ancres de Video.tsx existent encore, puis fais une planche de contrôle.
+
+
+
+
+✅ Checklist de fin de module
+    Ma voix est préparée, et l'alignement est au-dessus de 90 %.
+    Mes scènes sont posées, et la planche de contrôle est propre.
+    Bruitages et musique placés, mix à −14 LUFS, voix au-dessus partout.
+    Rendu complet, export, vérification sans      ❌.
+    Ma vidéo finale.mp4 est rangée.
+
+
+➡️ La suite
+Module 5 — La bibliothèque de visuels : chaque élément du kit, ce qu'il fait, comment le
+régler.
+La bibliothèque de visuels
+> MODULE 5
+
+
+
+
+  En une phrase : le kit contient 41 « briques » visuelles prêtes à l'emploi (tampons,
+  horloges, personnages, coffres, jauges…). Ce module te montre chacune, ce qu'elle
+  fait, et comment la régler.
+
+🎯 Objectif du module : savoir quoi demander à Claude, avec le bon nom, pour chaque idée
+de ta vidéo.
+
+  💡 Tu n'as pas besoin de lire ce module d'une traite. C'est un catalogue, comme celui
+  d'un magasin de meubles : tu le feuillettes quand tu cherches une idée pour une scène.
+  Pour les voir bouger, ouvre la composition catalogue dans le Studio.
+
+
+
+
+🧩 Comment marche une brique (5 minutes pour tout comprendre)
+Un composant, c'est un tampon encreur
+
+  💡 Un composant, c'est un modèle réutilisable, comme un tampon encreur : tu le poses
+  où tu veux, autant de fois que tu veux, avec l'encre que tu veux. Dans le code, il
+  s'écrit comme une balise : <Stamp … /> .
+
+Les réglages d'un composant s'appellent ses props (ses « propriétés »). On les écrit nom=
+{valeur} :
+
+
+  <Stamp x={540} y={1000} txt="OFFICIEL" s={1} col={ROUGE} rot={-10} size={96} />
+
+
+= « un tampon, posé en (540, 1000), qui dit OFFICIEL, taille normale, rouge, penché de
+−10°, lettres de 96 px ».
+
+Les réglages qu'on retrouve partout
+ Prop             Ce que c'est
+
+ x, y             La position dans le décor, en pixels. y négatif = plus haut.
+
+ s                L'échelle : 1 = taille normale, 0 = invisible, 2 = double. C'est elle qu'on
+                  anime pour faire « apparaître » un élément.
+
+ t                Le temps actuel, en secondes. Les éléments animés en ont besoin pour bouger
+                  tout seuls (une flamme, une aiguille).
+
+ t0               Le moment de déclenchement (une explosion, une onde de choc). En général : une
+                  ancre, comme Q.DEMAIN .
+
+ op               L'opacité : 1 = visible, 0 = transparent.
+ Prop             Ce que c'est
+
+ col , fill ,     La couleur ( C.goldHi , ROUGE , GRIS , '#57E389' …).
+ color
+
+
+Les 6 petites formules d'animation
+Ce sont les verbes de l'animation. Tu les verras dans tout le code (fichier
+ src/engine/maths.ts ) :
+
+ Formule          Ce qu'elle donne                           Exemple
+
+  pop(t, t0,      0 avant t0 , puis rebondit jusqu'à 1        s={pop(t, Q.TROIS, 0.35)} : apparaît
+ durée)           (une apparition qui claque).               sur « trois »
+
+  prog(t, t0,     Monte de 0 à 1, en ligne droite, à          strike={prog(t, Q.SOIR, 0.3)} :
+ durée)           partir de t0 .                             barre l'heure sur « soir »
+
+ eOut(x)          Adoucit une montée : rapide au début,       open={eOut(prog(t, Q.CLE, 0.6))}
+                  douce à la fin.
+
+ win(t, a, b)     Une fenêtre : apparaît à a ,                hi={win(t, Q.MOT1, Q.MOT2)}
+                  disparaît à b (avec fondus).
+
+ lerp(a, b, x)    Passe de la valeur a à la valeur b          x={lerp(200, 880, prog(t, Q.PART,
+                  quand x va de 0 à 1.                       1.8))} : traverse l'écran
+
+  bosse(t, t0,    Une bosse rapide autour de t0 (un           lum={1 + bosse(t, Q.OR, 0.5)}
+ force)           éclat de lumière).
+
+
+  💡 Le modèle à retenir : s={pop(t, Q.MOT, 0.35)} = « cet élément apparaît en
+  rebondissant, en 0,35 s, quand la voix dit MOT ». 80 % des animations du style, c'est
+  cette ligne.
+
+
+Un exemple complet, tiré de la vidéo d'exemple
+La scène « habitude 1 » : une étiquette, une horloge qui fait 2 minutes, et le tampon
+MAINTENANT ( src/videos/exemple/Video.tsx , extrait simplifié) :
+
+  <GoldTag x={ZC} y={-1060} t="HABITUDE 1" size={40} s={pop(t, Q.H1 - 0.1, 0.35)} />
+  <BigClock x={ZC} y={-720} r={230 * pop(t, Q.H1, 0.4)} mins={mins} />
+  {t > Q.MIN2 ? <Lab x={ZC} y={-420} t="2 MINUTES" size={48} fill={C.goldHi} font="SG" op={prog(t,
+  Q.MIN2, 0.3)} /> : null}
+  {t > Q.MAINTENANT - 0.06 ? <Stamp x={ZC} y={-560} txt="MAINTENANT" s={1 + 2 * (1 - eOut(prog(t,
+  Q.MAINTENANT - 0.06, 0.16)))} col={C.goldHi} rot={-8} size={70} fillBg /> : null}
+
+
+Lis-le à voix haute : « l'étiquette apparaît un poil avant habitude ; l'horloge grandit
+sur habitude ; le texte 2 MINUTES apparaît en fondu sur 2 minutes ; le tampon tombe de 3
+fois sa taille et s'écrase sur maintenant ».
+  💡 {condition ? <Élément /> : null} veut dire : « affiche cet élément seulement si la
+  condition est vraie ». Ici : seulement après le mot.
+
+
+Dans les exemples ci-dessous
+Chaque exemple est le code réel et testé du catalogue du kit
+( src/videos/catalogue/Catalogue.tsx ). Dans ce code :
+   X et Y = le centre de la vitrine (540, 1000) ;
+   t = le temps depuis le début de la fiche (0 à 2,5 s).
+
+Dans ta vidéo, remplace X , Y par la position dans ton décor, et les moments (0.4, 1.2…)
+par tes ancres ( Q.MOT ).
+📋 Prompt à copier, pour utiliser une brique :
+  Dans la scène {{NOM_DE_LA_SCÈNE}} de ma vidéo {{NOM}}, ajoute le composant {{NOM_DU_COMPOSANT}}
+  (regarde comment il est utilisé dans src/videos/catalogue/Catalogue.tsx).
+  Il apparaît sur le mot « {{MOT}} » du bloc {{N}} (crée l'ancre si elle n'existe pas),
+  au centre du décor, sans toucher les sous-titres. Réglages : {{ex. texte « OFFICIEL », rouge,
+  incliné}}.
+  Puis fais une image de contrôle 0,5 s après le mot.
+
+
+
+
+L'objet-symbole
+01. Symbole (pièce d'or)
+L'objet-symbole : la star de ta série (une pièce d'or par défaut, ou ton image PNG).
+Ce que tu peux régler : taille (1 = 400 px) · lum (1 =
+normal, 1.5 = brille fort) · eteint (0 → 1 : il devient gris
+et terne) · ecrase (0 → 1 : il s'aplatit, comme écrasé) ·
+ tourne (true : il tourne sur lui-même) · reflets (les moments
+où un reflet passe : [[début, durée]] ) · image (ton PNG dans
+ public/ )
+
+Fichier : src/engine/Symbole.tsx
+
+  <Symbole t={t} x={X} y={Y} taille={0.9} reflets={[[0.6, 0.6]]} lum={1
+  + 0.4 * Math.exp(-Math.pow((t - 1.2) / 0.2, 2))} />
+
+
+
+02. Symbole éteint → allumé
+Le même composant, avec un autre réglage.
+Ce que tu peux régler : taille (1 = 400 px) · lum (1 = normal, 1.5 = brille fort) ·
+ eteint (0 → 1 : il devient gris et terne) · ecrase (0 → 1 : il s'aplatit, comme écrasé) ·
+ tourne (true : il tourne sur lui-même) · reflets (les moments où un reflet passe :
+ [[début, durée]] ) · image (ton PNG dans public/ )
+Fichier : src/engine/Symbole.tsx
+
+  <Symbole t={t} x={X} y={Y} taille={0.9} eteint={1 - prog(t, 0.8,
+  0.6)} lum={1 + 0.5 * prog(t, 1.2, 0.5)} />
+
+
+
+
+Le texte et la ponctuation
+03. Lab (texte simple)
+Un texte simple, centré, dans la police mono ou titre.
+Ce que tu peux régler : t (le texte) · size (taille en px) ·
+ fill (couleur) · font ( 'JB' mono ou 'SG' titre) · anchor
+(alignement) · op (opacité)
+Fichier : src/components/texte.tsx
+
+  <Lab x={X} y={Y} t="TEXTE EN MONO" size={64} w={800} fill={C.goldHi}
+  />
+
+
+
+
+04. GoldTag (étiquette dorée)
+Une étiquette en or massif (texte noir sur fond doré), ou blanche avec white .
+Ce que tu peux régler : t · size · s (échelle, pour la faire
+apparaître avec pop ) · glow (lueur 0 → 1) · white
+Fichier : src/components/texte.tsx
+
+  <GoldTag x={X} y={Y} t="ÉTIQUETTE DORÉE" size={56} s={pop(t, 0.2,
+  0.4)} glow={0.5} />
+
+
+
+
+05. Stamp (tampon qui s'écrase)
+Le tampon qui s'écrase : LA ponctuation des mots forts.
+Ce que tu peux régler : txt · s (échelle : de 3 à 1 en 0,16 s pour l'effet « écrasé ») ·
+ col (couleur) · rot (inclinaison en degrés) · size · fillBg (fond plein derrière le
+texte)
+Fichier : src/components/texte.tsx
+  <Stamp x={X} y={Y} txt="OFFICIEL" s={t > 0.4 ? 1 + 2 * (1 -
+  eOut(prog(t, 0.4, 0.16))) : 0} col={ROUGE} rot={-10} size={96} />
+
+
+
+
+06. BigNum (gros chiffre)
+Un gros chiffre en contour lumineux (police titre).
+Ce que tu peux régler : t (le texte : « 3 », « ×15 »…) · s
+(échelle) · col · op
+Fichier : src/components/texte.tsx
+
+  <BigNum x={X} y={Y} t="×15" s={1.6 * pop(t, 0.3, 0.4)} />
+
+
+
+
+07. Digital (horloge digitale, barrée)
+Une heure en afficheur digital, qu'on peut barrer.
+Ce que tu peux régler : txt (« 22:00 ») · s · col · strike
+(0 → 1 : le trait rouge qui barre)
+Fichier : src/components/texte.tsx
+
+  <Digital x={X} y={Y} s={1} txt="22:00" strike={prog(t, 1, 0.4)} />
+
+
+
+
+08. TermBubble (bulle terminal)
+Une bulle de dialogue façon terminal ( > texte ), avec sa pointe.
+
+Ce que tu peux régler : t · s · tx, ty (où pointe la bulle) · size · gold
+Fichier : src/components/texte.tsx
+
+  <TermBubble x={X} y={Y} t="ENCORE UNE GAME" s={pop(t, 0.3, 0.4) * 1.6} tx={X - 60} ty={Y + 120} />
+Les impacts et les effets
+09. Ring + Burst (onde de choc)
+L'onde de choc : un anneau qui s'agrandit et s'efface.
+Ce que tu peux régler : t0 (le moment du choc) · r0 → r1
+(rayon de départ et d'arrivée) · d (durée) · color · w
+(épaisseur)
+Fichier : src/components/impacts.tsx
+
+  <g><Ring t={t} t0={1.6} x={X} y={Y} r0={80} r1={700} d={1.0} color=
+  {C.goldHi} w={12} /><Burst t={t} t0={1.6} x={X} y={Y} r={260} n={20}
+  color={C.goldHi} /></g>
+
+
+
+10. Confetti
+Une pluie de confettis dorés (victoire, célébration).
+Ce que tu peux régler : t0 · n (nombre) · spread (largeur) ·
+ seed (change le tirage)
+
+Fichier : src/components/impacts.tsx
+
+  <Confetti t={t} t0={1.5} x={X} y={Y - 200} n={60} />
+
+
+
+
+11. CoinRain (pluie de pièces)
+Une pluie de pièces d'or qui tombent.
+Ce que tu peux régler : t0 · y0 → y1 (du haut vers le bas) · w (largeur de la pluie) ·
+ n · dur
+
+Fichier : src/components/impacts.tsx
+  <CoinRain t={t} t0={0} x={X} y0={0} y1={1500} w={900} n={40} />
+
+
+
+
+12. SpeedLines (traînées de vitesse)
+Des traînées de vitesse derrière un personnage qui court.
+Ce que tu peux régler : on (0 → 1 : intensité) · n (nombre
+de traits)
+Fichier : src/components/impacts.tsx
+
+  <g><SpeedLines t={t} x={X + 200} y={Y} on={1} /><RunFig x={X + 200}
+  y={Y + 120} s={1.3} ph={t * 12} run={1} fill={C.goldHi} /></g>
+
+
+
+
+13. Moon + Heart
+Un croissant de lune (la nuit, le soir, dormir).
+Ce que tu peux régler : r (rayon) · op
+Fichier : src/components/impacts.tsx
+
+  <g><Moon x={X - 160} y={Y} r={80 * pop(t, 0.2, 0.4)} /><Heart x={X +
+  160} y={Y} s={2 * pop(t, 0.5, 0.4)} col={ROUGE} /></g>
+
+
+
+
+Les personnages
+14. PoseFig (poses)
+Le pictogramme de base : un bonhomme stylisé dans une pose (debout, joie, assis, peur,
+abattu…).
+Ce que tu peux régler : pose ( PZ.stand , PZ.cheer , PZ.sitIdle , PZ.scared , PZ.slump …) ·
+ fill (couleur) · glow · flip (regarde à gauche) · lean (penché) · nod (hoche la tête)
+· fall (tombe) · gold (0 → 1 : devient doré) · hat (un accessoire de tête) · id (un nom
+unique)
+Fichier : src/components/personnages.tsx
+
+  <g>{(['stand', 'cheer', 'sitIdle', 'scared', 'slump'] as
+  const).map((p, i) => <PoseFig key={p} x={140 + i * 200} y={Y + 150}
+  s={1} pose={PZ[p]} fill={SQUAD[i % 4]} glow="n" id={`p${i}`} />)}</g>
+
+
+
+
+15. Accessoires de tête
+Des accessoires pour distinguer les personnages : casquette, bonnet, pics, casque audio,
+couettes, casque, chapeau de capitaine.
+Ce que tu peux régler : à passer dans hat={<Beanie />} de
+ PoseFig ou Me ; CaptainHat se place seul ( x , y , s )
+
+Fichier : src/components/personnages.tsx
+
+  <g>{[<CapBack key="a" />, <Beanie key="b" />, <Spikes key="c" />,
+  <Headset key="d" />, <TwinTails key="e" />, <Helmet key="f"
+  />].map((h, i) => <PoseFig key={i} x={115 + i * 170} y={Y + 150} s=
+  {0.9} pose={PZ.stand} fill={C.goldHi} glow="n" id={`h${i}`} hat={h}
+  />)}<CaptainHat x={X} y={Y - 280} s={0.8} /></g>
+
+
+
+16. Me (toi : blanc → gris → doré)
+« Toi » : le personnage principal, blanc, qui peut devenir gris (il perd) ou doré (il
+gagne).
+Ce que tu peux régler : pose · grey (0 → 1) · gold (0 → 1) ·
+mêmes réglages que PoseFig
+Fichier : src/components/personnages.tsx
+
+  <g><Me x={X - 200} y={Y + 150} pose={PZ.stand} grey={prog(t, 0.5,
+  0.6)} id="m1" /><Me x={X + 200} y={Y + 150} pose={PZ.cheer} gold=
+  {prog(t, 0.8, 0.8)} id="m2" /></g>
+
+
+
+
+17. RunFig (course)
+Un personnage qui court (ou marche), animé tout seul.
+Ce que tu peux régler : ph (la phase de la foulée : t * 12 = il court) · run (0 marche →
+1 court) · fill · lean · fall
+Fichier : src/components/personnages.tsx
+
+  <RunFig x={lerp(200, 880, prog(t, 0, 2.5))} y={Y + 150} s={1.4} ph={t * 12} run={1} />
+18. FillFig (se remplit d'or)
+Une silhouette qui se remplit d'or de bas en haut (progression, réussite).
+Ce que tu peux régler : fill (0 → 1 : le niveau d'or) · grey
+· bow (s'incline) · id (unique !)
+Fichier : src/components/personnages.tsx
+
+  <FillFig id="ff" x={X} y={Y + 150} s={1.5} ph={0} run={0} fill=
+  {prog(t, 0.3, 1.5)} />
+
+
+
+
+Les objets
+19. NeonChest (coffre)
+Le coffre au trésor en néon : il s'ouvre et projette des rayons.
+Ce que tu peux régler : open (0 → 1) · lit (allumé) · rays
+(rayons 0 → 1) · grey · rot · leak (lumière qui fuit avant
+l'ouverture)
+Fichier : src/components/objets.tsx
+
+  <NeonChest x={X} y={Y + 200} s={2.2} open={eOut(prog(t, 0.6, 0.6))}
+  lit={1} rays={prog(t, 0.8, 0.5)} t={t} />
+
+
+
+
+20. MiniChest (coffres en rafale)
+Des petits coffres qui apparaissent en rafale.
+Ce que tu peux régler : t0 (le moment où il apparaît) · s
+Fichier : src/components/objets.tsx
+  <g>{[0, 1, 2, 3].map((i) => <MiniChest key={i} x={180 + i * 240} y={Y
+  + 100} s={0.7} t={t} t0={0.2 + i * 0.25} />)}</g>
+
+
+
+
+21. GiftBox (coffre-cadeau)
+Le coffre-cadeau avec son étiquette, dont le couvercle s'envole.
+Ce que tu peux régler : open (0 → 1) · label (le texte de
+l'étiquette)
+Fichier : src/components/objets.tsx
+
+  <GiftBox x={X} y={Y + 250} s={1.5} open={eOut(prog(t, 1, 0.6))} t={t}
+  label="GARANTI" />
+
+
+
+
+22. Pad (manette)
+Une manette de jeu.
+Ce que tu peux régler : s · col
+Fichier : src/components/objets.tsx
+
+  <Pad x={X} y={Y} s={3} />
+
+
+
+
+23. PadBoom (la manette explose)
+Le même composant, avec un autre réglage.
+
+Ce que tu peux régler : s · col
+Fichier : src/components/objets.tsx
+
+  <PadBoom x={X} y={Y} s={2.4} t={t} t0={1.85} />
+24. PaperPlane (avion en papier)
+Un avion en papier (envoyer, partager).
+Ce que tu peux régler : rot (inclinaison) · à faire voler en
+animant x et y
+Fichier : src/components/objets.tsx
+
+  <PaperPlane x={lerp(200, 880, prog(t, 0.2, 1.8))} y={Y - 200 *
+  Math.sin(Math.PI * prog(t, 0.2, 1.8))} s={1.5} rot={lerp(-20, 15,
+  prog(t, 0.2, 1.8))} />
+
+
+
+
+25. Trophy + Flames
+Un trophée, et des flammes animées (série, motivation, « on fire »).
+Ce que tu peux régler : Trophy : s · Flames : s , t
+Fichier : src/components/objets.tsx
+
+  <g><Trophy x={X - 180} y={Y + 100} s={1.6} /><Flames x={X + 200} y={Y
+  + 200} s={1.4} t={t} /></g>
+
+
+
+
+Le temps
+26. BigClock (horloge)
+La grande horloge à aiguilles.
+Ce que tu peux régler : r (rayon) · mins (l'heure en minutes : 480 = 8 h 00 ; anime-la
+pour faire tourner les aiguilles) · secs · glow
+Fichier : src/components/temps.tsx
+  <BigClock x={X} y={Y} r={330} mins={lerp(480, 1200, eInOut(prog(t,
+  0.2, 1.6)))} />
+
+
+
+
+27. AlarmClockM (réveil qui sonne)
+Le réveil qui sonne et vibre.
+Ce que tu peux régler : h , m (l'heure affichée) · ring (0 →
+1 : il sonne) · col
+Fichier : src/components/temps.tsx
+
+  <AlarmClockM x={X} y={Y} s={1.3} t={t} h={16} m={45} ring={prog(t,
+  0.5, 0.2)} />
+
+
+
+
+28. DayCounter (compteur de jours)
+Un compteur de jours dans une fenêtre (« JOUR 07 »).
+Ce que tu peux régler : day (le jour, peut être animé) ·
+ titre · max
+
+Fichier : src/components/temps.tsx
+
+  <DayCounter x={X} y={Y} s={1} day={1 + 6 * prog(t, 0.3, 1.5)}
+  titre="TA SEMAINE" max={7} />
+
+
+
+
+29. PlanCard (planning)
+Une carte de planning : une heure, une icône, un texte.
+
+Ce que tu peux régler : time · label · kind ( 'pad' , 'war' , 'doors' , 'event' ) · act
+(active 0 → 1) · open (pour les portes) · col
+Fichier : src/components/temps.tsx
+
+  <g><PlanCard x={X - 250} y={Y} s={0.95} t={t} time="17:00" label="MODE GUERRE" kind="war" col=
+  {ROUGE} act={1} /><PlanCard x={X + 250} y={Y} s={0.95} t={t} time="19:20" label="LES PORTES"
+  kind="doors" act={1} open={prog(t, 0.6, 0.8)} /></g>
+30. Calendar (calendrier)
+Un calendrier du mois, avec un jour entouré.
+Ce que tu peux régler : mois · jours (28 à 31) · premier (le
+jour de la semaine du 1er : 1 = lundi) · marque (le jour mis
+en valeur) · hi (0 → 1)
+Fichier : src/components/temps.tsx
+
+  <Calendar x={X} y={Y + 40} op={1} hi={prog(t, 0.6, 0.4)}
+  mois="JANVIER" jours={31} premier={3} marque={12} />
+
+
+
+
+Les données
+31. DropGauge (jauge verticale)
+La jauge verticale qui se remplit (et vibre quand elle est pleine).
+Ce que tu peux régler : v (le niveau 0 → 1) · label · hot (0
+→ 1 : elle « chauffe »)
+
+Fichier : src/components/donnees.tsx
+
+  <DropGauge x={X} y={Y} s={1.6} v={lerp(0.1, 1, eOut(prog(t, 0.3,
+  1.2)))} t={t} label="BOOST" hot={prog(t, 1.4, 0.3)} />
+
+
+
+
+32. Gauge (aiguille)
+Le cadran à aiguille (vert → doré → rouge).
+Ce que tu peux régler : v (0 → 1 : la position de l'aiguille) · label
+Fichier : src/components/donnees.tsx
+
+  <Gauge x={X} y={Y} s={1.4} v={lerp(0.1, 1, eOut(prog(t, 0.3, 1.2)))} t={t} label="CHANCES" />
+33. BarChart (graphique en barres)
+Le graphique en barres, avec une barre dorée qui dépasse le record.
+Ce que tu peux régler : donnees ( [['L', 1], ['M', 2]…] ) ·
+ record (la valeur du record) · gold (la hauteur de la barre
+dorée) · best (0 → 1 : étiquette « LE MEILLEUR ») · labelOr
+Fichier : src/components/donnees.tsx
+
+  <BarChart x={X} y={Y + 250} s={prog(t, 0, 0.8)} t={t} gold={lerp(0,
+  4.5, eOut(prog(t, 1.0, 0.8)))} best={prog(t, 0.6, 0.4)} donnees=
+  {[['L', 1], ['M', 2], ['M', 1.5], ['J', 3], ['V', 1], ['S', 2]]}
+  record={3} labelOr="DIM." />
+
+
+
+34. SlotMachine (machine à sous)
+La machine à sous : les rouleaux tournent et s'arrêtent sur des valeurs.
+Ce que tu peux régler : vals ( [[moment, 'texte', estLeGros]] )
+· t0 · titre
+Fichier : src/components/donnees.tsx
+
+  <SlotMachine x={X} y={Y} s={0.95} t={t} t0={0} vals={[[0.8, '×3',
+  false], [1.6, '?', true]]} titre="TON BOOST" />
+
+
+
+
+Le social et le CTA
+35. Panel + CmtBubble (fenêtre, commentaires)
+Une fenêtre façon application, et des bulles de commentaire colorées.
+
+Ce que tu peux régler : Panel : w , h , title , s , col · CmtBubble : txt , col , s (à
+placer dans le Panel)
+Fichier : src/components/social.tsx
+  <Panel x={X} y={Y} w={820} h={520} title="COMMENTAIRES" s={pop(t,
+  0.1, 0.35)}>{['merci frérot', "j'ai repris", 'je lâche rien', 'go
+  !'].map((c, i) => <CmtBubble key={i} x={0} y={-150 + i * 95} s=
+  {pop(t, 0.4 + i * 0.25, 0.3)} txt={c} col={SQUAD[i]} />)}</Panel>
+
+
+
+
+36. CommentBox (on tape un commentaire)
+Le champ de commentaire où un texte se tape, lettre par lettre, puis s'envoie.
+Ce que tu peux régler : txt · n (combien de lettres sont
+tapées) · sent (0 → 1 : envoyé)
+Fichier : src/components/social.tsx
+
+  <CommentBox x={X} y={Y} s={1} t={t} txt="JE REVIENS" n={Math.floor(10
+  * prog(t, 0.3, 1.2))} sent={prog(t, 1.7, 0.3)} />
+
+
+
+
+37. SubBtn + ShareIcon (abonnement, partage)
+Le bouton « S'abonner » (qui passe à « Abonné ✓ ») et l'icône de partage : pour le CTA de
+fin.
+
+Ce que tu peux régler : SubBtn : ring (0 → 1 : il attire
+l'œil) · done (0 → 1 : abonné) · ShareIcon : s
+Fichier : src/components/social.tsx
+
+  <g><SubBtn x={X - 60} y={Y - 100} s={1.1} t={t} ring={prog(t, 0.5,
+  0.2)} done={prog(t, 1.6, 0.2)} /><ShareIcon x={X} y={Y + 150} s={1.2
+  * pop(t, 0.8, 0.35)} /></g>
+
+
+
+
+38. TarotCard (carte qui se retourne)
+Une carte qui se retourne (choix, révélation).
+Ce que tu peux régler : flip (−1 = dos, 1 = face ; anime de −1 à 1) · lines (le texte de
+la face) · hi (0 → 1 : surlignée)
+Fichier : src/components/social.tsx
+
+  <g>{[0, 1, 2].map((i) => <TarotCard key={i} x={X - 300 + i * 300} y={Y} s={0.85} flip={lerp(-1, 1,
+  eInOut(prog(t, 0.4 + i * 0.4, 0.3)))} lines={['CHOIX', String(i + 1), '?']} hi={i === 2 ? prog(t,
+  1.8, 0.3) : 0} t={t} />)}</g>
+Enquête et révélation
+39. Loupe (révèle un message caché)
+Une loupe qui révèle ce qu'il y a dessous (un message caché, un détail).
+Ce que tu peux régler : r (rayon) · s · ce qui est « sous »
+la loupe se met entre les balises <Loupe>…</Loupe>
+Fichier : src/components/enquete.tsx
+
+  <Loupe x={lerp(380, 700, prog(t, 0.3, 1.6))} y={Y} r={200} s={pop(t,
+  0.1, 0.35)}><rect x={0} y={Y - 300} width={1080} height={600}
+  fill="#120C05" /><Lab x={X} y={Y + 25} t="MESSAGE CACHÉ" size={70} w=
+  {800} fill={C.goldHi} font="SG" /></Loupe>
+
+
+
+40. RedX (grosse croix rouge)
+La grosse croix rouge néon (« non », erreur, interdit).
+Ce que tu peux régler : s · glow
+Fichier : src/components/enquete.tsx
+
+  <RedX x={X} y={Y} s={1.6 * (t > 0.4 ? 1 + 1.2 * (1 - eOut(prog(t,
+  0.4, 0.18))) : 0)} glow={0.6} />
+
+
+
+
+41. TrailerScreen (écran façon trailer)
+Un écran façon bande-annonce, avec barre de progression et pause.
+Ce que tu peux régler : w , h · p (progression 0 → 1) · frozen (0 → 1 : mis en pause) ·
+titre
+
+Fichier : src/components/enquete.tsx
+  <TrailerScreen x={X} y={Y} w={960} h={540} s={1} t={t} frozen=
+  {prog(t, 1.6, 0.1)} p={prog(t, 0, 2.5)} titre="▶ BANDE-ANNONCE" />
+
+
+
+
+🛠️ Et si la brique dont j'ai besoin n'existe pas ?
+Claude peut en dessiner une nouvelle, dans le même style. Donne-lui une description
+précise et un composant proche comme modèle.
+📋 Prompt à copier :
+  Crée un nouveau composant pour ma niche : {{DESCRIPTION : « une haltère néon qui se soulève », «
+  un billet qui s'envole »…}}.
+  Règles :
+  - même style que les composants de src/components (contour C.goldHi épais, lueur filter=
+  {fx('glowS')}, fond #0B0B0B) ;
+  - des props simples : x, y, s, t, et un réglage d'animation entre 0 et 1 (ex. « leve ») ;
+  - range-le dans src/components/{{FAMILLE}}.tsx et ajoute-le au catalogue
+  (src/videos/catalogue/Catalogue.tsx) avec une fiche de 2,5 s.
+  Vérifie avec « npm run verifier-code », puis montre-moi une image de contrôle.
+
+
+
+  💡 Le moteur, tu n'y touches (presque) jamais. Le dossier src/engine/ (caméra, sous-
+  titres, lumière, filtres, cadre) est le châssis de la voiture. Tu changes la
+  carrosserie (les composants, les scènes), pas le moteur. Si un jour tu veux le
+  modifier, demande d'abord à Claude d'expliquer ce que la modification va changer dans
+  toutes tes vidéos.
+
+
+
+
+✅ Checklist de fin de module
+    J'ai ouvert la composition catalogue dans le Studio.
+    Je connais la ligne magique s={pop(t, Q.MOT, 0.35)} .
+    J'ai repéré 5 à 10 briques utiles pour ma niche.
+
+
+➡️ La suite
+Module 6 — Le kit de prompts : tous les messages prêts à copier-coller, rangés par
+situation.
+Le kit de prompts
+> MODULE 6
+
+
+
+
+  En une phrase : tous les messages à envoyer à Claude, prêts à copier-coller, rangés
+  par situation. Tu remplaces les {{TROUS}} , tu envoies.
+
+🎯 Objectif du module : ne plus jamais te demander « comment je formule ça ? ».
+ 💡 Les 4 secrets d'un bon prompt :
+  1. Le contexte : le nom de ta vidéo, le bloc, le mot exact.
+  2. Une seule tâche à la fois (une scène, pas toute la vidéo).
+  3. Le résultat attendu : « montre-moi une image de contrôle », « dis-moi le
+     pourcentage ».
+  4. Les limites : « ne change aucun mot de mon texte », « ne touche à rien d'autre ».
+
+
+
+
+🚀 0. Le prompt de démarrage (au début de chaque session)
+Quand : chaque fois que tu ouvres une nouvelle conversation avec Claude Code. Claude ne se
+souvient pas des conversations précédentes : ce message lui redonne le contexte.
+
+  Bonjour Claude. Je fabrique des vidéos TikTok verticales avec le starter kit « Curseur Mental »
+  (Remotion).
+  Je débute : explique chaque action en une phrase simple, sans jargon.
+  Avant de supprimer ou remplacer un fichier, demande-moi.
+  Les règles du projet :
+  - tout est calé sur les mots de la voix (ancres Q.MOT = a(bloc, 'mot')) ;
+  - on n'accélère jamais la voix, on resserre seulement les silences ;
+  - la voix reste toujours au-dessus de la musique ;
+  - tout ce qui est dit est montré à l'écran ;
+  - les vidéos durent au moins 1 min 01.
+  Aujourd'hui je travaille sur la vidéo {{NOM}}. Commence par lire src/videos/{{NOM}}/ pour voir où
+  j'en suis.
+
+
+🔍 Vérifier : Claude te résume l'état de ta vidéo (blocs, voix, scènes faites).
+ 💡 Astuce : tu peux enregistrer ce texte dans un fichier CLAUDE.md à la racine du
+  projet. Claude Code le lit tout seul au début de chaque session. Demande-lui : « Crée
+  un CLAUDE.md avec les règles du projet. »
+🔧 1. Installer et vérifier
+Quand : au premier lancement, ou si quelque chose « ne marche plus » après une mise à jour
+de ton ordinateur.
+
+  Vérifie que tout est bien installé pour le starter kit : node (22), npm, ffmpeg, python 3,
+  numpy, faster-whisper. Puis « npm install » et « npm run verifier-code ».
+  Fais-moi un tableau outil / version /✅ ❌ ou   , et répare ce qui manque.
+
+
+🔍 Tout ✅. npm run verifier-code n'affiche aucune erreur.
+
+🎙️ 2. Préparer une voix
+Quand : tu as ton MP3 ElevenLabs.
+
+  J'ai posé ma voix dans medias/{{NOM}}/voix_source.mp3. Lance « npm run voix -- {{NOM}} »,
+  puis « npm run sous-titres -- {{NOM}} ». Donne-moi la durée, le pourcentage d'alignement,
+  et la liste des mots à vérifier.
+
+
+🔍 Alignement au-dessus de 90 %. Durée de la vidéo au-dessus de 61 s.
+
+🎯 3. Corriger un mot mal calé
+Quand : dans le Studio, un mot s'affiche en retard ou en avance par rapport à la voix.
+
+  Dans ma vidéo {{NOM}}, le mot « {{MOT}} » du bloc {{N}} s'affiche {{en retard / en avance}}.
+  Regarde la forme d'onde de medias/{{NOM}}/voix.wav autour de ce moment, trouve le vrai début du
+  mot,
+  ajoute la correction dans corrections.txt, puis relance « npm run sous-titres -- {{NOM}} ».
+
+
+Variante, si Whisper entend mal un mot (un nom propre) :
+
+  Whisper entend « {{CE QU'IL ENTEND}} » au lieu de « {{LE VRAI MOT}} ». Ajoute un alias dans
+  src/videos/{{NOM}}/alias.txt et relance les sous-titres.
+
+
+
+
+✍️ 4. Écrire les blocs de sous-titres
+Quand : tu as ton script et tu commences une vidéo.
+  Voici le script de ma vidéo {{NOM}} : """{{TEXTE}}"""
+  Écris src/videos/{{NOM}}/blocs.txt : une ligne = une respiration, 3 lignes max par bloc (« / »),
+  un seul mot fort par bloc (#CRIÉ# ou *doré*), les chiffres en [cartouche].
+  Ne change AUCUN mot. Montre-moi les blocs numérotés à partir de 0.
+
+
+🔍 Chaque mot du script est là, dans l'ordre. Pas plus de 3 lignes par bloc.
+
+🎬 5. Découper en scènes (le storyboard)
+Quand : les blocs sont prêts, avant de coder.
+
+  Pour ma vidéo {{NOM}}, propose un storyboard en tableau : décor, blocs couverts, ce qu'on voit
+  (composants du kit), ancres (Q.NOM = a(bloc, 'mot')), et les 3-4 gros impacts.
+  Règle : tout ce qui est dit est montré. Une idée = un décor.
+  Mes indications : {{ce que tu imagines, mot par mot, si tu en as}}.
+  Ne code rien : on valide d'abord.
+
+
+🔍 Chaque idée importante du texte a son image. Pas plus de 4 gros impacts.
+
+🧱 6. Générer une scène
+Quand : le storyboard est validé. Une scène par message.
+
+  Code la scène « {{NOM_DE_LA_SCÈNE}} » (blocs {{X}} à {{Y}}) de ma vidéo {{NOM}}, selon le
+  storyboard validé.
+  - sur « {{MOT}} » : {{…}} ;
+  - sur « {{MOT FORT}} » : gros impact (Stamp + Ring + Burst + secousse + flash).
+  Composants du kit en priorité. Sujet centré, rien sous les sous-titres ni dans les zones
+  interdites.
+  Puis « npm run verifier-code » et une planche d'images de contrôle sur chaque mot cité.
+
+
+🔍 Sur la planche : chaque élément est là sur son mot, rien n'est coupé ni superposé.
+
+🔄 7. Adapter un visuel à ta niche
+Quand : une brique du kit est presque ce que tu veux.
+
+  Le composant {{COMPOSANT}} représente {{ce qu'il représente}}. Pour ma niche ({{TA NICHE}}),
+  j'ai besoin de {{ce que tu veux}}. Crée une variante {{NOUVEAU_NOM}} dans
+  src/components/{{FAMILLE}}.tsx,
+  même style néon doré, mêmes réglages d'animation. Ajoute-la au catalogue et montre-la-moi.
+🎚️ 8. Recaler après un changement de voix
+Quand : tu as refait ta voix (ou une partie).
+
+  J'ai remplacé medias/{{NOM}}/voix_source.mp3. Relance voix, sous-titres, bruitages et mix.
+  Vérifie que toutes les ancres de Video.tsx existent toujours (si un mot a changé, dis-moi
+  lesquelles corriger),
+  puis fais une planche de contrôle de toute la vidéo.
+
+
+🔍 Pas d'erreur « Ancre introuvable ». La planche est toujours propre.
+
+✂️ 9. Couper ou remplacer un passage de voix
+Quand : tu veux retirer une phrase, ou remplacer une phrase ratée par une nouvelle prise.
+
+  Dans la voix de ma vidéo {{NOM}}, je veux {{retirer la phrase « … » / remplacer la phrase « … »
+  par le fichier medias/{{NOM}}/correction.mp3}}.
+  Coupe uniquement dans des silences (jamais au milieu d'un mot ou d'un souffle), avec des fondus de
+  10 ms,
+  et sans accélérer. Enregistre le résultat comme nouveau voix_source (garde l'ancien sous
+  voix_source_avant.mp3).
+  Puis mets à jour blocs.txt et relance toute la chaîne (prompt 8).
+
+
+🔍 Écoute le raccord : aucun « clic », aucun mot mangé.
+
+🔊 10. Placer les bruitages
+  Écris les bruitages de ma vidéo {{NOM}} (src/videos/{{NOM}}/bruitages.txt), sur le modèle de
+  l'exemple :
+  whoosh sur chaque fouet de caméra, pop sur chaque apparition, aspiration + boom + tampon sur les
+  gros impacts,
+  ping pour les notifications, ding / erreur pour le vrai / faux. Volumes entre −16 et −22 (−8 pour
+  les boom).
+  Puis « npm run bruitages -- {{NOM}} ».
+
+
+🔍 Écoute avec un casque : les sons se sentent plus qu'ils ne s'entendent.
+🎵 11. Arranger la musique
+  Ma musique est dans medias/{{NOM}}/musique.mp3. Trouve la seconde de son premier drop,
+  règle musique.txt pour que ce drop tombe sur « {{MOT FORT}} » (bloc {{N}}), ajoute une remontée («
+  fort = … »)
+  sur {{1 ou 2 autres mots forts}}. Vérifie que la musique dure jusqu'au bout sans repartir du
+  début,
+  puis « npm run mix -- {{NOM}} ».
+
+
+🔍 Le drop tombe sur ton mot. Aucune boucle audible.
+
+📢 12. Vérifier la voix au-dessus de la musique
+  Lance « npm run verifier -- {{NOM}} ». Si un mot est couvert ou « de justesse », propose une
+  correction
+  (baisser le volume de la musique, ou un creux plus profond à cet endroit), applique-la, et
+  revérifie.
+
+
+🔍 « La voix passe au-dessus de la musique sur TOUS les mots ».
+
+🖼️ 13. Faire une planche de contrôle
+  Fais une planche de contrôle de ma vidéo {{NOM}} : une image toutes les {{2}} secondes
+  (npm run rendu -- {{NOM}} --images …), assemblée en grille. Analyse chaque image et liste les
+  problèmes
+  (élément coupé, chevauchement avec les sous-titres, zone interdite, écran vide, texte illisible).
+
+
+
+
+🩹 14. Corriger un défaut visuel
+  À {{12,5}} s dans ma vidéo {{NOM}}, {{décris le problème : « le tampon recouvre le personnage », «
+  la jauge est coupée à droite »}}.
+  Corrige-le sans changer le reste de la scène, puis montre-moi une image de contrôle avant / après.
+🏁 15. Rendu, export, vérification
+  Ma vidéo {{NOM}} est prête. Lance le rendu complet (npm run rendu -- {{NOM}}) en me donnant des
+  nouvelles
+  toutes les 5 minutes, puis l'export (npm run export -- {{NOM}}), puis la vérification (npm run
+  verifier -- {{NOM}}).
+  Résume-moi le bilan et dis-moi où est le fichier final.
+
+
+
+
+🆘 16. Le joker : quand rien ne va
+  Ça ne marche pas. Voici exactement ce que j'ai fait : {{…}}. Voici le message d'erreur complet :
+  """{{…}}""".
+  Explique-moi en une phrase ce qui se passe, puis corrige-le. Si tu dois modifier le moteur
+  (src/engine),
+  demande-moi d'abord.
+
+
+
+  💡 Copie toujours le message d'erreur en entier. Même s'il est long et en anglais.
+  C'est le diagnostic du médecin : sans lui, Claude devine.
+
+
+
+
+✅ Checklist de fin de module
+    J'ai enregistré le prompt de démarrage (ou créé un CLAUDE.md ).
+    Je sais qu'on avance une scène par message.
+    Je copie toujours les messages d'erreur en entier.
+
+
+➡️ La suite
+Module 7 — Reproduire un style à partir d'une vidéo de référence : comment décortiquer une
+vidéo qui te plaît pour en extraire les mouvements, les rythmes et les couleurs.
+Reproduire un style à partir d'une
+> MODULE 7
+
+
+
+
+vidéo de référence
+  En une phrase : tu as vu une vidéo dont le rythme ou les mouvements te plaisent ? On
+  la décortique image par image, comme un mécanicien démonte un moteur, pour comprendre
+  comment elle est faite et le refaire dans ton style.
+
+🎯 Objectif du module : transformer « j'aime bien cette vidéo » en réglages précis
+(durées, courbes, couleurs) que Claude peut appliquer.
+
+  ⚠️ On s'inspire, on ne copie pas. On étudie une vidéo pour en comprendre la grammaire
+  (le rythme, les mouvements, l'équilibre des couleurs), comme un musicien étudie un
+  morceau. On ne reprend ni ses images, ni ses personnages, ni sa musique, ni son texte.
+
+
+
+
+🔬 Ce qu'on cherche dans une vidéo
+ On regarde…    La question                               Ce que ça devient dans le kit
+
+ Le montage     Y a-t-il des coupes, ou un seul plan      Un plan-séquence avec des fouets
+                continu ?                                 ( EASE_WHIP ) ou de vrais cuts.
+
+ Le rythme      Un changement toutes les combien de       Le nombre de décors et d'ancres.
+                secondes ?
+
+ Les            Combien de temps dure un mouvement ? Il   La durée d et la courbe e de chaque
+ mouvements     démarre fort ou doucement ?               segment de caméra.
+
+ Le timing      Le mouvement tombe-t-il sur un mot ?      Le décalage par rapport à l'ancre
+                Avant ? Après ?                           ( Q.MOT - 0.3 ).
+
+ Les couleurs   Quelle part de noir, quelles couleurs     Les valeurs de src/theme.ts .
+                d'accent ?
+
+ La typo        Mono ou ronde ? Majuscules ? Taille des   Les polices et les tailles des sous-
+                mots forts ?                              titres.
+
+ La densité     Beaucoup d'éléments à l'écran, ou un      Le nombre de composants par scène.
+                seul sujet ?
+
+
+
+
+ÉTAPE 1 — Lancer l'analyse automatique
+🎯 Obtenir en une commande : les planches d'images, la courbe du mouvement, les couleurs.
+👉 Pose la vidéo de référence (un MP4 que tu as le droit de télécharger) dans le dossier
+du kit, par exemple reference.mp4 .
+📋 Prompt à copier :
+  Analyse la vidéo de référence reference.mp4 avec « npm run analyse -- reference.mp4 ».
+  Puis ouvre le rapport (analyse/reference/rapport.md) et résume-moi en 5 points :
+  le montage (coupes ou plan-séquence), le rythme, le type de mouvements, leur durée moyenne, la
+  palette.
+
+
+✅ Un dossier analyse/reference/ avec :
+   planche_01.jpg , planche_02.jpg … : la vidéo à 5 images par seconde, 6 secondes par
+  planche, l'heure écrite sur chaque image ;
+   mouvement.svg : la courbe du mouvement ;
+   couleurs.svg : la palette ;
+   rapport.md : le résumé chiffré.
+
+Exemple de planche (6 secondes d'une vidéo Curseur Mental, 5 images par seconde) :
+ÉTAPE 2 — Lire la courbe du mouvement
+  💡 La courbe du mouvement mesure, pour chaque image, combien elle diffère de la
+  précédente. Image calme = courbe basse. Caméra qui file = pic. Un trait rouge
+  pointillé = un changement brusque (une coupe, ou un flash).
+
+
+
+
+Comment la lire :
+  Des pics réguliers et étroits → des fouets de caméra, un rythme nerveux.
+  De longues bosses arrondies → des mouvements doux, un rythme posé.
+  Beaucoup de traits rouges → une vidéo montée avec des cuts (pas un plan-séquence).
+  L'écart moyen entre deux pics → le rythme (« un changement toutes les 1,5 s »).
+
+
+
+
+ÉTAPE 3 — Reconnaître une courbe d'accélération sur 6 images
+C'est la partie « œil de lynx ». Prends un mouvement dans la planche et regarde de combien
+l'objet avance d'une image à l'autre.
+
+   Fouet (EASE_WHIP)     : ▏ ▏       ▏            ▏         ▏ ▏   → part d'un coup, freine net
+   Doux (EASE_MOVE)      : ▏ ▏ ▏         ▏    ▏       ▏ ▏          → lent, rapide, lent
+   Linéaire (à éviter)   : ▏   ▏     ▏   ▏    ▏        ▏          → toujours la même vitesse
+  (robotique)
+
+
+  Les écarts grandissent puis rétrécissent vite : c'est un fouet.
+  Les écarts grandissent puis rétrécissent doucement, de façon symétrique : c'est un
+  mouvement doux.
+  Les écarts sont tous pareils : c'est un mouvement linéaire. Il fait « amateur » : le
+  style ne l'utilise jamais.
+Le rapport te donne une courbe probable pour chaque mouvement (« fouet », « doux », «
+accélère jusqu'au bout ») d'après l'endroit où se trouve son pic de vitesse.
+📋 Prompt à copier, pour une analyse fine d'un mouvement :
+  Dans la vidéo reference.mp4, extrais les images une par une entre {{4,0}} s et {{4,8}} s (60
+  images/s),
+  mesure la position de {{l'élément qui bouge / le centre de l'image}} sur chaque image,
+  et dis-moi : la durée exacte du mouvement, et la courbe de Bézier qui s'en rapproche le plus
+  (compare avec EASE_WHIP = bezier(0.7, 0, 0.2, 1) et EASE_MOVE = bezier(0.83, 0, 0.17, 1)).
+
+
+
+  💡 Une courbe de Bézier s'écrit avec 4 nombres, bezier(0.7, 0, 0.2, 1) . Pas besoin de
+  comprendre la formule : retiens que plus le 1er nombre est grand, plus le départ est
+  sec, et plus le 3e est petit, plus le freinage est doux.
+
+
+
+
+ÉTAPE 4 — Remplir la fiche d'analyse
+Copie cette fiche dans un fichier analyse/reference/fiche.md et remplis-la (ou demande à
+Claude de la pré-remplir à partir du rapport).
+
+  FICHE D'ANALYSE — {{nom de la vidéo de référence}}
+
+  MONTAGE        : plan-séquence / coupes (combien : …)
+  RYTHME         : un changement toutes les … s
+  MOUVEMENTS     : durée typique … s · courbe : fouet / doux / mixte
+  TIMING         : le mouvement arrive SUR le mot / … s AVANT le mot
+  ZOOMS          : oui / non · amplitude (× …) · durée … s
+  IMPACTS        : tampons / flashs / secousses / anneaux : combien par vidéo …
+  COULEURS       : fond … · accent 1 … · accent 2 … · part de noir … %
+  TYPO        : sous-titres (mono / ronde, taille, majuscules) …
+  SOUS-TITRES : mot par mot / phrase entière / karaoké
+  DENSITÉ     : 1 sujet / quelques éléments / chargé
+  SON          : bruitages (beaucoup / peu) · musique (drop sur …)
+  CE QUE JE GARDE : …
+  CE QUE JE NE GARDE PAS : …
+
+
+
+
+ÉTAPE 5 — Traduire en réglages du kit
+ Dans la fiche                            Dans le code
+
+ « fouets de 0,3 s »                       d: 0.3, e: EASE_WHIP dans les segments de caméra
+
+ « mouvements doux, ~0,6 s »               d: 0.6, e: EASE_MOVE
+
+ « une courbe à mi-chemin »               une courbe sur mesure : Easing.bezier(0.75, 0, 0.2, 1)
+
+ « arrive 0,2 s avant le mot »             s: Q.MOT - 0.2 - d (il finit 0,2 s avant)
+
+ « zoom × 1,15 sur les mots forts »        to: P(x, y, 1.15)
+
+ « fond bleu nuit, accent cyan »           C.bg , C.goldHi … dans src/theme.ts
+ Dans la fiche                          Dans le code
+
+ « un changement toutes les 1,2 s »     plus de décors, plus d'ancres
+
+
+📋 Prompt à copier :
+  Voici ma fiche d'analyse (analyse/reference/fiche.md). Applique à ma vidéo {{NOM}} ce que j'ai
+  décidé de garder :
+  - la durée et la courbe des mouvements de caméra ;
+  - le timing par rapport aux mots ;
+  - {{le reste de ta liste}}.
+  Ne change pas les couleurs ni les polices sans me demander. Montre-moi une planche avant / après.
+
+
+✅ Une planche avant / après. Le rythme de ta vidéo se rapproche de la référence, mais
+avec ton style et ton contenu.
+
+
+
+
+💡 L'histoire vraie de ce style
+La « grammaire caméra » du kit ( EASE_MOVE , EASE_WHIP , la micro-dérive, le flou de
+vitesse) est née exactement comme ça. On a analysé une vidéo de référence image par image,
+mesuré ses mouvements, reconnu ses courbes, puis on les a traduites en deux courbes de
+Bézier. Tout le reste du style s'est construit autour.
+
+
+
+
+✅ Checklist de fin de module
+    J'ai lancé npm run analyse sur une vidéo qui me plaît.
+    Je sais lire la courbe du mouvement (pics = mouvements, traits rouges = coupes).
+    Je sais reconnaître un fouet d'un mouvement doux.
+    J'ai rempli une fiche d'analyse et décidé ce que je garde.
+
+
+➡️ La suite
+Module 8 — Adapter à ta niche : ce qu'on garde absolument, ce qu'on change, avec 3
+exemples complets.
+Adapter à ta niche
+> MODULE 8
+
+
+
+
+  En une phrase : tu gardes l'ADN du style (ce qui le rend reconnaissable), et tu
+  changes l'habillage (ce qui le rend à toi).
+
+🎯 Objectif du module : savoir exactement quoi garder, quoi changer, et voir 3 exemples de
+conversion.
+
+  💡 L'image : le style, c'est une recette de cuisine. La technique (cuisson, dressage,
+  timing) reste la même. Les ingrédients (ton objet, tes couleurs, tes pictogrammes)
+  changent selon le plat.
+
+
+
+
+🧬 Ce qu'on garde : l'ADN (non négociable)
+ L'élément                             Pourquoi on le garde
+
+ Le fond noir + la grille de points    C'est la « signature » visuelle : on la reconnaît en un
+                                       dixième de seconde dans le fil TikTok.
+
+ Les sous-titres terminal (mot par     Ils retiennent l'œil et rendent la vidéo lisible même
+ mot, > et _ )                         sans le son.
+
+ Le plan-séquence (aucun cut, des      Le spectateur n'a jamais de « porte de sortie » visuelle
+ fouets de caméra)                     : pas de coupure = pas de moment pour scroller.
+
+ Tout calé sur les mots                C'est ce qui donne la sensation de « pro ». Et ça permet
+                                       de tout recaler en changeant la voix.
+
+ La ponctuation des impacts (tampon,   Elle souligne les mots forts, comme un surligneur.
+ anneau, secousse, flash)
+
+ Un objet-symbole au centre            Le fil rouge de ta série.
+
+ Une couleur d'accent unique + blanc   Une identité forte, jamais criarde.
+ + un peu de rouge et de gris
+
+ La boucle (la fin qui rejoint le      Plus de revisionnages.
+ début)
+
+
+
+🎨 Ce qu'on change : l'habillage
+ L'élément            Où                            Comment
+
+ L'objet-symbole      composant Symbole             Ton image ( image="symbole.png" ) ou un
+                                                    dessin SVG (module 3, partie 7).
+ L'élément           Où                            Comment
+
+ La couleur          src/theme.ts → PALETTE         'or' , 'emeraude' , 'cyan' ou 'argent' .
+ d'accent                                          Un seul mot à changer.
+
+ Le HUD               hud={{serie: …, etiquette:    > TA SÉRIE à gauche, le sujet du jour à
+                     …}} dans Video.tsx            droite.
+
+ Les pictogrammes    src/components/               Des variantes des briques du kit (module 5,
+ et accessoires                                    « Et si la brique n'existe pas ? »).
+
+ Les décors          les scènes de Video.tsx       Ce que tu montres pour chaque idée.
+
+ Les bruitages       bruitages.txt                 Les mêmes familles de sons, adaptées (un «
+                                                   ching » de caisse pour la finance…).
+
+
+
+
+🌈 Les 4 palettes du kit
+Elles ont été testées sur la vidéo d'exemple : sous-titres, objets, lueurs, flashs et
+fond, tout suit.
+'or' — le style de la série. Richesse, trésor, mental de gagnant.
+
+
+
+
+'emeraude' — finance, argent qui pousse, santé, nature.
+'cyan' — tech, productivité, études, futur, IA.
+
+
+
+
+'argent' — sport, discipline, luxe sobre, « mode guerrier ».
+👉 Pour changer : dans src/theme.ts , remplace 'or' par le nom de la palette, à la ligne :
+  export const PALETTE: 'or' | 'emeraude' | 'cyan' | 'argent' = 'or';
+
+
+
+  ⚠️ Choisis une fois pour toutes. Une série qui change de couleur à chaque vidéo perd
+  sa signature. Le rouge reste réservé au danger, quelle que soit la palette.
+
+📋 Prompt à copier, pour créer ta propre palette :
+  Ajoute une 5e palette « {{NOM}} » dans src/theme.ts (même structure que les 4 autres) avec comme
+  couleur
+  d'accent {{#CODE ou description : « un violet néon »}}. Calcule les 6 nuances (accent, clair,
+  plein, sombre,
+  foncé, lumière) pour qu'elles marchent sur fond noir. Active-la, fais des images de contrôle à 3,
+  15, 46 et 55 s
+  de la vidéo d'exemple, puis remets 'or' si je ne valide pas.
+
+
+
+
+🔁 Trois exemples de conversion
+💰 Finance personnelle — « Les 3 erreurs qui vident ton compte »
+ Élément       Choix
+
+ Palette       'emeraude'
+
+ Objet-        un billet plié ou une tirelire (dessinée en SVG)
+ symbole
+
+ HUD           > ARGENT FACILE · 3 ERREURS
+ Élément      Choix
+
+ Briques du    BarChart (dépenses par jour), RedX (l'erreur), Gauge (ton épargne), CoinRain
+ kit          (l'argent qui revient), Calendar (le jour de paie)
+
+ Gros         « VIDE » (tampon rouge sur le compte), « ÉPARGNE » (le billet s'illumine)
+ impacts
+
+ Sons         piece , jackpot pour l'argent gagné, erreur pour les erreurs
+
+
+🏋️ Sport et discipline — « 5 h du matin, 30 jours »
+ Élément      Choix
+
+ Palette      'argent'
+
+ Objet-       une haltère néon
+ symbole
+
+ HUD          > MODE GUERRIER · JOUR 1/30
+
+ Briques du    AlarmClockM (5 h du matin), RunFig + SpeedLines (il court), DayCounter (jour
+ kit          1 → 30), FillFig (le corps qui se remplit), Trophy + Flames
+
+ Gros         « 5 H » (le réveil sonne et tremble), « 30 JOURS » (tampon + confettis)
+ impacts
+
+ Sons         tic , battement (le cœur), boom sur le tampon
+
+
+📚 Productivité et études — « La méthode des 25 minutes »
+ Élément      Choix
+
+ Palette      'cyan'
+
+ Objet-       une ampoule ou un cerveau néon
+ symbole
+
+ HUD          > CERVEAU EN FEU · MÉTHODE 25 MIN
+
+ Briques du    BigClock (25 minutes en couleur), DropGauge (FOCUS), Panel + CmtBubble (les
+ kit          notifications), TarotCard (les 3 étapes), CommentBox
+
+ Gros         « 25 MINUTES » (l'horloge + anneau), « PAUSE » (tampon)
+ impacts
+
+ Sons         ping (notifications), ding (étape validée), whoosh sur les fouets
+
+
+
+
+🧪 Le test des 3 secondes
+Avant de te lancer dans une série, montre 3 secondes de ta vidéo (la planche de contrôle
+du hook) à quelqu'un, sans le son, et pose deux questions :
+1. « De quoi ça parle ? » → l'objet-symbole et les premiers mots doivent suffire.
+2. « Ça te rappelle quoi ? » → si la réponse est « une vidéo pro », c'est gagné.
+📋 Prompt à copier, pour démarrer ta niche :
+  Je lance une série dans la niche « {{TA NICHE}} ». Propose-moi :
+  1. 3 idées d'objet-symbole (simples, lisibles en petit), avec pour chacune une courte description
+  du dessin ;
+  2. la palette du kit la plus adaptée (ou une nouvelle) ;
+  3. le texte du HUD (série + étiquette) ;
+  4. les 8 briques du kit les plus utiles pour ma niche, et 3 nouvelles briques à créer.
+  Présente tout dans un tableau, sans rien coder.
+
+
+
+
+✅ Checklist de fin de module
+    J'ai choisi mon objet-symbole.
+    J'ai choisi ma palette (et je m'y tiens).
+    J'ai écrit mon HUD (série + étiquette).
+    J'ai la liste de mes briques utiles, et de celles à créer.
+
+
+➡️ La suite
+Module 9 — Dépannage : chaque problème qu'on a rencontré, et sa solution.
+Dépannage
+> MODULE 9
+
+
+
+
+  En une phrase : tous les problèmes qu'on a vraiment rencontrés en fabriquant la série,
+  et ceux que rencontrent tous les débutants, avec leur solution.
+
+🎯 Objectif du module : ne jamais rester bloqué plus de 10 minutes.
+ 💡 Le réflexe n°1 : copie le message d'erreur en entier à Claude, avec ce que tu
+  faisais juste avant (prompt « joker », module 6). Ce module sert à comprendre ce qui
+  se passe, et à reconnaître les cas classiques.
+
+Format de chaque fiche :   🩺 Le symptôme · 🧠 Ce que ça veut dire · 🔧 La solution · 📋 Le
+prompt.
+
+
+
+
+🖥️ 1. Installation et lancement
+node , npm , ffmpeg   ou python « introuvable » (« not found », « n'est pas
+reconnu »)
+  🧠 L'outil n'est pas installé, ou l'ordinateur ne sait pas encore où il est.
+  🔧 Ferme et rouvre Claude Code (ou redémarre l'ordinateur) après une installation.
+  Sinon, réinstalle.
+  📋 Le terminal dit que {{OUTIL}} est introuvable. Vérifie s'il est installé, où il est, et
+  répare.
+
+npm install   échoue (lignes ERR! )
+  🧠 Souvent : une mauvaise version de Node, un chemin avec accent ou espace, ou une
+  connexion coupée.
+  🔧 Vérifie node -v (il faut la version 22). Déplace le kit dans un chemin simple.
+  Relance.
+  📋 npm install échoue. Voici l'erreur : """…""". Vérifie ma version de Node et le chemin du
+  dossier, puis répare.
+
+Le Studio s'ouvre, mais la page est blanche ou affiche une erreur rouge
+  🧠 Une erreur dans le code d'une vidéo (souvent juste après une modification).
+  🔧 Lis la 1re ligne rouge, elle dit quel fichier et quelle ligne posent problème. Lance
+  npm run verifier-code .
+  📋 Le Studio affiche cette erreur : """…""". Corrige-la sans changer le reste de la scène.
+« Ancre introuvable : … » ou « Je ne trouve pas … dans le bloc … »
+  🧠 Le code cherche un mot qui n'existe pas (ou plus) dans ce bloc : faute de frappe, ou
+  tu as modifié blocs.txt .
+  🔧 Le message liste les mots du bloc : corrige le mot ou le numéro du bloc dans
+  Video.tsx ou bruitages.txt .
+
+Une composition (vidéo) introuvable : « Aucune vidéo … dans src/Root.tsx »
+  🧠 La vidéo n'est pas déclarée, ou le nom est mal écrit (majuscule, accent, espace).
+  🔧 Crée tes vidéos avec npm run nouvelle -- <nom> : la déclaration est automatique.
+« delayRender » expire / les polices ne se chargent pas (texte dans une
+police par défaut)
+  🧠 Les fichiers de police ne sont pas trouvés, ou le chargement est trop lent.
+  🔧 Vérifie que public/fonts/JetBrainsMono.woff2 et SpaceGrotesk.woff2 existent. Relance
+  le Studio.
+
+« .env not found. Continuing without it. »
+  🧠 Rien de grave : tu n'as pas de fichier de réglages privés. C'est normal.
+
+🎙️ 2. Voix et sous-titres
+Whisper place le premier mot après un silence TROP TARD
+  🧠 Un classique : après un silence, Whisper « rate » le début du mot de 0,1 à 0,4 s.
+  🔧 npm run sous-titres te signale ces mots (« à vérifier »). Ajoute la vraie heure dans
+  corrections.txt ( bloc mot secondes ).
+  📋 Prompt 3 du module 6.
+Whisper entend mal un nom propre (« Miku » → « mis coup »)
+  🔧 Une ligne dans alias.txt : miku = miscoup (ce qui est affiché = ce que Whisper a
+  entendu).
+
+Whisper « invente » des phrases (« merci d'avoir regardé cette vidéo »…)
+  🧠 Un défaut connu de Whisper sur les longs fichiers. Le kit découpe déjà la voix en
+  morceaux de 20 s pour l'éviter.
+  🔧 Si ça arrive quand même : relance npm run voix . Si l'alignement reste bas, essaie --
+  modele small .
+
+L'alignement est sous 90 %
+  🧠 Le texte de blocs.txt ne correspond pas à ce qui est dit.
+  🔧 Réécoute la voix et corrige blocs.txt mot pour mot (une phrase changée à
+  l'enregistrement, un mot ajouté).
+
+Un sous-titre arrive en retard quand la voix enchaîne très vite
+  🧠 Le bloc précédent reste affiché au moins 0,5 s après son dernier mot ( MAINTIEN_MIN
+  dans src/engine/SousTitres.tsx ).
+  📋 Le bloc {{N}} de ma vidéo {{NOM}} arrive en retard parce que le bloc précédent reste trop
+  longtemps. Réduis son maintien seulement à cet endroit.
+
+Couper la voix a mangé un mot ou laissé un « clic »
+  🧠 La coupe est tombée dans un mot ou un souffle, ou sans fondu.
+  🔧 On ne coupe que dans les silences (sous −60 dB), avec des fondus de 5 à 10 ms.
+  Prompt 9 du module 6.
+
+
+
+
+🖼️ 3. Image et rendu
+Une image « ratée » de temps en temps (halo coupé, morceau de décor collé,
+flash d'une image)
+  🧠 Le rendu « vidéo » classique de Remotion recycle parfois une image mal finie. On l'a
+  vécu : environ une image sur dix sur certaines scènes.
+  🔧 C'est pour ça que le kit rend image par image ( npm run rendu ), dans une page neuve à
+  chaque fois. N'utilise pas remotion render pour la version finale.
+
+Un élément disparaît sans raison (une aiguille d'horloge parfaitement
+verticale, un trait droit)
+  🧠 Une lueur (filtre SVG) posée sur un trait de largeur nulle fait disparaître le trait
+  : la « boîte » du filtre est vide.
+  🔧 Retirer le filtre sur ce trait et simuler la lueur avec un 2e trait, plus large et
+  transparent, dessous.
+
+Les lueurs « clignotent » ou se mélangent d'une image à l'autre
+  🧠 Deux filtres avec le même nom dans la même page.
+  🔧 Le kit donne un nom unique par image à chaque filtre ( fx('glowS') ). Dans tes
+  nouveaux composants, utilise toujours filter={fx('glowS')} , jamais filter="url(#glowS)" .
+
+Un élément chevauche les sous-titres
+  🧠 Le décor monte trop haut quand le bloc fait 3 lignes, ou un titre reste affiché
+  pendant un zoom.
+  🔧 Garde le décor sous ~480 px de l'écran. Fais disparaître les titres pendant les
+  zooms. Active MONTRER_ZONES pour vérifier.
+
+Un objet qui s'envole reste coincé par-dessus les sous-titres
+  🔧 Fais-le sortir de l'écran et s'effacer ( op qui descend à 0).
+Un élément est coupé au bord pendant un mouvement de caméra
+  🔧 Recentre l'élément, ou cale la caméra sur lui pendant le mouvement. Les images de
+  contrôle au milieu des mouvements révèlent ce défaut.
+Un écran vide pendant un instant
+  🧠 La caméra arrive dans le décor avant que les éléments n'apparaissent.
+  🔧 Fais apparaître le 1er élément du décor 0,1 à 0,2 s avant la fin du fouet.
+Un « O » qu'on lit comme un « 0 », ou une bulle de texte qui déborde
+  🔧 Pour les codes et chiffres, utilise Lab en police mono ( font="JB" ). Pour les
+  bulles, élargis-les : la largeur doit tenir compte de l'espacement des lettres.
+
+Un objet passe « derrière » un autre alors qu'il devrait être devant
+  🧠 En SVG, ce qui est écrit en dernier est dessiné par-dessus.
+  🔧 Déplace la ligne de l'élément plus bas dans la scène (ou dans une couche « avant »).
+Le rendu est très lent
+  🔧 Normal : 1 à 3 min par seconde de vidéo. Ferme les autres logiciels. Option : --
+  travailleurs 2 sur un petit ordinateur (moins de chaleur), ou plus sur une grosse
+  machine.
+
+Le rendu s'est arrêté au milieu
+  🔧 Relance la même commande : il reprend où il en était.
+« No space left on device » / disque plein
+  🧠 Les images d'un rendu pèsent 500 Mo à 1 Go par vidéo.
+  🔧 Supprime les dossiers medias/<nom>/images/ des vidéos déjà publiées et sauvegardées
+  (prompt de l'étape 16 du module 4).
+
+Un raccord entre deux versions ne tombe pas « au pixel près »
+  🧠 Les lueurs du kit pulsent sur un tempo absolu. Deux versions ne sont identiques
+  qu'aux mêmes secondes.
+  🔧 Raccorde juste après un fouet de caméra (le flou masque tout), sur l'image la plus
+  proche.
+
+
+
+
+🔊 4. Son
+Une boucle audible au début de la musique
+  🧠 Le morceau a été recollé sur lui-même (une mesure d'intro répétée).
+  🔧 Le kit joue la musique une seule fois. Pour caler un drop, il décale le morceau, il
+  ne le répète jamais.
+
+La musique passe devant la voix sur les drops
+  🔧 Le mix creuse automatiquement la musique sous les mots couverts. Si npm run verifier
+  signale encore des mots : baisse volume dans musique.txt (0,22), ou retire une ligne
+   fort = .
+Les bruitages « font cheap » ou sont trop présents
+  🔧 Baisse tout : dans atelier/bruitages.py , GLOBAL = -15 au lieu de −12. Retire les
+  sons en double. Évite les cloches et les sons « dessin animé ».
+
+Un son continu (feu, pluie, foule) est trop fort
+  🔧 Les sons d'ambiance continus se placent très bas : −30 à −38 dB.
+Un crescendo « dès le début » qui monte mal
+  🔧 Une montée linéaire en dB (pas en volume brut) jusqu'au mot clé : l'oreille la
+  perçoit comme régulière.
+
+Le son est décalé par rapport à l'image
+  🧠 Rare avec le kit : la voix démarre toujours à 0,25 s, image et son partent de la
+  même liste de mots.
+  🔧 Si tu as modifié la voix à la main : relance voix → sous-titres → mix → export .
+
+📱 5. Publication
+TikTok refuse la vidéo, ou la compresse très mal
+  🔧 Vérifie avec npm run verifier : 1080 × 1920, 60 images/s, H.264. N'envoie que
+  finale.mp4 (pas l'aperçu muet). Publie depuis l'app ou le site officiel, en qualité HD.
+
+TikTok coupe ou remplace ta musique (droits)
+  🔧 Publie finale_sans_musique.mp4 et ajoute un son de la bibliothèque TikTok, très bas.
+La vidéo fait moins de 1 minute
+  🧠 Elle ne peut pas être monétisée via le programme des vidéos de plus d'une minute.
+  🔧 Le kit force une durée minimale de 61,6 s. Si ton texte est court, la fin (abonne-
+  toi + boucle) dure plus longtemps. Mieux : allonge un peu ton texte.
+
+
+
+
+🧰 6. Dans l'atelier
+Claude refuse de supprimer des fichiers
+  🧠 C'est une sécurité : Claude demande ton accord avant de supprimer.
+  🔧 Dis-lui clairement ce qu'il peut supprimer (« supprime medias/routine-matin/images,
+  rien d'autre »).
+
+Une erreur bizarre dans un script après une modification (« déjà défini », «
+SyntaxError »)
+  🧠 Souvent une apostrophe droite ' dans un texte (« C'est »), ou un nom de variable
+  utilisé deux fois.
+  🔧 Dans les titres et textes, utilise l'apostrophe typographique ’ . Donne le message à
+  Claude.
+
+Session cloud : « accès refusé » en téléchargeant quelque chose
+  🧠 L'environnement cloud limite internet par sécurité.
+  🔧 Autorise le site dans les réglages réseau de l'environnement (par exemple
+   huggingface.co pour Whisper). Pour le navigateur de rendu : NAVIGATEUR dans .env
+  (module 2).
+
+
+
+
+✅ Checklist de fin de module
+    Je sais où trouver la solution d'un problème courant.
+    Je copie toujours l'erreur complète à Claude.
+    Je fais des images de contrôle au milieu des mouvements de caméra.
+
+
+➡️ La suite
+Module 10 — La checklist avant publication : la page à cocher avant chaque vidéo.
+La checklist avant publication
+> MODULE 10
+
+
+
+
+  En une phrase : une page à cocher avant chaque vidéo, comme le pilote fait le tour de
+  son avion avant de décoller. 5 minutes qui évitent de republier.
+
+🎯 Objectif : ne jamais publier une vidéo avec un défaut évitable.
+📋 Le prompt qui fait la moitié du travail :
+  Ma vidéo {{NOM}} est exportée. Lance « npm run verifier -- {{NOM}} », puis passe en revue la
+  checklist
+  du module 10 du guide : coche ce que tu peux vérifier toi-même, et liste ce que je dois vérifier à
+  l'œil ou à l'oreille.
+
+
+
+
+⚙️ La technique (vérifiée par             npm run verifier   )
+    Durée ≥ 1 min 01 (61 s).
+    1080 × 1920, 60 images/s.
+    Toutes les images sont là (le nombre d'images = la durée × 60).
+    Volume : −14 LUFS (± 0,5), crête sous −1 dB.
+    La voix passe au-dessus de la musique sur tous les mots.
+    Aucun scintillement parasite (ou seulement tes flashs voulus).
+
+
+👀 L'image (à vérifier toi-même, en plein écran, sur ton téléphone)
+    La 1re image est forte : l'objet-symbole est là, le 1er mot s'écrit tout de suite.
+    Les sous-titres sont synchronisés : chaque mot apparaît quand il est prononcé.
+   Les zones sûres sont respectées : rien d'important en bas (400 px) ni à droite (120
+  px).
+   Rien ne chevauche les sous-titres.
+   Tout ce qui est dit est montré.
+   Aucun élément coupé au bord pendant un mouvement.
+   Aucune faute dans les sous-titres et les étiquettes.
+    MONTRER_ZONES est à false (pas de calque rouge dans la vidéo !).
+   La fin boucle (si tu l'as prévue) : la dernière image rejoint la première.
+
+
+👂 Le son (avec un casque, puis sur le haut-parleur du téléphone)
+    La voix est claire, sans mot mangé ni « clic » aux raccords.
+    La voix n'est pas accélérée (seuls les silences ont été resserrés).
+    La musique ne repart jamais du début (pas de boucle audible).
+    Le drop tombe sur ton mot fort.
+    Les bruitages se sentent sans gêner.
+
+
+⚖️ Les droits
+   La musique : libre de droits pour un usage commercial (ou un son de la bibliothèque
+  TikTok).
+   Les images : ton objet-symbole et tes illustrations t'appartiennent ou sont libres.
+  Pas de logo, de personnage de jeu ou de célébrité sans autorisation.
+   Les sons : ceux du kit sont CC0 (libres). Si tu en as ajouté, vérifie leur licence.
+   La voix : tu es sur un forfait ElevenLabs payant (Starter ou plus) dès que tu
+  monétises. Le gratuit interdit l'usage commercial et demande de citer ElevenLabs.
+
+
+📦 Les livrables
+    finale.mp4 rangée avec un nom clair : AAAA-MM-JJ Titre de la vidéo.mp4 .
+    finale_sans_musique.mp4 gardée à côté (au cas où TikTok bloque la musique).
+   La voix source ( voix_source.mp3 ) et le dossier src/videos/<nom>/ sauvegardés (pour
+  refaire la vidéo un jour).
+   Le dossier medias/<nom>/images/ supprimé une fois tout sauvegardé (500 Mo à 1 Go
+  récupérés).
+
+
+
+
+🏁 C'est publié !
+Tu viens de fabriquer une vidéo que la plupart des créateurs mettraient des jours à monter
+à la main. La deuxième ira plus vite, la dixième encore plus : tu réutiliseras tes décors,
+tes briques et tes prompts.
+
+  💡 Le conseil de fin : garde un fichier mes-briques.md où tu notes chaque nouvelle
+  brique créée pour ta niche, avec une capture. Au bout de 10 vidéos, tu auras ta propre
+  bibliothèque, et tes vidéos se fabriqueront presque toutes seules.
+Le glossaire
+> ANNEXE
+
+
+
+
+  Tous les mots techniques du guide, expliqués en une ou deux phrases, par ordre
+  alphabétique.
+
+
+
+Alignement — L'étape où la machine fait correspondre chaque mot de ton texte ( blocs.txt )
+avec le moment où il est prononcé dans la voix. Au-dessus de 90 %, c'est bon.
+Alias — Une équivalence « ce qui est affiché = ce que Whisper a entendu », pour les mots
+qu'il entend mal ( alias.txt ).
+Ancre — Un mot de la voix qui sert de « top départ » à une animation. Dans le code : Q.MOT
+= a(bloc, 'mot') . Comme une punaise plantée sur la partition.
+
+API / clé API — Une « porte d'entrée » qui permet à un programme de parler à un service en
+ligne (ElevenLabs…). La clé API est le mot de passe de cette porte : elle ne va jamais
+dans le code, toujours dans .env .
+
+Attaque (onset) — Le tout début d'un mot, quand le son démarre. Whisper la place parfois
+trop tard après un silence.
+Bézier (courbe de) — Une formule à 4 nombres qui décrit comment un mouvement accélère et
+freine. EASE_WHIP = bezier(0.7, 0, 0.2, 1) : départ sec, freinage net.
+
+Bloc — Ce qui s'affiche en même temps dans les sous-titres. Une ligne de blocs.txt .
+Numérotés à partir de 0.
+Bundle — Le « paquet » que Remotion prépare avant le rendu : tout ton code rassemblé et
+compressé. Ça prend environ 30 s au début de chaque rendu.
+
+Codec — La méthode de compression d'une vidéo ou d'un son. Ici : H.264 (x264) pour
+l'image, AAC pour le son.
+Commande — Un ordre tapé dans le terminal ( npm run studio ).
+Composant — Un élément visuel réutilisable, comme un tampon encreur : <Stamp … /> ,
+ <BigClock … /> . Voir le module 5.
+
+Composition — Une vidéo déclarée dans Remotion (dans src/Root.tsx ), avec son nom, sa
+durée, sa taille et ses images par seconde.
+CRF — Le réglage de qualité de l'export H.264. Plus le nombre est bas, meilleure est la
+qualité (et plus le fichier est lourd). Le kit utilise 15 : très haute qualité.
+CTA (call to action) — L'appel à l'action de fin : « abonne-toi », « envoie ça à ton pote
+».
+dB (décibel) — L'unité qui compare deux volumes. +6 dB ≈ deux fois plus fort en amplitude,
+−20 dB ≈ dix fois moins. Négatif = plus bas que la référence.
+dBTP (true peak) — La vraie crête d'un son (le point le plus fort, entre deux échantillons
+compris). On la garde sous −1 dB pour éviter la saturation.
+Dépendance — Un outil dont le projet a besoin pour fonctionner (Remotion, React…). La
+liste est dans package.json , npm install les télécharge.
+Dérive (drift) — Le tout petit mouvement permanent de la caméra entre deux gestes. L'image
+ne paraît jamais figée.
+Drop — Le moment où une musique « explose » après une montée. Dans le kit, on le cale sur
+un mot fort.
+Durée en frames — La durée d'une vidéo comptée en images : 61,6 s × 60 = 3 696 images.
+Easing (courbe d'accélération) — La façon dont un mouvement démarre et s'arrête. Voir
+Bézier.
+Export — La dernière étape : assembler les images et le son en un fichier MP4 final.
+FFmpeg — Le couteau suisse de la vidéo et du son : il convertit, assemble, mesure.
+Filtre (SVG) — Un effet appliqué à un dessin : la lueur néon ( glowS ), le flou de vitesse.
+
+Fouet (whip) — Le mouvement de caméra rapide (0,3 à 0,42 s) qui fait passer d'un décor à
+l'autre.
+fps (frames per second) — Le nombre d'images par seconde. Le kit travaille en 60 fps : des
+mouvements très fluides.
+
+Frame — Une image de la vidéo.
+Hook — Les toutes premières secondes, qui doivent accrocher le spectateur.
+HUD — Le bandeau fixe en haut de l'écran ( > TA SÉRIE et l'étiquette du jour). Le mot vient
+des jeux vidéo (« heads-up display »).
+interpolate / spring — Deux fonctions d'animation classiques de Remotion. Le kit ne les
+utilise presque pas : il a ses propres formules ( pop , prog , lerp , eOut …), plus adaptées
+à ce style. lerp(a, b, prog(t, t0, d)) fait la même chose qu'un interpolate simple.
+LUFS — L'unité du volume ressenti par l'oreille. TikTok et les plateformes jouent autour
+de −14 LUFS.
+LUT — Un « filtre de couleur » de cinéma (une table de correspondance des couleurs). Le
+kit n'en utilise pas : les couleurs viennent directement de la charte.
+Maquette — Le mode où les sous-titres ont un minutage estimé, sans voix. Pour construire
+les scènes avant d'enregistrer.
+Mix / mixage — Le mélange de la voix, de la musique et des bruitages en une seule bande-
+son, au bon volume.
+Muxer (multiplexer) — Réunir une piste image et une piste son dans un même fichier, sans
+les réencoder.
+ node_modules — Le dossier où npm install range toutes les dépendances. Lourd, mais tu n'y
+touches jamais. On peut le supprimer et le refaire avec npm install .
+npm — Le gestionnaire de paquets de Node.js. npm install installe, npm run … lance une
+commande du projet.
+Opacité — La transparence : 1 = visible, 0 = invisible.
+Plan-séquence — Une vidéo filmée d'un seul tenant, sans aucune coupe. C'est le cœur du
+style.
+Prompt — Le message que tu écris à Claude.
+Props — Les réglages d'un composant : <Stamp txt="OFFICIEL" size={96} /> → txt et size
+sont des props.
+Remotion — L'outil qui transforme du code React en vidéo, image par image.
+Rendu — L'étape où l'ordinateur dessine chaque image de la vidéo.
+State — En React, une valeur qui change avec le temps dans un composant. Le kit n'en
+utilise pas : tout dépend uniquement du temps t , ce qui rend chaque image reproductible à
+l'identique.
+Stem — Une piste séparée du mix (la voix seule, la musique seule, les bruitages seuls).
+Dans medias/<nom>/stems/ .
+Studio — La fenêtre de Remotion où tu vois ta vidéo en direct ( npm run studio ).
+SVG — Un format de dessin fait de formes décrites par des nombres (cercles, traits,
+courbes). Il reste net à n'importe quelle taille. Tous les visuels du kit sont en SVG.
+Terminal — La fenêtre où l'on tape des commandes à l'ordinateur.
+
+TypeScript — Le langage du code du kit (du JavaScript qui vérifie qu'on ne se trompe pas
+de type de valeur). npm run verifier-code le contrôle.
+Variable d'environnement — Un réglage personnel lu par les programmes sans être écrit dans
+le code, comme un post-it collé sur l'ordinateur. Rangées dans le fichier .env .
+
+Voile — Une teinte (or, rouge, blanc) qui passe sur toute l'image une fraction de seconde,
+pour un moment fort.
+Whisper — L'IA de transcription qui écoute ta voix et note l'heure de chaque mot. Le kit
+utilise sa version rapide, faster-whisper.
+
+x264 — Le programme qui encode la vidéo en H.264. Son réglage preset slow prend plus de
+temps pour une meilleure qualité.
+Zone sûre — La partie de l'écran que l'interface de TikTok ne recouvre pas.
+Zoom (coup de) — Un mini « punch » de caméra vers l'avant (0,14 s) sur un mot fort.
+

@@ -1,0 +1,141 @@
+# CMD: cd /tmp/claude-0/-home-user/8aac651c-03b7-5939-8910-9efa6d484116/scratchpad/video/rm/parts42; sed -n 416,470p e_scenes33.tsx; echo ......; sed -n 600,682p e_scenes33.tsx
+const UI33: React.FC<{t: number}> = ({t}) => {
+  const els: React.ReactNode[] = [];
+  // ── HOOK : LA MÉTHODE 🏴‍☠️ → ×10 → LA MÉTHODE DUO 🏴‍☠️ (DUO en or)
+  if (t < Q.UN3 + 0.4) {
+    const o = outAt(t, Q.UN3 - 0.1, 0.3);
+    const duo = t > Q.DUO2 - 0.06;
+    const pulse = 1 + gl(t, Q.FOISDIX1, 0.06, 0.1);
+    if (!duo) els.push(<Big key="meth" x={540} y={690} txt="LA MÉTHODE 🏴‍☠️" size={92} s={crash(t, Q.MEILLEURE0 - 0.04, 2.6) * pulse} op={o} col="#FFFFFF" />);
+    else {
+      // « Version DUO ! » : LA MÉTHODE remonte, DUO claque en or en dessous
+      const sl = eOut(prog(t, Q.DUO2 - 0.06, 0.16));
+      els.push(<Big key="meth" x={540} y={lerp(690, 620, sl)} txt="LA MÉTHODE" size={92} s={1} op={o} col="#FFFFFF" />);
+      els.push(<Big key="duo" x={540} y={790} txt="DUO 🏴‍☠️" size={150} s={crash(t, Q.DUO2 - 0.04, 3)} op={o} rot={-4} />);
+    }
+    if (t > Q.FOISDIX1 - 0.1) els.push(<Big key="x10" x={820} y={1250} txt="×10" size={250} s={crash(t, Q.FOISDIX1 - 0.04, 3.2, 0.18) * (1 + 0.03 * Math.sin(t * 9))} op={o} rot={-8} />);
+  }
+  // ── ÉTAPE 2 : EXEMPLE DE PARCOURS ; la zone + le compteur de coffres de chaque joueur
+  if (t > Q.EXEMPLE8 - 0.2 && t < Q.RATISSEZ11 + 0.3) {
+    const o = outAt(t, Q.RATISSEZ11 - 0.1, 0.3);
+    els.push(<Pill key="ex" x={540} y={1660} txt="EXEMPLE DE PARCOURS" size={44} s={pop(t, Q.EXEMPLE8 - 0.1, 0.4)} op={o} />);
+    els.push(<Txt key="cr" x={540} y={1775} txt="parcours : chestroute.com" size={40} font="JB" col="#E8E8E8" op={0.9 * o * prog(t, Q.EXEMPLE8, 0.3)} />);
+    DRAW.forEach(([a, b], k) => {
+      if (t < a - 0.3 || t > b + 0.35) return;
+      const pin = eOut(prog(t, a - 0.02, 0.3)), pout = k === DRAW.length - 1 ? 0 : eInOut(prog(t, b - 0.26, 0.24));
+      const dir = k % 2 ? 1 : -1;
+      const x = 540 + dir * 900 * (1 - pin) - dir * 900 * pout;
+      const n = Math.max(1, Math.round(STOPS[k] * clamp((t - a) / (b - a))));
+      const bumpN = 1 + 0.06 * Math.exp(-((t - a) * STOPS[k] / (b - a) % 1) * 4);
+      els.push(
+        <g key={'zn' + k} transform={`translate(${x} 1400)`} opacity={o}>
+          <rect x={-450} y={-150} width={900} height={300} rx={30} fill="#070707" fillOpacity={0.88} stroke={SQ_COL[k]} strokeWidth={5} />
+          <circle cx={-380} cy={-82} r={36} fill={SQ_COL[k]} stroke={TS} strokeWidth={4} />
+          <text x={-380} y={-68} textAnchor="middle" fontFamily="SG" fontWeight={800} fontSize={42} fill={C.ink}>{k + 1}</text>
+          <text x={-326} y={-68} fontFamily="SG" fontWeight={700} fontSize={44} fill="#FFFFFF">{ZONE_NAME[k]}</text>
+          <text x={-326} y={-14} fontFamily="JB" fontWeight={700} fontSize={40} fill={SQ_COL[k]}>{['TOI', 'TON POTE'][k]} · {SQ_NAME[k]}</text>
+          <g transform={`translate(-20 96) scale(${bumpN})`}>
+            <text x={0} y={0} textAnchor="end" fontFamily="JB" fontWeight={800} fontSize={84} fill={SQ_COL[k]}>{n}</text>
+          </g>
+          <text x={10} y={92} fontFamily="SG" fontWeight={700} fontSize={50} fill="#FFFFFF">COFFRES 🧰</text>
+        </g>,
+      );
+    });
+  }
+  // ── TOUT !
+  if (t > Q.TOUT11 - 0.1 && t < Q.TROIS12 + 0.2) els.push(<Big key="tout" x={540} y={1450} txt="TOUT !" size={170} s={crash(t, Q.TOUT11 - 0.04, 3)} op={outAt(t, Q.TROIS12 - 0.15, 0.3)} />);
+  // ── ÉTAPE 3 : LA CLÉ ; on atterrit ; le chrono 04:00 → 00:00 (MAX ; il sonne) ; QUITTER → RELANCER ↻
+  if (t > Q.CLE12 - 0.1 && t < Q.ATTERRISSEZ13 + 0.2) els.push(<Big key="cle" x={540} y={1060} txt="LA CLÉ 🔑" size={150} s={crash(t, Q.CLE12 - 0.04, 3)} op={outAt(t, Q.ATTERRISSEZ13 - 0.15, 0.3)} rot={-4} />);
+  if (t > Q.ATTERRISSEZ13 - 0.2 && t < Q.CHRONO13 + 0.2) els.push(<Pill key="land" x={540} y={1420} txt="🪂 ON ATTERRIT" size={44} s={pop(t, Q.ATTERRISSEZ13 - 0.1, 0.35)} op={outAt(t, Q.CHRONO13 - 0.1, 0.3)} />);
+  if (t > Q.CHRONO13 - 0.2 && t < RE_A + 0.6) {
+    const o = outAt(t, RE_A + 0.15, 0.35);
+    const runP = prog(t, Q.MIN13 + 0.25, Q.SONNE14 - 0.06 - Q.MIN13 - 0.25);
+    const rem = 240 * (1 - Math.pow(runP, 1.6));
+    const ring = t > Q.SONNE14 - 0.06 && t < Q.QUITTEZ15 - 0.1;
+    const done = t > Q.SONNE14 - 0.06;
+    const col = done ? '#FF4D4D' : C.goldHi;
+......
+          <GPad x={0} y={0} s={2.3 * crash(t, Q.JOUER25 - 0.04, 2)} col={C.goldHi} />
+          {[-1, 1].map((d) => <path key={d} d={`M${d * 140} -40 q${d * 18} 40 0 80 M${d * 165} -60 q${d * 26} 60 0 120`} fill="none" stroke={C.goldHi} strokeWidth={6} strokeLinecap="round" opacity={0.5 + 0.5 * Math.abs(Math.sin(t * 12))} />)}
+        </g>,
+      );
+    }
+  }
+  // ── la règle du duo : 1 TROUVÉ = LES 2 L'ONT ✅
+  if (t > Q.TROUVE26 - 0.1 && t < Q.TOUS27 - 0.1) els.push(<Pill key="trv" x={540} y={1500} txt="TON POTE LE TROUVE 🔍" size={44} s={pop(t, Q.TROUVE26 - 0.05, 0.35)} col={SQ_COL[FINDER]} />);
+  if (t > Q.TOUS27 - 0.1 && t < Q.SAMEDI28 + 0.5) els.push(<Big key="tous" x={540} y={1500} txt="1 TROUVÉ = LES 2 L'ONT ✅" size={70} s={crash(t, Q.TOUS27 - 0.04, 2.6)} op={outAt(t, Q.SAMEDI28 + 0.05, 0.3)} />);
+  // ── la fin : SAM 17H20 ; enregistre ; envoie (ENTRAÎNEMENT) ; le compteur tourne
+  const endOut = outAt(t, DUR19 - 0.6, 0.35);
+  if (t > Q.H1720 - 0.15 && endOut > 0.01) {
+    const s = crash(t, Q.H1720 - 0.04, 2.8);
+    els.push(
+      <g key="clk" opacity={endOut} transform={`translate(540 690) scale(${s})`}>
+        <rect x={-340} y={-80} width={680} height={160} rx={30} fill="#070707" fillOpacity={0.9} stroke={C.goldHi} strokeWidth={6} filter={`url(#glowS${FID})`} />
+        <circle cx={-255} cy={0} r={50} fill="none" stroke={C.goldHi} strokeWidth={7} />
+        <line x1={-255} y1={0} x2={-255 + 30 * Math.sin((17 + 20 / 60) * Math.PI / 6)} y2={-30 * Math.cos((17 + 20 / 60) * Math.PI / 6)} stroke={C.goldHi} strokeWidth={7} strokeLinecap="round" />
+        <line x1={-255} y1={0} x2={-255 + 40 * Math.sin((20 / 60) * 2 * Math.PI)} y2={-40 * Math.cos((20 / 60) * 2 * Math.PI)} stroke="#FFFFFF" strokeWidth={5} strokeLinecap="round" />
+        <text x={55} y={32} textAnchor="middle" fontFamily="SG" fontWeight={800} fontSize={86} fill={C.goldHi} stroke={TS} strokeWidth={8} paintOrder="stroke">SAM 17H20</text>
+      </g>,
+    );
+  }
+  if (t > Q.ENREGISTRE29 - 0.2 && endOut > 0.01) els.push(<g key="sv" opacity={endOut}><SaveIcon x={290} y={1290} s={0.95 * pop(t, Q.ENREGISTRE29 - 0.12, 0.35) * (1 + 0.1 * Math.max(0, Math.sin((t - Q.ENREGISTRE29) * 8)))} on={t > Q.ENREGISTRE29 + 0.35 ? 1 : 0} /></g>);
+  if (t > Q.ENVOIE29 - 0.2 && endOut > 0.01) els.push(<g key="sh" opacity={endOut}><ShareIconC x={790} y={1290} s={0.95 * pop(t, Q.ENVOIE29 - 0.12, 0.35) * (1 + 0.1 * Math.max(0, Math.sin((t - Q.ENVOIE29) * 8)))} col={C.goldHi} /></g>);
+  if (t > Q.ENTRAINER29 - 0.25 && endOut > 0.01) els.push(<Pill key="ent" x={540} y={1180} txt="ENTRAÎNEMENT 🎯" size={40} s={pop(t, Q.ENTRAINER29 - 0.15, 0.35)} op={endOut} />);
+  if (t > Q.COMPTEUR30 - 0.2 && endOut > 0.01) {
+    // le vrai compteur jusqu'à samedi 17 h 20, seconde par seconde
+    const left = 86400 + 23 * 3600 + 59 * 60 + 59 - Math.floor(t - Q.COMPTEUR30);
+    const hh = Math.floor((left % 86400) / 3600), mi = Math.floor((left % 3600) / 60), ss = left % 60;
+    const txt = `${Math.floor(left / 86400)}J ${String(hh).padStart(2, '0')}:${String(mi).padStart(2, '0')}:${String(ss).padStart(2, '0')}`;
+    const s = pop(t, Q.COMPTEUR30 - 0.12, 0.35) * (1 + gl(t, Q.TOURNE30 + 0.02, 0.1, 0.1));
+    els.push(
+      <g key="cnt" opacity={endOut} transform={`translate(540 1430) scale(${s})`}>
+        <rect x={-270} y={-50} width={540} height={100} rx={50} fill="#070707" fillOpacity={0.9} stroke={C.goldHi} strokeWidth={5} filter={`url(#glowS${FID})`} />
+        <text x={-205} y={15} textAnchor="middle" fontSize={44}>⏳</text>
+        <text x={30} y={20} textAnchor="middle" fontFamily="JB" fontWeight={800} fontSize={58} fill={C.goldHi}>{txt}</text>
+      </g>,
+    );
+  }
+  return <svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>{els}</svg>;
+};
+// ═════════════ L'encart « guide » (écran seulement, pas dans la voix) : les 4–5 dernières secondes ═════════════
+const GUIDE_A = DUR19 - 4.6;
+const GuideInset: React.FC<{t: number}> = ({t}) => {
+  if (t < GUIDE_A - 0.05) return null;
+  const pin = prog(t, GUIDE_A, 0.5), pout = prog(t, DUR19 - 0.4, 0.3);
+  const y = 1920 - (1920 - 1560) * (pin < 1 ? 1 - Math.pow(1 - pin, 3) * Math.cos(pin * 6) : 1) + 400 * eInOut(pout);
+  const hand = 1 + 0.18 * Math.max(0, Math.sin((t - GUIDE_A) * 7));
+  return (
+    <div style={{position: 'absolute', left: 60, right: 60, top: y, height: 190, borderRadius: 28, background: 'rgba(8,8,8,0.78)', border: '3px solid #E9C77B', boxShadow: '0 0 18px rgba(233,199,123,0.45)', display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: '0 30px'}}>
+      <div style={{fontFamily: 'SG', fontWeight: 700, fontSize: 46, lineHeight: 1.3, color: '#FFFFFF'}}>
+        🎬 Tu veux faire des vidéos comme ça ?<br />
+        Le guide est <span style={{color: '#FFE3A3'}}>dans ma bio</span> <span style={{display: 'inline-block', transform: `scale(${hand.toFixed(3)}) translateY(${(-6 * (hand - 1) / 0.18).toFixed(1)}px)`}}>👆</span>
+      </div>
+    </div>
+  );
+};
+// ═════════════ Le bandeau du haut : JETON PIRATE · l'étape · SAM 5 DÉC ═════════════
+const STEPS: [number, string][] = [[Q.UN3 - 0.05, 'ÉTAPE 1/3'], [Q.DEUX7 - 0.05, 'ÉTAPE 2/3'], [Q.TROIS12 - 0.05, 'ÉTAPE 3/3'], [Q.JOUEZ16 - 0.2, 'LES CHIFFRES'], [Q.OUBLIE26 - 0.1, 'RÈGLE DUO']];
+const Hud33: React.FC<{t: number}> = ({t}) => {
+  const cur = STEPS.filter(([a]) => t >= a).pop();
+  const op = prog(t, Q.UN3 - 0.05, 0.3) * outAt(t, Q.SAMEDI28 - 0.2, 0.3);
+  const bump = cur ? 1 + gl(t, cur[0] + 0.06, 0.2, 0.12) : 1;
+  return (
+    <svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
+      <text x={60} y={206} fontFamily="JB" fontWeight={800} fontSize={40} fill={C.goldDim} stroke={TS} strokeWidth={8} paintOrder="stroke">&gt;</text>
+      <text x={92} y={206} fontFamily="JB" fontWeight={800} fontSize={40} fill="#DCDCDC" stroke={TS} strokeWidth={8} paintOrder="stroke">JETON PIRATE</text>
+      <g transform="translate(930 192)">
+        <rect x={-92} y={-30} width={184} height={60} rx={12} fill="#0B0B0B" stroke={C.goldHi} strokeWidth={3} />
+        <text x={0} y={14} textAnchor="middle" fontFamily="SG" fontWeight={700} fontSize={40} fill={C.goldHi}>5 DÉC</text>
+      </g>
+      {cur && op > 0.01 ? (
+        <g opacity={op} transform={`translate(600 192) scale(${bump})`}>
+          <rect x={-170} y={-34} width={340} height={68} rx={34} fill="#0B0B0B" stroke={C.goldHi} strokeWidth={3} />
+          <text x={0} y={14} textAnchor="middle" fontFamily="SG" fontWeight={700} fontSize={40} fill={C.goldHi}>{cur[1]}</text>
+        </g>
+      ) : null}
+    </svg>
+  );
+};
+const TokGlowDiv: React.FC<{x: number; y: number; r: number; op: number}> = ({x, y, r, op}) =>
+  op > 0.01 ? <div style={{position: 'absolute', left: x - r, top: y - r, width: 2 * r, height: 2 * r, borderRadius: '50%', background: 'radial-gradient(circle, rgba(255,214,120,0.34) 0%, rgba(233,199,123,0.10) 40%, rgba(0,0,0,0) 62%)', opacity: op}} /> : null;
+Shell cwd was reset to /home/user

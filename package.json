@@ -1,0 +1,32 @@
+{
+  "name": "curseur-mental-starter-kit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Starter kit : vidéos verticales « noir & or, façon terminal » avec Remotion",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "nouvelle": "node --env-file-if-exists=.env atelier/py.mjs nouvelle.py",
+    "maquette": "node --env-file-if-exists=.env atelier/py.mjs sous_titres.py --maquette",
+    "voix": "node --env-file-if-exists=.env atelier/py.mjs voix.py",
+    "sous-titres": "node --env-file-if-exists=.env atelier/py.mjs sous_titres.py",
+    "bruitages": "node --env-file-if-exists=.env atelier/py.mjs bruitages.py",
+    "mix": "node --env-file-if-exists=.env atelier/py.mjs mix.py",
+    "rendu": "node --env-file-if-exists=.env atelier/rendu.mjs",
+    "export": "node atelier/export.mjs",
+    "verifier": "node --env-file-if-exists=.env atelier/py.mjs verifier.py",
+    "analyse": "node --env-file-if-exists=.env atelier/py.mjs analyse.py",
+    "verifier-code": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.540",
+    "@remotion/cli": "4.0.540",
+    "@remotion/renderer": "4.0.540",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.540"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.31",
+    "typescript": "5.9.3"
+  }
+}

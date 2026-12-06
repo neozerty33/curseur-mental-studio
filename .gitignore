@@ -1,0 +1,12 @@
+node_modules/
+medias/
+.env
+out/
+*.log
+__pycache__/
+.venv/
+
+# sauvegardes .tgz (déposées sur le Drive, pas dans git)
+sauvegardes/
+# documents lourds (déjà dans le kit et sur le Drive)
+docs/*.pdf

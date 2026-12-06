@@ -1,0 +1,5 @@
+3 = trois
+3e = troisieme
+2minutes = deuxminutes
+5minutes = cinqminutes
+attends = astant

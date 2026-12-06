@@ -1,0 +1,168 @@
+# CMD: cd /tmp/claude-0/-home-user/8aac651c-03b7-5939-8910-9efa6d484116/scratchpad/video; sed -n 60,200p tools/sfx_v33.py; sed -n 40,200p tools/mix_v33.py | grep -v "^#" | tail -25
+    n=int(dur*SR); x=rng.standard_normal(n)*0.6
+    step=max(1,int(SR/(2000+6000*rng.random()))); x=np.repeat(x[::step],step)[:n]
+    sq=np.sign(np.sin(2*np.pi*(180+900*rng.random())*np.arange(n)/SR))*0.35
+    env=np.ones(n); f=min(n,int(0.004*SR)); env[:f]=np.linspace(0,1,f); env[-f:]=np.linspace(1,0,f)
+    synth(t,(x*0.7+sq*0.3)*env*inten,-14,name)
+def riser(t0,t1,gain=-16,name='riser'):
+    # montée synthétique (bruit filtré qui monte + battement), coupée net à t1
+    n=int((t1-t0)*SR); tt=np.arange(n)/SR; p=tt/(t1-t0)
+    x=rng.standard_normal(n); k=np.ones(48)/48; x=np.convolve(x,k,mode='same')*3.0
+    hp=x-np.convolve(x,np.ones(8)/8,mode='same')*0.6
+    tone=np.sin(2*np.pi*(90+500*p**2)*tt)*0.5
+    env=(p**1.6)*0.9+0.05; env[-int(0.01*SR):]*=np.linspace(1,0,int(0.01*SR))
+    synth(t0,(hp*0.6+tone)*env,gain,name)
+def rumble(t0,t1,gain=-20,name='tempête'):
+    n=int((t1-t0)*SR); x=rng.standard_normal(n)
+    for _ in range(3): x=np.convolve(x,np.ones(200)/200,mode='same')
+    x=x/np.abs(x).max()
+    env=np.ones(n); f=int(0.6*SR); env[:f]=np.linspace(0,1,f); env[-f:]=np.linspace(1,0,f)
+    synth(t0,x*env,gain,name)
+
+def tone(t,f0,f1,dur,gain,name,wave_='sine',vib=0.0,att=0.004,dec=None):
+    n=int(dur*SR); tt=np.arange(n)/SR; f=f0+(f1-f0)*(tt/dur)
+    ph=2*np.pi*np.cumsum(f*(1+vib*np.sin(2*np.pi*6*tt)))/SR
+    x=np.sin(ph) if wave_=='sine' else np.sign(np.sin(ph))*0.5+np.sin(ph)*0.5
+    env=np.ones(n); a_=max(1,int(att*SR)); env[:a_]=np.linspace(0,1,a_)
+    env*=np.exp(-tt/dec) if dec else np.linspace(1,0,n)**0.5
+    synth(t,x*env,gain,name)
+def heartbeat(t,gain=-12,name='battement'):
+    for k,(dt_,g) in enumerate([(0,0),(0.17,-4)]):
+        n=int(0.16*SR); tt=np.arange(n)/SR; x=np.sin(2*np.pi*(62-20*tt/0.16)*tt)*np.exp(-tt/0.05)
+        synth(t+dt_,x,gain+g,name)
+def pew(t,gain=-27,name='tir'): tone(t,1900,320,0.09,gain,name,wave_='sq',dec=0.03)
+def blip(t,f=1200,gain=-26,name='blip'): tone(t,f,f,0.06,gain,name,dec=0.02)
+def boing(t,gain=-22,name='boing'):
+    n=int(0.4*SR); tt=np.arange(n)/SR; f=220+260*np.exp(-tt/0.08)+40*np.sin(2*np.pi*14*tt)*np.exp(-tt/0.15)
+    x=np.sin(2*np.pi*np.cumsum(f)/SR)*np.exp(-tt/0.14); synth(t,x,gain,name)
+def whine(t,dur,gain=-22,name='ouin'):
+    n=int(dur*SR); tt=np.arange(n)/SR; f=560-180*(tt/dur)+18*np.sin(2*np.pi*7*tt)
+    ph=2*np.pi*np.cumsum(f)/SR; x=np.sin(ph)+0.45*np.sin(2*ph)+0.25*np.sin(3*ph)
+    env=np.minimum(1,tt/0.05)*np.minimum(1,(dur-tt)/0.15); synth(t,x*env*0.5,gain,name)
+def whistle(t,notes,gain=-24,name='il siffle'):
+    for k,f in enumerate(notes):
+        n=int(0.17*SR); tt=np.arange(n)/SR; x=np.sin(2*np.pi*f*tt*(1+0.004*np.sin(2*np.pi*6*tt)))
+        env=np.minimum(1,tt/0.02)*np.minimum(1,(0.17-tt)/0.05); synth(t+k*0.19,x*env,gain,name)
+def rustle(t,dur,gain=-22,name='feuilles'):
+    n=int(dur*SR); x=rng.standard_normal(n); lo=np.convolve(x,np.ones(6)/6,mode='same'); x=lo-np.convolve(lo,np.ones(60)/60,mode='same')
+    tt=np.arange(n)/SR; env=(0.5+0.5*np.abs(np.sin(2*np.pi*9*tt)))*np.minimum(1,tt/0.03)*np.minimum(1,(dur-tt)/0.1)
+    synth(t,x*env*2.2,gain,name)
+def downlifter(t,dur,gain=-16,name='descente'):
+    n=int(dur*SR); tt=np.arange(n)/SR; p=tt/dur
+    x=rng.standard_normal(n); x=np.convolve(x,np.ones(40)/40,mode='same')*3
+    tonev=np.sin(2*np.pi*np.cumsum(600-480*p)/SR)*0.5
+    env=(1-p)**1.4; synth(t,(x*0.5+tonev)*env,gain,name)
+
+def sand(t0,t1,gain=-24,name='sable qui coule'):
+    n=int((t1-t0)*SR); x=rng.standard_normal(n)
+    hp=x-np.convolve(x,np.ones(5)/5,mode='same')
+    crack=(rng.random(n)<0.004)*rng.standard_normal(n)*4
+    tt=np.arange(n)/SR; env=np.minimum(1,tt/0.15)*np.minimum(1,(t1-t0-tt)/0.12)*(0.75+0.25*np.sin(2*np.pi*3.1*tt))
+    synth(t0,(hp*0.8+crack)*env*0.5,gain,name)
+def zipper(t0,dur,gain=-20,name='fermeture éclair'):
+    k=int(dur/0.012)
+    for i in range(k): tone(t0+i*0.012,1800+1400*i/k,1500+1400*i/k,0.008,gain,name if i==0 else '',dec=0.003)
+def ticks(t0,t1,n,gain=-28,name='roulette'):
+    ts=[t0+(t1-t0)*(1-(1-(i/n))**2) for i in range(n)]
+    for i,tq in enumerate(ts): click(tq+0.24,gain,name if i==0 else '')
+_fw=wave.open(V+'/fire15.wav'); FIRE=np.frombuffer(_fw.readframes(_fw.getnframes()),np.int16).astype(np.float32).reshape(-1,_fw.getnchannels()).mean(1)/32768
+def fire(t0,t1,f0,gain=0.0,fi=0.02,fo=0.25,name='feu (MP3 Fabian)',swells=(),duck=()):
+    n=int((t1-t0)*SR); s0=int(f0*SR); seg=FIRE[s0:s0+n].copy()
+    if len(seg)<n: seg=np.concatenate([seg,np.zeros(n-len(seg),np.float32)])
+    tt=np.arange(n)/SR+t0
+    env=np.minimum(1,(tt-t0)/max(fi,1e-3))*np.minimum(1,(t1-tt)/max(fo,1e-3))
+    for ts,db,w in swells: env*=10**((db*np.exp(-((tt-ts)/w)**2))/20)
+    for a,b,db in duck: env*=np.where((tt>a)&(tt<b),10**(db/20),1.0)
+    synth(t0,seg*env,gain,name)
+def crackle(t0,t1,gain=-24,name='feu',swell=None):
+    n=int((t1-t0)*SR); tt=np.arange(n)/SR
+    x=(rng.random(n)<0.0035)*rng.standard_normal(n)*5
+    k=np.exp(-np.arange(int(0.004*SR))/(0.0008*SR)); x=np.convolve(x,k,mode='same')
+    roar=rng.standard_normal(n); roar=np.convolve(roar,np.ones(120)/120,mode='same')*2.5
+    env=np.minimum(1,tt/0.25)*np.minimum(1,(t1-t0-tt)/0.3)
+    if swell is not None:
+        sw=np.exp(-((tt+t0-swell)/0.5)**2)*2.2; env=env*(1+sw)
+    synth(t0,(x*0.7+roar*0.35)*env,gain,name)
+def ring_phone(t0,k=3,gain=-24,name='sonnerie'):
+    for i in range(k):
+        tone(t0+i*0.2,1320,1320,0.08,gain,name if i==0 else '',dec=0.05); tone(t0+i*0.2+0.09,1760,1760,0.08,gain,'',dec=0.05)
+def ping(t,gain=-24,name='notif'): tone(t,1568,2093,0.09,gain,name,dec=0.04)
+def rip(t,gain=-26,name='page arrachée'):
+    n=int(0.12*SR); x=rng.standard_normal(n); x=x-np.convolve(x,np.ones(4)/4,mode='same'); env=np.linspace(1,0,n)**2; synth(t,x*env*0.8,gain,name)
+def water(t0,t1,gain=-25,name='cascade'):
+    n=int((t1-t0)*SR); x=rng.standard_normal(n); x=x-np.convolve(x,np.ones(30)/30,mode='same')
+    tt=np.arange(n)/SR; env=np.minimum(1,tt/0.4)*np.minimum(1,(t1-t0-tt)/0.4); synth(t0,x*env*0.6,gain,name)
+def buzz(t,dur,gain=-26,name='mouches'):
+    n=int(dur*SR); tt=np.arange(n)/SR; f=230+40*np.sin(2*np.pi*3.1*tt)+25*np.sin(2*np.pi*7.3*tt)
+    ph=2*np.pi*np.cumsum(f)/SR; x=(np.sign(np.sin(ph))*0.4+np.sin(2*ph)*0.3)*(0.6+0.4*np.sin(2*np.pi*11*tt))
+    env=np.minimum(1,tt/0.1)*np.minimum(1,(dur-tt)/0.2); synth(t,x*env,gain,name)
+def snore(t,dur,gain=-26,name='ronflement'):
+    n=int(dur*SR); tt=np.arange(n)/SR; x=rng.standard_normal(n); x=np.convolve(x,np.ones(120)/120,mode='same')*6
+    env=np.sin(np.pi*np.clip(tt/dur,0,1))**2*(0.6+0.4*np.sin(2*np.pi*28*tt)); synth(t,x*env,gain,name)
+
+def hit(t,gain=-15,name='coup de pioche'): whoosh(t-0.12,'1801',gain-8,'élan'); place(t-0.02,'1084',start=17.16,dur=0.35,gain=gain,fo=0.15,name=name)
+def crash(t,gain=-14,dur=1.0,name='ça s\'effondre'): place(t,'1022',start=1.69,dur=dur,gain=gain,fo=0.4,name=name)
+def seal(t,gain=-12,name='le sceau se brise'):
+    boom(t,gain+3,name); place(t,'2342',gain=gain,fo=0.7,name='impact grave'); rip(t+0.02,-20,'cire qui craque')
+    for k in range(5): click(t+0.05+k*0.05+0.24,-24,'' )
+def stamp(t,gain=-15,name='tampon'): place(t,'2340',gain=gain,fo=0.3,name=name)
+def pin(t,gain=-20,name='punaise'): whoosh(t-0.12,'1801',-24,'');  tone(t,900,600,0.05,gain,name,dec=0.02); place(t,'1084',start=17.16,dur=0.2,gain=gain-2,fo=0.1,name='')
+def quill(t0,t1,gain=-27,name='la plume'):
+    n=int((t1-t0)*SR); x=rng.standard_normal(n); x=x-np.convolve(x,np.ones(3)/3,mode='same'); tt=np.arange(n)/SR
+    env=(0.4+0.6*np.abs(np.sin(2*np.pi*7*tt)))*np.minimum(1,tt/0.03)*np.minimum(1,(t1-t0-tt)/0.05); synth(t0,x*env*0.7,gain,name)
+def unroll(t0,dur,gain=-22,name='le parchemin se déroule'):
+    rustle(t0,dur,gain,name); whoosh(t0+dur*0.4,'1799',gain+2,'')
+def chime(t,gain=-14,name='carillon doré'):
+    # le carillon du jeton / du phénix : des partiels de cloche qui s'éteignent lentement
+    n=int(1.6*SR); tt=np.arange(n)/SR; x=np.zeros(n)
+    for f,a,d in [(1568,1.0,0.9),(2093,0.7,0.7),(2637,0.5,0.55),(3136,0.35,0.4),(784,0.4,1.2)]: x+=a*np.sin(2*np.pi*f*tt)*np.exp(-tt/d)
+    x*=np.minimum(1,tt/0.003)/2.2; synth(t,x,gain,name)
+def blast(t,gain=-12,name='souffle de feu'):
+    # un « whoomp » de feu : bruit grave qui gonfle puis retombe
+    n=int(0.9*SR); tt=np.arange(n)/SR; x=rng.standard_normal(n)
+    for _ in range(2): x=np.convolve(x,np.ones(60)/60,mode='same')
+    x=x/np.abs(x).max(); env=np.minimum(1,tt/0.06)*np.exp(-np.maximum(0,tt-0.06)/0.28); synth(t,x*env,gain,name)# ═════════════ vidéo 31 « La méthode squad ×10 » ═════════════
+def clang(t,gain=-14,name='métal'):
+    # un choc métallique (cadenas, barreaux) : partiels inharmoniques qui s'éteignent vite
+    n=int(0.9*SR); tt=np.arange(n)/SR; x=np.zeros(n)
+    for f,a,d in [(523,1.0,0.35),(1187,0.7,0.22),(1873,0.5,0.15),(2794,0.35,0.1),(3911,0.25,0.07)]: x+=a*np.sin(2*np.pi*f*tt)*np.exp(-tt/d)
+    x+=rng.standard_normal(n)*np.exp(-tt/0.01)*0.6; synth(t,x/2.2,gain,name)
+def chains(t0,dur,gain=-22,name='chaînes',dens=26):
+    # des maillons qui s'entrechoquent : petits « clinks » aléatoires
+    k=int(dur*dens)
+    for i in range(k):
+        tq=t0+dur*rng.random(); f=2200+2600*rng.random(); n=int(0.05*SR); tt=np.arange(n)/SR
+        x=(np.sin(2*np.pi*f*tt)+0.5*np.sin(2*np.pi*f*1.47*tt))*np.exp(-tt/0.012); synth(tq,x*0.6,gain-4*rng.random(),name if i==0 else '')
+def creak(t,dur,gain=-20,name='la porte grince'):
+    n=int(dur*SR); tt=np.arange(n)/SR; f=140+60*np.sin(2*np.pi*0.9*tt/dur)+25*rng.standard_normal(n).cumsum()/np.sqrt(n)
+    ph=2*np.pi*np.cumsum(f)/SR; x=np.sign(np.sin(ph))*0.4+np.sin(2*ph)*0.3
+    env=np.minimum(1,tt/0.08)*np.minimum(1,(dur-tt)/0.15)*(0.6+0.4*np.abs(np.sin(2*np.pi*11*tt))); synth(t,x*env,gain,name)
+def zap_off(t,gain=-14,name='tout s\'éteint'):
+    n=int(0.32*SR); tt=np.arange(n)/SR; f=420*np.exp(-tt/0.08)+40
+    x=np.sin(2*np.pi*np.cumsum(f)/SR)*np.exp(-tt/0.12); synth(t,x,gain,name)
+mm=np.clip(m*g[:,None],-1,1)
+if SANS: mm[:]=0
+mo=V+'/mix/_duo_env_%s.wav'%TRACK
+o=wave.open(mo,'wb'); o.setnchannels(2); o.setsampwidth(2); o.setframerate(sr); o.writeframes((mm*32767).astype(np.int16).tobytes()); o.close()
+pre=V+'/mix/_duo_pre_%s.wav'%TRACK
+fc=(f"[0:a]anull[v];[1:a]atrim=0:{DUR},asetpts=N/SR/TB[m];[2:a]atrim=0:{DUR},asetpts=N/SR/TB[s];"
+    f"[v][m][s]amix=inputs=3:normalize=0:duration=longest,atrim=0:{DUR},asetpts=N/SR/TB,afade=t=out:st={DUR-0.05:.3f}:d=0.05[a]")
+subprocess.run(['ffmpeg','-v','error','-y','-i',vo,'-i',mo,'-i',SFX,'-filter_complex',fc,'-map','[a]','-ar','48000','-c:a','pcm_f32le',pre],check=True)
+def lufs(f,peak=False):
+    r=subprocess.run(['ffmpeg','-v','info','-i',f,'-af','ebur128'+('=peak=true' if peak else ''),'-f','null','-'],capture_output=True,text=True).stderr
+    I=float(re.findall(r'I:\s+(-?[\d.]+) LUFS',r)[-1]); P=re.findall(r'Peak:\s+(-?[\d.]+)',r)
+    return I,(float(P[-1]) if P else None)
+I,_=lufs(pre); G=-14-I
+mk=lambda gg: f'volume={gg:.2f}dB,aresample=192000,alimiter=limit=0.74:level=false,aresample=48000,apad=whole_dur={DUR},atrim=0:{DUR},asetpts=N/SR/TB'
+for _ in range(3):
+    chain=mk(G)
+    subprocess.run(['ffmpeg','-v','error','-y','-i',pre,'-af',chain,'-ar','48000',FOUT],check=True)
+    Io,_=lufs(FOUT); G+=-14-Io
+    if abs(-14-Io)<0.15: break
+import os; os.makedirs(STEMS,exist_ok=True)
+stems=(('stem_voix',vo),('stem_bruitages',SFX)) if SANS else (('stem_voix',vo),('stem_bruitages',SFX),('stem_musique',mo))
+for name,f in stems:
+    subprocess.run(['ffmpeg','-v','error','-y','-i',f,'-af',f'atrim=0:{DUR},asetpts=N/SR/TB,'+chain,'-ar','48000','-c:a','pcm_s24le',f'{STEMS}/{name}.wav'],check=True)
+Io,Po=lufs(FOUT,True)
+print('DUR %.2f | %s | drop 1 (×10) %.2f · saut %.2f · drop 2 (1 200) %.2f | %d creux | mix %.1f LUFS (crête %.1f)'%(DUR,TRACK,DX,CUT,D6,nd,Io,Po))
+Shell cwd was reset to /home/user

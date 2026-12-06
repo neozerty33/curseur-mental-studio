@@ -1,0 +1,169 @@
+# CMD: cd /tmp/claude-0/-home-user/8aac651c-03b7-5939-8910-9efa6d484116/scratchpad/video/rm/src; sed -n 200,262p Jeton33.tsx; sed -n 844,864p Jeton33.tsx; sed -n 2632,2660p Jeton33.tsx; sed -n 1948,1964p Jeton33.tsx; sed -n 5526,5560p Jeton33.tsx; grep -n "Hourglass\|Sandglass\|sablier" Jeton33.tsx | head -5
+  ...DRAW.map(([a, b], k): Seg => ({s: a - 0.2, d: b - a + 0.1, blend: 0.34, e: EASE_WHIP, to: () => ({...trackMid(k), z: Z_ZONE}), drift: 0.04})),
+  {s: Q.RATISSEZ11 - 0.1, d: 0.6, e: EASE_MOVE, to: P(STAR.x, STAR.y, 0.98), drift: 0},
+  {s: Q.TOUT11 - 0.04, d: 0.14, e: EASE_WHIP, to: P(STAR.x, STAR.y, 1.12), drift: 0.03},
+  // ── 3 : la clé, le chrono, quitter / relancer
+  {s: Q.CLE12 - 0.04, d: 0.14, e: EASE_WHIP, to: P(STAR.x, STAR.y - 40, 1.2), drift: 0.05},
+  {s: Q.MAX13 - 0.04, d: 0.14, e: EASE_WHIP, to: P(STAR.x - 20, STAR.y - 30, 1.28), drift: 0.03},
+  {s: Q.SONNE14 - 0.04, d: 0.14, e: EASE_WHIP, to: P(STAR.x + 30, STAR.y, 1.35), drift: 0.03},
+  {s: Q.RELANCEZ15 + 0.3, d: 0.16, e: EASE_WHIP, to: P(STAR.x, STAR.y, 1.05), drift: 0.03},
+  // ── les parties, ×2 ; les chiffres ; 1 chance sur 12 ; les noobs (la caméra survole l'île)
+  {s: Q.JOUEZ16 - 0.3, d: 5.5, e: EASE_MOVE, to: P(ISLE.x - 260, ISLE.y - 150, 1.0), drift: 0.02},
+  {s: Q.DEUXFOIS19 - 0.04, d: 0.14, e: EASE_WHIP, to: P(ISLE.x - 260, ISLE.y - 150, 1.15), drift: 0},
+  {s: Q.DEUXFOIS19 + 0.25, d: 5.6, e: EASE_MOVE, to: P(ISLE.x + 280, ISLE.y + 160, 0.95), drift: 0.02},
+  {s: Q.N1200 - 0.04, d: 0.14, e: EASE_WHIP, to: P(ISLE.x + 280, ISLE.y + 160, 1.1), drift: 0},
+  {s: Q.N1200 + 0.25, d: 4.0, e: EASE_MOVE, to: P(ISLE.x, ISLE.y, 0.85), drift: 0.02},
+  {s: Q.NOOBS24 - 0.04, d: 0.14, e: EASE_WHIP, to: P(ISLE.x + 30, ISLE.y, 0.95), drift: 0.02},
+  {s: Q.JOUER25 - 0.04, d: 0.14, e: EASE_WHIP, to: P(ISLE.x, ISLE.y, 1.02), drift: 0.02},
+  // ── la règle du duo : zoom rapide sur la zone du pote (bleu) ; il trouve le jeton ; TOUS LES DEUX : la lumière remonte et repart
+  {s: Q.OUBLIE26 - 0.1, d: 0.45, e: EASE_WHIP, to: () => ({...TRACKS[FINDER][TRACKS[FINDER].length - 1], z: Z_ZONE}), drift: 0.04},
+  {s: Q.TOUS27 - 0.25, d: 0.6, e: EASE_MOVE, to: P(STAR.x, STAR.y + 60, 0.95), drift: 0},
+  // ── la fin : la caméra remonte lentement vers le ciel → la 1re image (boucle)
+  {s: Q.TOUS27 + 0.6, d: DUR29 - Q.TOUS27 - 1.1, e: EASE_SLOW, to: P(ISLE.x, ISLE.y, Z_SKY), drift: 0},
+];
+
+const holdPose = (from: Pose, a: number, b: number, drift: number, slide: {x: number; y: number}, t: number): Pose => {
+  const q = b > a ? clamp((t - a) / (b - a)) : 0;
+  return {x: from.x + slide.x * q, y: from.y + slide.y * q, z: from.z * (1 + drift * q)};
+};
+type CamState = Pose & {sx: number; sy: number; rot: number};
+const camAt = (t: number): CamState => {
+  let hold: {from: Pose; a: number; drift: number; slide: {x: number; y: number}; sub: {x: number; y: number}} = {from: CAM_START, a: 0, drift: START_DRIFT, slide: {x: 0, y: 0}, sub: SUB_START};
+  let res: Pose | null = null;
+  let sub = SUB_START;
+  for (let i = 0; i < SEGS.length && !res; i++) {
+    const sg = SEGS[i];
+    const s = Math.max(sg.s, hold.a);
+    if (t < s) {
+      res = holdPose(hold.from, hold.a, s, hold.drift, hold.slide, t);
+      sub = hold.sub;
+      break;
+    }
+    const start = holdPose(hold.from, hold.a, s, hold.drift, hold.slide, s);
+    if (t < s + sg.d) {
+      const p = sg.e(clamp((t - s) / (sg.blend ?? sg.d)));
+      const tg = sg.to(t);
+      res = {x: lerp(start.x, tg.x, p), y: lerp(start.y, tg.y, p), z: lerp(start.z, tg.z, p)};
+      const ns = sg.sub ? sg.sub(t) : {x: tg.x, y: tg.y};
+      sub = {x: lerp(hold.sub.x, ns.x, p), y: lerp(hold.sub.y, ns.y, p)};
+      break;
+    }
+    const endT = s + sg.d;
+    hold = {from: sg.to(endT), a: endT, drift: sg.drift ?? 0.02, slide: sg.slide ?? {x: 0, y: 0}, sub: sg.sub ? sg.sub(endT) : {x: sg.to(endT).x, y: sg.to(endT).y}};
+  }
+  if (!res) {
+    res = holdPose(hold.from, hold.a, DUR29, hold.drift, hold.slide, t);
+    sub = hold.sub;
+  }
+  return {...res, sx: sub.x, sy: sub.y, rot: Math.sin(t * 0.37) * 0.4};
+};
+const toScreen = (c: CamState, x: number, y: number) => ({x: 540 + (x - c.x) * c.z, y: 960 + (y - c.y) * c.z});
+const camTf = (c: CamState) => `translate(540 960) rotate(${c.rot}) scale(${c.z}) translate(${-c.x} ${-c.y})`;
+
+// ═════════════ Lumière ═════════════
+const flashAt = (t: number, t0: number) => {
+const PZ: Record<string, PoseSet> = {
+  stand: {la: [10, 12], ra: [-8, 12], ll: [5, 0], rl: [-5, 0]},
+  hold: {la: [28, 78], ra: [18, 88], ll: [5, 0], rl: [-5, 0]},
+  cheer: {la: [160, 12], ra: [200, -12], ll: [8, 0], rl: [-8, 0]},
+  sit: {la: [28, 78], ra: [18, 88], ll: [95, 95], rl: [88, 92]},
+  sitIdle: {la: [12, 40], ra: [-6, 40], ll: [95, 95], rl: [88, 92]},
+  scared: {la: [150, 115], ra: [135, 125], ll: [14, 28], rl: [-12, 26], lean: -6},
+  show: {la: [92, 8], ra: [12, 30], ll: [95, 95], rl: [88, 92]},
+  cry: {la: [140, 112], ra: [128, 118], ll: [5, 0], rl: [-5, 0], nod: 22},
+  slump: {la: [4, 6], ra: [-4, 6], ll: [5, 0], rl: [-5, 0], nod: 18, lean: 4},
+  open: {la: [70, 20], ra: [60, 28], ll: [18, 22], rl: [-14, 18], lean: 10},
+  aim: {la: [86, 2], ra: [70, 30], ll: [12, 4], rl: [-10, 4], lean: 4},
+};
+const mixPose = (a: PoseSet, b: PoseSet, p: number): PoseSet => {
+  const m = (x: Limb, y: Limb): Limb => [lerp(x[0], y[0], p), lerp(x[1], y[1], p)];
+  return {la: m(a.la, b.la), ra: m(a.ra, b.ra), ll: m(a.ll, b.ll), rl: m(a.rl, b.rl), lean: lerp(a.lean ?? 0, b.lean ?? 0, p), nod: lerp(a.nod ?? 0, b.nod ?? 0, p)};
+};
+// ── Silhouette lisible même très lumineuse (retour Fabian, vidéo 13 : « on voit plus le perso, juste un halo ») :
+//    3 passes = le glow (flouté), un LISERÉ SOMBRE de RIM px tout autour, puis la silhouette nette par-dessus.
+//    Le liseré sépare la forme de son propre halo : le glow / bloom ne peut plus « manger » le personnage.
+const RIM = 9, RIM_COL = '#050505';
+const Calendar: React.FC<{x: number; y: number; op: number; hi: number}> = ({x, y, op, hi}) =>
+  op > 0.01 ? (
+    <g transform={`translate(${x} ${y})`} opacity={op}>
+      <Lab x={0} y={CAL.top + 40} t="DÉCEMBRE" size={52} w={800} fill="#FFFFFF" font="SG" ls={6} />
+      {['L', 'M', 'M', 'J', 'V', 'S', 'D'].map((d, i) => <Lab key={i} x={-CAL.w / 2 + (i + 0.5) * (CAL.w / 7)} y={CAL.top + 84} t={d} size={26} fill="#8A8A8A" />)}
+      {Array.from({length: 31}).map((_, k) => {
+        const d = k + 1, c = calCell(d), is5 = d === 5;
+        return (
+          <g key={d}>
+            <rect x={c.x - CAL.w / 14 + 4} y={c.y - CAL.ch / 2 + 4} width={CAL.w / 7 - 8} height={CAL.ch - 8} rx={8} fill={is5 ? 'rgba(255,90,90,0.12)' : 'none'} stroke={is5 ? mixHex('#5A5A5A', RED, hi) : '#3A3A3A'} strokeWidth={is5 ? 4 : 2} />
+            <Lab x={c.x} y={c.y + 14} t={String(d)} size={40} w={700} fill={is5 ? mixHex('#DADADA', RED, hi) : '#CFCFCF'} font="SG" />
+          </g>
+        );
+      })}
+    </g>
+  ) : null;
+// la carte au trésor (dessin néon : la côte de l'île, le chemin pointillé, la rose des vents, les vagues) ; p = elle se dessine
+const MapArt: React.FC<{x: number; y: number; p: number; t: number; xm: {x: number; y: number}}> = ({x, y, p, t, xm}) => {
+  if (p <= 0.01) return null;
+  const isl = `M${x - 360} ${y + 160} Q${x - 400} ${y - 60} ${x - 250} ${y - 250} Q${x - 80} ${y - 380} ${x + 120} ${y - 330} Q${x + 360} ${y - 300} ${x + 380} ${y - 90} Q${x + 400} ${y + 140} ${x + 220} ${y + 270} Q${x + 30} ${y + 380} ${x - 160} ${y + 330} Q${x - 340} ${y + 290} ${x - 360} ${y + 160} Z`;
+  const trail = `M${x - 300} ${y + 330} Q${x - 220} ${y + 120} ${x - 60} ${y + 140} Q${x + 120} ${y + 160} ${x + 40} ${y - 20} Q${x - 30} ${y - 160} ${xm.x} ${xm.y}`;
+  return (
+    <g>
+      <g filter={`url(#glowS${FID})`}>
+        <path d={isl} fill="rgba(232,201,138,0.07)" stroke={PAPER} strokeWidth={6} pathLength={1} strokeDasharray={`${eOut(p)} 1`} />
+        <path d={trail} fill="none" stroke={PAPER} strokeWidth={5} strokeDasharray="4 18" strokeLinecap="round" opacity={prog(p, 0.4, 0.5)} />
+      </g>
+      {[0, 1, 2].map((i) => <path key={i} d={`M${x - 420 + i * 30} ${y - 330 + i * 230 + 6 * Math.sin(t * 2 + i)} q24 -16 48 0 t48 0`} fill="none" stroke="#4DB5FF" strokeWidth={4} opacity={0.6 * prog(p, 0.3, 0.4)} />)}
+      {[0, 1].map((i) => <path key={'w' + i} d={`M${x + 300 - i * 40} ${y + 360 - i * 60 + 6 * Math.sin(t * 2 + i * 2)} q24 -16 48 0 t48 0`} fill="none" stroke="#4DB5FF" strokeWidth={4} opacity={0.6 * prog(p, 0.3, 0.4)} />)}
+const ImgFig: React.FC<{name: string; x: number; y: number; h: number; op?: number; flip?: boolean; rot?: number; glow?: boolean; clipY?: number; id?: string}> = ({name, x, y, h, op = 1, flip = false, rot = 0, glow = true, clipY, id = 'i'}) => {
+  if (op <= 0.01 || h <= 1) return null;
+  const w = h * (IMG_AR[name] ?? 1);
+  const cid = `cl${id}${FID}`;
+  return (
+    <g opacity={op}>
+      {clipY !== undefined ? <defs><clipPath id={cid}><rect x={x - w} y={clipY - 4000} width={2 * w} height={4000} /></clipPath></defs> : null}
+      <g clipPath={clipY !== undefined ? `url(#${cid})` : undefined}>
+        <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${flip ? -1 : 1} 1)`} filter={glow ? `url(#glowS${FID})` : undefined}>
+          <image href={staticFile(name)} x={-w / 2} y={-h} width={w} height={h} preserveAspectRatio="xMidYMax meet" />
+        </g>
+      </g>
+    </g>
+  );
+};
+// confettis dorés (et quelques blancs) qui jaillissent de (x, y) à t0, retombent et tournent
+const Confetti: React.FC<{t: number; t0: number; x: number; y: number; n?: number; spread?: number; seed?: number}> = ({t, t0, x, y, n = 36, spread = 1, seed = 1}) => {
+const Light: React.FC<{t: number; cam: CamState; flash: number; fx: number; fy: number; fr: number}> = ({t, cam, flash, fx, fy, fr}) => {
+  const sp = toScreen(cam, cam.sx, cam.sy);
+  const gp = goldPulse(t);
+  const parts = flash > 0.01 ? Array.from({length: 34}).map((_, i) => {
+    const life = (t * 0.9 + rnd(i)) % 1;
+    const x = fx + (rnd(i + 3) - 0.5) * fr * 1.4;
+    const y = fy + 120 - life * 700;
+    return <circle key={i} cx={x} cy={y} r={2 + rnd(i + 7) * 3} fill="#FFE9B8" opacity={flash * (1 - life) * 0.9} />;
+  }) : null;
+  return (
+    <svg width={1080} height={1920} style={{position: 'absolute', inset: 0, pointerEvents: 'none', mixBlendMode: 'screen'}}>
+      <circle cx={sp.x} cy={sp.y} r={780} fill={`url(#spot${FID})`} opacity={0} />
+      {flash > 0.005 ? (
+        <g>
+          <circle cx={fx} cy={fy} r={fr} fill={`url(#flash${FID})`} opacity={0.6 * flash} />
+          <g opacity={0.35 * flash} transform={`rotate(${t * 8} ${fx} ${fy})`}>
+            {Array.from({length: 14}).map((_, i) => {
+              const a = (i / 14) * Math.PI * 2;
+              return <line key={i} x1={fx + Math.cos(a) * 90} y1={fy + Math.sin(a) * 90} x2={fx + Math.cos(a) * (fr * 1.2)} y2={fy + Math.sin(a) * (fr * 1.2)} stroke="#FFF1CF" strokeWidth={3} strokeLinecap="round" opacity={0.6} />;
+            })}
+          </g>
+          {parts}
+        </g>
+      ) : null}
+    </svg>
+  );
+};
+
+// ═════════════ Fond (parallaxe) ═════════════
+const Background: React.FC<{t: number; cam: CamState}> = ({t, cam}) => (
+  <>
+    <div style={{position: 'absolute', inset: 0, background: 'radial-gradient(ellipse 80% 50% at 50% 55%, rgba(233,199,123,0.02), rgba(0,0,0,0) 65%)'}} />
+    <svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
+      {Array.from({length: 70}).map((_, i) => {
+        const x = mod(rnd(i) * 1300 - cam.x * 0.3 * 0.6, 1180) - 50;
+2618:// un sablier vide (pour l'indice « DERNIÈRE HEURE »)
+2619:const EmptyHourglass: React.FC<{x: number; y: number; s: number; col?: string}> = ({x, y, s, col = C.goldHi}) => (
+Shell cwd was reset to /home/user

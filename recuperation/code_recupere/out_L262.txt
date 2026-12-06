@@ -1,0 +1,18 @@
+# CMD: cd /tmp && ls -dt remotion-webpack-bundle-* 2>/dev/null | xargs rm -rf; df -h /dev/shm | tail -1; ls /dev/shm; cd /tmp/claude-0/-home-user/8aac651c-03b7-5939-8910-9efa6d484116/scratchpad/video; cat tools/render_par.sh | head -20
+tmpfs            16G     0   16G   0% /dev/shm
+rclone-vfscache
+#!/bin/bash
+# rendu fidèle image par image (page neuve à chaque image), 4 processus en parallèle, puis assemblage
+# usage : render_par.sh ID FIRST LAST DIR OUT.mp4
+set -e
+cd /tmp/claude-0/-home-user/8aac651c-03b7-5939-8910-9efa6d484116/scratchpad/video/rm
+ID=$1; A=$2; B=$3; DIR=$4; OUT=$5
+SERVE=$(node bundle_only.mjs 2>/dev/null | tail -1)
+for k in 0 1 2 3; do
+  ID=$ID RANGE=$A-$B STEP=4 OFF=$k DIR=$DIR SERVE=$SERVE node stills_seq.mjs > $DIR.p$k.log 2>&1 &
+done
+wait
+N=$(ls $DIR/*.jpg | wc -l); echo "images : $N / $((B - A + 1))"
+ffmpeg -v error -y -framerate 60 -start_number $A -i $DIR/f%05d.jpg -c:v libx264 -crf 14 -pix_fmt yuv420p $OUT
+echo "OK $OUT"
+Shell cwd was reset to /home/user

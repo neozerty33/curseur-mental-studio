@@ -1,0 +1,19 @@
+// ═══════════════════════════════════════════════════════════════════════════
+//  LA LISTE DE TES VIDÉOS (les « compositions »)
+//  Chaque vidéo = une ligne <Composition … />. L'id est le nom que tu donnes aux commandes
+//  (ex. « npm run rendu -- exemple »). « npm run nouvelle -- mon-nom » ajoute les lignes toute seule.
+// ═══════════════════════════════════════════════════════════════════════════
+import React from 'react';
+import {Composition} from 'remotion';
+import {FPS, HAUTEUR, LARGEUR} from './theme';
+import {DUREE as DUREE_EXEMPLE, VideoExemple} from './videos/exemple/Video';
+import {Catalogue, DUREE_CATALOGUE} from './videos/catalogue/Catalogue';
+// ↑ IMPORTS (npm run nouvelle ajoute ici)
+
+export const Racine: React.FC = () => (
+  <>
+    <Composition id="exemple" component={VideoExemple} durationInFrames={Math.round(DUREE_EXEMPLE * FPS)} fps={FPS} width={LARGEUR} height={HAUTEUR} />
+    <Composition id="catalogue" component={Catalogue} durationInFrames={Math.round(DUREE_CATALOGUE * FPS)} fps={FPS} width={LARGEUR} height={HAUTEUR} />
+    {/* ↑ VIDÉOS (npm run nouvelle ajoute ici) */}
+  </>
+);

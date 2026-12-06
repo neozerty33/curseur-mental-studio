@@ -1,0 +1,103 @@
+# CMD: cd /tmp/claude-0/-home-user/8aac651c-03b7-5939-8910-9efa6d484116/scratchpad/video; cat tools/mix_v33.py | head -40; echo ----; sed -n 1,60p tools/sfx_v33.py
+# Mixage vidéo 33 « La méthode duo ×10 »
+#  ki  : « Killer Instinct (slowed) » (le MP3 « guerrier » de Fabian) — la coupure des basses sous « celle où il est boosté », le drop 1 sur « ×10 ! » ;
+#        « 10 parties, à 4… » : la coupure du drop 2, le drop 2 pile sur « 6 000 ! »
+#  syn : « Synthtopia Pt. 28 » (la marque de fabrique) — drop 1 sur « ×10 ! », la coupure et la montée sous « avec cette méthode… », drop 2 sur « 6 000 ! »
+# usage : mix_v31.py SORTIE.wav DOSSIER_STEMS ki|syn
+import subprocess, re, sys, json, wave, numpy as np
+V='/tmp/claude-0/-home-user/8aac651c-03b7-5939-8910-9efa6d484116/scratchpad/video'
+FOUT=sys.argv[1]; STEMS=sys.argv[2]; TRACK=sys.argv[3]; SANS=False
+VOICE=V+'/v41/voix33_final.wav'; VO=0.25
+_s=open(V+'/rm/src/lambo/words33.ts').read(); B=json.loads(_s.split('export const BLOCKS: Tok[][][] = ')[1].split(';\n')[0])
+def nrm(x):
+    import unicodedata; x=unicodedata.normalize('NFD',x.lower()); x=''.join(c for c in x if unicodedata.category(c)!='Mn'); return re.sub(r'[^a-z0-9]','',x)
+flat=[k for b in B for l in b for k in l if nrm(k['core'])]
+Q=json.load(open(V+'/v41/Q33.json'))
+DUR=round((flat[-1]['t']+VO+1.95)*60)/60
+SFX=V+'/mix/duo_sfx.wav'
+w=wave.open(V+('/mix/_crash_norm.wav' if TRACK=='cr' else '/mix/_m16b_norm.wav')); sr=w.getframerate(); src=np.frombuffer(w.readframes(w.getnframes()),np.int16).astype(np.float32).reshape(-1,2)/32768
+n=int(DUR*sr); tt=np.arange(n)/sr
+m=np.zeros((n,2),np.float32)
+def seg(a,b,pos0):  # de a à b (vidéo), le morceau joué depuis pos0
+    s_=((pos0+tt-a)*sr).astype(np.int64); ok=(tt>=a)&(tt<b)&(s_>=0)&(s_<len(src)); m[ok]=src[s_[ok]]
+DX=Q['FOISDIX1']-0.03; D6=Q['N1200']-0.04
+if TRACK=='cr':
+    A1,B1=52.01,7.49; BRK2=5.52          # « crash.log (sped up) » : le drop principal (52,01 s) ; le 1er drop (7,49 s), précédé de l'intro calme (5,52 s)          # les drops de « Killer Instinct (slowed) » ; la coupure avant le drop 2
+    CUT=D6-(B1-BRK2)                          # « 10 parties, à 4… » : on saute dans la coupure du drop 2
+else:
+    A1,B1=5.124,47.94; BRK2=42.5
+    CUT=D6-(B1-BRK2)
+seg(0,CUT,A1-DX)
+seg(CUT,DUR,B1-(D6-CUT))
+g=np.zeros(n,np.float32)
+def setv(a,b,pts):
+    kk=(tt>=a)&(tt<b); g[kk]=np.interp(tt[kk],[p for p,_ in pts],[v for _,v in pts])
+def bump(t0,peak,tail=0.9):
+    kk=(tt>=t0-0.02)&(tt<t0+tail+0.1); g[kk]=np.maximum(g[kk],np.interp(tt[kk],[t0-0.02,t0,t0+0.4,t0+tail],[g[kk].min(),peak,peak*0.72,g[kk].min()]))
+L=0.235 if TRACK=='cr' else 0.3
+setv(0,CUT,[(0,0.0),(0.03,L+0.02),(DX-0.03,L+0.04),(DX,0.5),(DX+0.9,L+0.03),(Q['GARS6'],L+0.02),(CUT-0.03,L),(CUT,0.0)])
+setv(CUT,DUR,[(CUT,0.0),(CUT+0.03,L+0.02),(D6-0.03,L+0.05),(D6,0.52),(D6+0.9,L+0.04),(DUR-0.06,L+0.02),(DUR,0.0)])
+for k,pk in [('DUO2',0.4),('GARS6',0.38),('TOUT11',0.42),('CLE12',0.4),('RELANCEZ15',0.38),('DEUXFOIS19',0.27),('JOUER25',0.42),('TOUS27',0.45),('TOURNE30',0.36)]: bump(Q[k]+0.3,pk,0.6)
+# la voix
+----
+# Bruitages vidéo 33 « La méthode duo ×10 » (BigSoundBank CC0 + boom + synthèse), calés sur les mots de la voix resserrée
+import json, re, unicodedata, wave, math, numpy as np
+V='/tmp/claude-0/-home-user/8aac651c-03b7-5939-8910-9efa6d484116/scratchpad/video'
+SR=48000; VO=0.25
+src=open(V+'/rm/src/lambo/words33.ts').read()
+blocks=json.loads(src.split('export const BLOCKS: Tok[][][] = ')[1].split(';\n')[0])
+flat=[tk for b in blocks for l in b for tk in l]
+def norm(s):
+    s=unicodedata.normalize('NFD',s.lower()); s=''.join(c for c in s if unicodedata.category(c)!='Mn'); return re.sub(r'[^a-z0-9]','',s)
+def atb(bi,w,n=1):
+    c=0
+    for l in blocks[bi]:
+        for tk in l:
+            if norm(tk['core'])==norm(w):
+                c+=1
+                if c==n: return tk['t']+VO
+    raise Exception('ancre '+w)
+# mêmes ancres que parts29/a_q.tsx (calculées par q21.py)
+Q=json.load(open(V+'/v41/Q33.json'))
+DUR=round((flat[-1]['t']+VO+1.95)*60)/60
+def load(id):
+    w=wave.open(f'{V}/sfx/bsb/wav/{id}.wav'); a=np.frombuffer(w.readframes(w.getnframes()),np.int16).astype(np.float32)
+    a=a.reshape(-1,w.getnchannels());
+    if a.shape[1]==1: a=np.repeat(a,2,axis=1)
+    a/=32768
+    return a/(np.abs(a).max()+1e-9)*0.89
+IDS=['1795','1796','1797','1798','1799','1801','1802','0193','0339','0340','0566','1074','1084','1742','2338','2340','2342','1022','2087','2088','2089','0194','boom','wrong','correct']
+S={id:load(id) for id in IDS}
+def peak_t(a):
+    hop=480; e=np.array([np.sqrt((a[i:i+hop]**2).mean()) for i in range(0,len(a)-hop,hop)]); return int(np.argmax(e))*hop/SR
+bus=np.zeros((int((DUR+1)*SR),2),np.float32); log=[]
+GLOBAL=-21  # vidéo 26 : « met très léger le sfx » (−9 dB)
+def place(t,id,start=0.0,dur=None,gain=-12,fi=0.005,fo=0.05,align_peak=False,align_end=False,rev=False,name=''):
+    a=S[id]; s0=int(start*SR); s1=len(a) if dur is None else min(len(a),s0+int(dur*SR)); seg=a[s0:s1].copy()
+    if rev: seg=seg[::-1].copy()
+    if len(seg)==0: return
+    n=len(seg); fin=max(1,int(fi*SR)); fout=max(1,int(fo*SR))
+    env=np.ones(n,np.float32); env[:fin]=np.linspace(0,1,min(fin,n)); env[-fout:]*=np.linspace(1,0,min(fout,n))
+    g=gain+GLOBAL
+    seg*=env[:,None]*(10**(g/20))
+    off=t-(peak_t(seg) if align_peak else 0)-(len(seg)/SR if align_end else 0)
+    i0=int(off*SR)
+    if i0<0: seg=seg[-i0:]; i0=0
+    i1=min(len(bus),i0+len(seg))
+    if i1>i0: bus[i0:i1]+=seg[:i1-i0]; log.append(f"{t:6.2f}s {name or id} ({g} dB)")
+POPS=[0.19,1.51,4.33,7.03,10.77,11.98,13.19,14.49,15.54,16.76,18.0,19.25,20.52,23.09]; pi=[0]
+def pop(t,gain=-16,name='pop'):
+    k=POPS[pi[0]%len(POPS)]; pi[0]+=1; place(t,'1074',start=max(0,k-0.02),dur=0.32,gain=gain,fo=0.12,name=name)
+def click(t,gain=-20,name='clic'): place(t-0.24,'1742',gain=gain,fo=0.04,name=name)
+def coin(t,gain=-16,name='pièce'): place(t,'0339' if int(t*10)%2 else '0340',dur=0.4,gain=gain,fo=0.12,name=name)
+def whoosh(t,id='1795',gain=-17,name='whoosh'): place(t,id,gain=gain,align_peak=True,fo=0.15,name=name)
+def rise(t,id='1798',gain=-16,name='montée'): place(t,id,gain=gain,rev=True,align_end=True,fi=0.25,fo=0.02,name=name)
+def boom(t,gain=-9,name='BOOM'): place(t-0.05,'boom',gain=gain,fo=0.2,name=name)
+def lid(t,gain=-22,name='couvercle'): place(t,'2338',dur=0.32,gain=gain,fo=0.15,name=name)
+rng=np.random.default_rng(11)
+def synth(t,arr,gain,name):
+    arr=np.asarray(arr,np.float32); g=10**((gain+GLOBAL)/20); i0=int(t*SR); i1=min(len(bus),i0+len(arr))
+    if i1>i0: bus[i0:i1]+=(arr[:i1-i0,None]*g); log.append(f"{t:6.2f}s {name} ({gain+GLOBAL} dB)")
+def glitch_burst(t,dur,inten,name='glitch'):
+    n=int(dur*SR); x=rng.standard_normal(n)*0.6
+Shell cwd was reset to /home/user

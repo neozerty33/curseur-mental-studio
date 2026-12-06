@@ -1,0 +1,62 @@
+# CMD: cd /tmp/claude-0/-home-user/8aac651c-03b7-5939-8910-9efa6d484116/scratchpad/video; grep -n "^# ═\|^def \|^Q\[\|^for \|^out\|wave.open(V+'/mix" tools/sfx_v33.py | tail -30; tail -30 tools/sfx_v33.py
+162:def crash(t,gain=-14,dur=1.0,name='ça s\'effondre'): place(t,'1022',start=1.69,dur=dur,gain=gain,fo=0.4,name=name)
+163:def seal(t,gain=-12,name='le sceau se brise'):
+166:def stamp(t,gain=-15,name='tampon'): place(t,'2340',gain=gain,fo=0.3,name=name)
+167:def pin(t,gain=-20,name='punaise'): whoosh(t-0.12,'1801',-24,'');  tone(t,900,600,0.05,gain,name,dec=0.02); place(t,'1084',start=17.16,dur=0.2,gain=gain-2,fo=0.1,name='')
+168:def quill(t0,t1,gain=-27,name='la plume'):
+171:def unroll(t0,dur,gain=-22,name='le parchemin se déroule'):
+173:def chime(t,gain=-14,name='carillon doré'):
+178:def blast(t,gain=-12,name='souffle de feu'):
+183:def clang(t,gain=-14,name='métal'):
+188:def chains(t0,dur,gain=-22,name='chaînes',dens=26):
+194:def creak(t,dur,gain=-20,name='la porte grince'):
+198:def zap_off(t,gain=-14,name='tout s\'éteint'):
+201:def clunk(t,gain=-12,name='le projecteur s\'allume'):
+203:def kazoo(t,dur,gain=-22,name='langue de belle-mère'):
+207:def fall_whistle(t0,t1,gain=-22,name='il tombe (sifflement)'):
+210:def swoosh_card(t,gain=-22,name='la carte tombe'): whoosh(t-0.2,'1799',gain,name)
+211:def flip(t,gain=-22,name='la carte se retourne'): whoosh(t,'1799',gain,name); place(t+0.15,'1084',start=17.16,dur=0.15,gain=gain-2,fo=0.08,name='')
+212:# ═════ vidéo 33 : les temps de l'animation (mêmes formules que parts42)
+225:for k in range(2): blip(Q['PRESENT4']-0.08+k*0.1,1320+200*k,-22,'check' if k==0 else '')
+229:for k in range(2): whoosh(FLY_A+k*0.07+0.2,'1802' if k%2 else '1801',-20,'ils jaillissent' if k==0 else '')
+230:for k in range(2): place(Q['ZONE7']+0.12+k*0.06,'1084',start=17.16,dur=0.2,gain=-22,fo=0.08,name='atterrissage' if k==0 else '')
+232:for k,(a,b) in enumerate(DRAW):
+236:for i in range(8): coin(Q['TOUT11']+0.05+i*0.07,-22,'' if i else 'pièces')
+239:for k in range(2): place(Q['ATTERRISSEZ13']+k*0.07,'1084',start=17.16,dur=0.2,gain=-22,fo=0.08,name='ils touchent le sol' if k==0 else '')
+245:for k in range(2): whoosh(RE_A+k*0.05+0.15,'1801',-21,'' if k else 'ils repartent')
+249:for i in range(7): blip(Q['SIXSEPT17']-0.25+i*0.07,500+40*i,-26,'6-7 manettes' if i==0 else '')
+251:for i in range(15): blip(Q['QUINZAINE18']-0.25+i*0.03,900+45*i,-25,'15 manettes dorées' if i==0 else '')
+256:for k in range(2): pop(Q['PARCOURS20']+0.1+k*0.18,-20,'41 · 39' if k==0 else '')
+276:for i in range(3):
+280:o=wave.open(V+'/mix/duo_sfx.wav','wb'); o.setnchannels(2); o.setsampwidth(2); o.setframerate(SR); o.writeframes((np.clip(bus,-1,1)*32767).astype(np.int16).tobytes()); o.close()
+rise(Q['DEUXFOIS19']-0.06,'1798',-16,''); boom(Q['DEUXFOIS19']-0.04,-10,'DEUX FOIS'); place(Q['DEUXFOIS19']-0.04,'2342',gain=-23,fo=0.4,name='impact')
+pop(Q['COFFRES19']-0.1,-28,'PLUS DE COFFRES')
+# ── 41 + 39 → 80 ; 15 parties (les rouleaux, +80) → 1 200
+for k in range(2): pop(Q['PARCOURS20']+0.1+k*0.18,-20,'41 · 39' if k==0 else '')
+whoosh(Q['N80']-0.2,'1799',-21,'ils fusionnent'); clunk(Q['N80']-0.04,-14,'80')
+pop(Q['PARTIE20']-0.1,-20,'PAR PARTIE'); pop(Q['N15']-0.04,-19,'15 PARTIES')
+ticks(Q['N15']+0.05,Q['N1200']-0.1,15,-25,'les rouleaux (+80)')
+boom(Q['N1200']-0.04,-6,'MILLE DEUX CENTS'); place(Q['N1200'],'0194',start=2.9,dur=1.6,gain=-15,fo=0.6,name='la pluie de coffres')
+pop(Q['HEURES22']-0.1,-22,'EN 2 HEURES')
+# ── la jauge 1/12 ; les noobs ; À VOUS DE JOUER (la manette vibre)
+whoosh(Q['BOOST23']-0.1,'1799',-20,'le jeton revient au centre'); pop(Q['BOOST23']+0.05,-21,'BOOST ×10')
+riser(Q['CHANCE23']-0.2,Q['DOUZE23']+0.2,-22,'la jauge se remplit'); chime(Q['DOUZE23']+0.15,-17,'1/12')
+pop(Q['SURS24']-0.1,-20,'le noob'); whine(Q['SURS24']+0.05,0.7,-25,'il tremble')
+stamp(Q['NOOBS24']-0.04,-13,'❌ NOOBS'); fall_whistle(Q['NOOBS24']+0.28,Q['NOOBS24']+0.85,-25,'éjecté')
+boom(Q['JOUER25']-0.04,-7,'À VOUS DE JOUER'); buzz(Q['JOUER25']+0.05,0.9,-24,'la manette vibre')
+# ── la règle du duo : zoom sur le pote ; il le trouve ; TOUS LES DEUX
+whoosh(Q['OUBLIE26']-0.1,'1802',-18,'zoom sur Lil\' Uzi'); heartbeat(Q['SI26']+0.05,-15,'suspense')
+chime(Q['TROUVE26']-0.05,-12,'il trouve le jeton'); place(Q['TROUVE26'],'0193',start=0.1,dur=1.0,gain=-19,fo=0.5,name='étincelles')
+riser(RUN_A-0.1,RUN_M,-20,'la lumière remonte'); boom(Q['TOUS27']-0.04,-5,'TOUS LES DEUX'); chime(RUN_B,-13,'les 2 parcours en or'); place(RUN_B,'2342',gain=-13,fo=0.8,name='')
+# ── la fin : samedi 17 h 20 ; enregistre ; envoie ; entraînement ; le compteur tourne ; on remonte dans le ciel
+whoosh(Q['SAMEDI28']-0.15,'1799',-20,'le jeton revient en grand'); boom(Q['H1720']-0.04,-11,'SAM 17H20'); ping(Q['H1720'],-20,'')
+pop(Q['ENREGISTRE29']-0.12,-19,'enregistrer'); click(Q['ENREGISTRE29']+0.35+0.24,-17,''); pop(Q['ENVOIE29']-0.12,-19,'partager'); ping(Q['ENVOIE29']+0.1,-21,'')
+pop(Q['ENTRAINER29']-0.15,-21,'ENTRAÎNEMENT')
+for i in range(3):
+    if Q['COMPTEUR30']+i*1.0<DUR-0.3: click(Q['COMPTEUR30']+i*1.0+0.24,-21,'le compteur tourne' if i==0 else '')
+boom(Q['TOURNE30']-0.03,-12,'TOURNE'); place(Q['TOURNE30']+0.2,'1798',dur=1.2,gain=-25,fi=0.4,fo=0.5,name='vent (on remonte)')
+whoosh(DUR-4.6+0.05,'1799',-23,'l\'encart guide')
+o=wave.open(V+'/mix/duo_sfx.wav','wb'); o.setnchannels(2); o.setsampwidth(2); o.setframerate(SR); o.writeframes((np.clip(bus,-1,1)*32767).astype(np.int16).tobytes()); o.close()
+open(V+'/mix/duo_sfx_log.txt','w').write('\n'.join(sorted(log,key=lambda l: float(l.split('s')[0]))))
+print('DUR %.2f | %d sons | crête %.2f' % (DUR,len(log),np.abs(bus).max()))
+Shell cwd was reset to /home/user

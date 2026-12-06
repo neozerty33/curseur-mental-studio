@@ -1,0 +1,41 @@
+# CMD: cd /tmp/claude-0/-home-user/8aac651c-03b7-5939-8910-9efa6d484116/scratchpad/video/rm/src; sed -n 865,870p Jeton33.tsx | cut -c1-600; sed -n 547,550p Jeton33.tsx | cut -c1-400; sed -n 2618,2631p Jeton33.tsx; sed -n 2741,2745p Jeton33.tsx|cut -c1-300; sed -n 1964,1968p Jeton33.tsx | cut -c1-300; grep -n "^const RunFig\|^const FillFig\|^const Lab\b\|^const Lab:" Jeton33.tsx; grep -n "PoseFig x=" ../parts42/e_scenes33.tsx | head -3
+const PoseFig: React.FC<{x: number; y: number; s: number; pose: PoseSet; fill?: string; op?: number; glow?: 'n' | 's' | 'none'; flip?: boolean; cap?: number; lean?: number; nod?: number; fall?: number; gold?: number; id?: string; bob?: number; children?: React.ReactNode; hat?: React.ReactNode}> = ({x, y, s, pose, fill = C.fg, op = 1, glow = 'n', flip = false, cap = 0, lean = 0, nod = 0, fall = 0, gold = 0, id = 'f', bob = 0, children, hat}) => {
+  if (op <= 0.01) return null;
+  const filt = glow === 'none' ? undefined : glow === 's' ? `url(#glowWide${FID})` : `url(#glow${FID})`;
+  const nd = (pose.nod ?? 0) + nod;
+  const back = (col: string, ex: number) => (
+    <>
+const NeonChest: React.FC<{x: number; y: number; s: number; open?: number; grey?: number; lit?: number; rays?: number; op?: number; rot?: number; leak?: number; t?: number}> = ({x, y, s, open = 0, grey = 0, lit = 0, rays = 0, op = 1, rot = 0, leak = 0, t = 0}) => {
+  if (op <= 0.01 || s <= 0.01) return null;
+  const c = mixHex(CG, CGR, grey), c2 = mixHex(CG2, CGR2, grey);
+  const o = clamp(open);
+// un sablier vide (pour l'indice « DERNIÈRE HEURE »)
+const EmptyHourglass: React.FC<{x: number; y: number; s: number; col?: string}> = ({x, y, s, col = C.goldHi}) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <path d="M-70 -110 H70 M-70 110 H70" stroke={col} strokeWidth={10} strokeLinecap="round" />
+    <path d="M-56 -104 Q-56 -30 -8 0 Q-56 30 -56 104 H56 Q56 30 8 0 Q56 -30 56 -104 Z" fill="none" stroke={col} strokeWidth={6} strokeLinejoin="round" />
+    <path d="M-30 100 Q0 86 30 100 Z" fill={col} opacity={0.5} />
+  </g>
+);
+// le calendrier de décembre 2026 (le 1er est un mardi) posé sur le tableau
+const CAL = {w: 770, top: -300, ch: 104};
+const calCell = (d: number) => {
+  const i = d - 1 + 1, cw = CAL.w / 7;
+  return {x: -CAL.w / 2 + (i % 7 + 0.5) * cw, y: CAL.top + 90 + (Math.floor(i / 7) + 0.5) * CAL.ch};
+};
+const AlarmClockM: React.FC<{x: number; y: number; s: number; t: number; h: number; m: number; ring: number; col?: string}> = ({x, y, s, t, h, m, ring, col = C.goldHi}) => {
+  if (s <= 0.01) return null;
+  const sh = ring > 0.01 ? Math.sin(t * 55) * 6 * ring : 0;
+  const ah = (((h + m / 60) % 12) / 12) * Math.PI * 2, am = (m / 60) * Math.PI * 2;
+  const bell = (side: number) => (
+const Confetti: React.FC<{t: number; t0: number; x: number; y: number; n?: number; spread?: number; seed?: number}> = ({t, t0, x, y, n = 36, spread = 1, seed = 1}) => {
+  const p = t - t0;
+  if (p < 0 || p > 2.4) return null;
+  return (
+    <g>
+447:const Lab: React.FC<{x: number; y: number; t: string; size?: number; fill?: string; op?: number; anchor?: 'start' | 'middle' | 'end'; w?: number; font?: string; ls?: number}> = ({x, y, t, size = 30, fill = C.fg, op = 1, anchor = 'middle', w = 700, font = 'JB', ls = 1}) =>
+458:const RunFig: React.FC<{x: number; y: number; s: number; ph: number; run: number; fall?: number; lean?: number; fill?: string; op?: number; glow?: 'n' | 's' | 'none'}> = ({x, y, s, ph, run, fall = 0, lean = 14, fill = C.fg, op = 1, glow = 'n'}) => {
+497:const FillFig: React.FC<{id: string; x: number; y: number; s: number; ph: number; run: number; fill: number; bow?: number; grey?: number; fall?: number; op?: number; flip?: boolean}> = ({id, x, y, s, ph, run, fill, bow = 0, grey = 0, fall = 0, op = 1, flip = false}) => {
+227:            <PoseFig x={p.x + lunge} y={p.y} s={Math.max(0.001, s)} pose={pose} fill={SQ_COL[k]} glow="s" id={`sq${k}`} op={endFade} flip={k === 1} bob={walk ? -5 * Math.abs(Math.sin(t * 16)) : cheer ? -8 * Math.abs(Math.sin(t * 6 + k)) : 0} />
+397:      <PoseFig x={0} y={0} s={1.6 * s} pose={PZ.scared} fill="#9C9C9C" glow="none" id="noob" hat={NOOB_HAT} />
+Shell cwd was reset to /home/user
