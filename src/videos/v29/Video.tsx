@@ -9,7 +9,7 @@ import {staticFile} from 'remotion';
 import {C, GRIS, ROUGE, SQUAD} from '../../theme';
 import {Cadre, Flash, Secousse} from '../../engine/Cadre';
 import {CamState, creerCamera, P, Seg} from '../../engine/camera';
-import {bosse, EASE_MOVE, EASE_WHIP, eInOut, eOut, lerp, mixHex, pop, prog, rnd, win} from '../../engine/maths';
+import {bosse, clamp, EASE_MOVE, EASE_WHIP, eInOut, eOut, lerp, mixHex, pop, prog, rnd, win} from '../../engine/maths';
 import {creerAncres, dureeVideo} from '../../engine/mots';
 import {Symbole} from '../../engine/Symbole';
 import {Voile} from '../../engine/Lumiere';
@@ -207,15 +207,34 @@ const Calendrier5: React.FC<{x: number; y: number; s: number}> = ({x, y, s}) =>
   ) : null;
 
 // La bulle de rêve (nuage blanc) avec le jeton dedans
+// La bulle de rêve, comme le rendu d'origine : un nuage à petits festons, contour crème fin et lumineux,
+// un halo gris doux derrière, le jeton qui tourne et brille au centre, « z z z » en haut à droite, 2 petites bulles en traîne.
+const nuage = (a: number, b: number, n: number) => {
+  const pts = Array.from({length: n}).map((_, k) => {
+    const th = (k / n) * Math.PI * 2 - Math.PI / 2;
+    return [a * Math.cos(th), b * Math.sin(th)];
+  });
+  let d = `M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+  for (let k = 0; k < n; k++) {
+    const [x1, y1] = pts[(k + 1) % n];
+    const corde = Math.hypot(x1 - pts[k][0], y1 - pts[k][1]);
+    const r = corde * (0.56 + 0.1 * rnd(k + 3));
+    d += ` A${r.toFixed(1)} ${r.toFixed(1)} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`;
+  }
+  return d + ' Z';
+};
+const NUAGE = nuage(330, 215, 16);
 const BulleReve: React.FC<{x: number; y: number; s: number; t: number}> = ({x, y, s, t}) => {
   if (s <= 0.01) return null;
-  const d = 'M-240 60 Q-300 -20 -220 -80 Q-210 -170 -110 -160 Q-60 -240 40 -200 Q120 -250 190 -170 Q290 -150 270 -60 Q330 20 250 90 Q230 170 130 150 Q60 210 -40 160 Q-130 200 -180 130 Q-270 130 -240 60 Z';
+  const id = `bulle29${FID29()}`;
   return (
     <g transform={`translate(${x} ${y}) scale(${s})`}>
-      <path d={d} fill="#050505" stroke="#F2F2F2" strokeWidth={10} filter={fx('glowS')} />
-      <JetonTourne t={t} x={0} y={-10} taille={0.32} vit={4} lum={1.2} etoile={false} />
-      <Lab x={190} y={110} t="z z z" size={34} w={700} fill={C.goldHi} />
-      {[[-200, 230, 26], [-250, 300, 16]].map(([bx, by, r], i) => <circle key={i} cx={bx} cy={by} r={r} fill="#050505" stroke="#F2F2F2" strokeWidth={7} />)}
+      <defs><filter id={id} x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation={16} /></filter></defs>
+      <ellipse cx={0} cy={0} rx={455} ry={330} fill="#202020" filter={`url(#${id})`} />
+      {[[-60, 262, 13], [-85, 302, 8]].map(([bx, by, r], i) => <circle key={i} cx={bx} cy={by} r={r} fill="#050505" stroke="#EDE4C8" strokeWidth={4} />)}
+      <path d={NUAGE} fill="#050505" stroke="#EDE4C8" strokeWidth={6} filter={fx('glowS')} />
+      <JetonTourne t={t} x={0} y={-10} taille={0.35} vit={2.4} lum={1.7} etoile={false} />
+      <text x={262} y={-150} textAnchor="middle" fontFamily="JB" fontWeight={800} fontSize={30} letterSpacing={6} fill={C.goldHi}>zzz</text>
     </g>
   );
 };
@@ -448,35 +467,72 @@ const SceneCoffre: React.FC<{t: number}> = ({t}) => {
   );
 };
 
-// « Des semaines à ouvrir des coffres » : défilé ultra rapide de coffres vides + compteur (chiffres seulement) ; « à en rêver » : la bulle
+// « Des semaines à ouvrir des coffres » : le tapis de coffres file très vite (mesuré : 2 720 px/s, un coffre tous les 435 px),
+// chaque coffre s'ouvre en passant le centre (« VIDE × », il pâlit, un peu de fumée) ; le compteur tourne (chiffres seuls).
+// « à en rêver » : le tapis ralentit (9,4 s) et s'arrête (9,78 s) avec le dernier coffre au centre ; la bulle de rêve sort de lui.
 const COMPTEUR: [number, string][] = [
-  [7.15, '100'], [7.31, '200'], [7.47, '300'], [7.63, '400'], [7.79, '500'], [7.95, '600'], [8.11, '700'], [8.27, '800'], [8.43, '900'],
-  [8.75, '1 000'], [8.9, '2 000'], [9.05, '3 000'], [9.2, '4 000'], [9.35, '5 000'], [9.5, '6 000'], [9.6, '7 000'], [9.75, '8 000'], [9.9, '9 000'], [10.15, '10 000'],
+  [7.18, '100'], [7.433, '200'], [7.6, '300'], [7.75, '400'], [7.9, '500'], [8.05, '600'], [8.2, '700'], [8.35, '800'], [8.5, '900'],
+  [8.65, '1000'], [8.817, '2000'], [8.967, '3000'], [9.117, '4000'], [9.267, '5000'], [9.417, '6000'], [9.567, '7000'], [9.717, '8000'], [9.867, '9000'], [10.03, '10 000'],
 ];
+const TAPIS = {V: 2720, ESP: 435, T0: 7.0, FREIN: 9.4, STOP: 9.78, X0: 520, N: 16};
+const tapisD = (t: number) => {
+  const {V, T0, FREIN, STOP} = TAPIS;
+  if (t <= T0) return 0;
+  if (t <= FREIN) return V * (t - T0);
+  const dur = STOP - FREIN, q = Math.min(t, STOP) - FREIN;
+  return V * (FREIN - T0) + V * (q - (q * q) / (2 * dur)); // freinage régulier jusqu'à l'arrêt
+};
+const BULLE_X: [number, number][] = [[9.25, 400], [9.3, 289], [9.4, 168], [9.6, 92], [9.9, -25]];
+const BULLE_S: [number, number][] = [[9.22, 0], [9.25, 0.32], [9.3, 0.6], [9.4, 0.9], [9.6, 0.985], [9.9, 1]];
 const SceneDefile: React.FC<{t: number}> = ({t}) => {
   if (t < T.DEFILE - 0.3 || t > T.CHANCES + 0.45) return null;
-  const t0 = T.DEFILE - 0.3;
-  const sol = -520;
-  const vit = 1000; // le tapis file vers la gauche
+  const sol = -540;
+  const D = tapisD(t);
+  const vitesse = t > TAPIS.T0 && t < TAPIS.STOP ? (t < TAPIS.FREIN ? 1 : 1 - (t - TAPIS.FREIN) / (TAPIS.STOP - TAPIS.FREIN)) : 0;
   const val = COMPTEUR.filter(([t0]) => t >= t0).pop();
-  const coffres = Array.from({length: 14}).map((_, i) => {
-    const x = ZC + 760 + i * 480 - vit * Math.max(0, t - t0);
-    if (x < ZC - 1000 || x > ZC + 1000) return null;
-    const ouvert = x < ZC + 60 ? 1 : 0; // il s'ouvre en passant au centre
+  const coffres = Array.from({length: TAPIS.N}).map((_, i) => {
+    const x = ZC + TAPIS.X0 + i * TAPIS.ESP - D;
+    if (x < ZC - 900 || x > ZC + 900) return null;
+    const passe = ZC - 10 - x; // de combien il a dépassé le centre
+    const dernier = i === TAPIS.N - 1; // le « rêveur » : il s'arrête au centre, s'ouvre à son tour (vide) puis pâlit
+    const ouvert = dernier ? clamp((t - 9.82) / 0.1) : clamp(passe / 60);
+    const gris = dernier ? 0.85 * clamp((t - 9.9) / 0.35) : 0.85 * clamp((passe - 40) / 260);
     return (
       <g key={i}>
-        <NeonChest x={x} y={sol} s={1.6} open={ouvert} grey={ouvert} lit={1 - ouvert} t={t} />
-        {ouvert ? <Lab x={x - 20} y={sol - 315} t="VIDE ×" size={48} w={800} fill="#F2F2F2" /> : null}
+        <NeonChest x={x} y={sol} s={1.6} open={ouvert} grey={gris} lit={1 - gris} t={t} />
+        {ouvert > 0.5 ? (
+          <g>
+            <Lab x={x - 20} y={sol - 300} t="VIDE ×" size={48} w={800} fill="#F2F2F2" />
+            {[0, 1, 2].map((k) => {
+              const v = dernier ? clamp((t - 9.85) / 0.5 - k * 0.12) : clamp((passe - 30) / 500 - k * 0.12);
+              return v > 0 && v < 1 ? <circle key={k} cx={x + 30 + 18 * k} cy={sol - 360 - 140 * v - 30 * k} r={9 + 5 * k} fill="#4A4A4A" opacity={0.8 * (1 - v)} /> : null;
+            })}
+          </g>
+        ) : null}
       </g>
     );
   });
   return (
     <g>
+      <defs>
+        {/* la lueur forte des coffres allumés (le kit l'utilise mais ne la définit pas) */}
+        <filter id={`glowStrong${FID29()}`} x="-60%" y="-60%" width="220%" height="220%">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="b1" />
+          <feGaussianBlur in="SourceGraphic" stdDeviation="9" result="b2" />
+          <feGaussianBlur in="SourceGraphic" stdDeviation="20" result="b3" />
+          <feMerge><feMergeNode in="b3" /><feMergeNode in="b2" /><feMergeNode in="b2" /><feMergeNode in="b1" /><feMergeNode in="SourceGraphic" /></feMerge>
+        </filter>
+      </defs>
       <path d={`M${ZC - 1000} ${sol + 12} H${ZC + 1000}`} stroke="#3A3A3A" strokeWidth={4} />
-      {[-380, -330].map((yy, i) => <path key={i} d={`M${ZC - 260 + i * 300} ${sol + yy} h${220 - i * 60}`} stroke="#5A5A5A" strokeWidth={4} />)}
+      {/* les traits de vitesse */}
+      {vitesse > 0.02 ? Array.from({length: 7}).map((_, k) => {
+        const yy = sol - 60 - 330 * rnd(k + 70), L = 120 + 200 * rnd(k + 71);
+        const xx = ZC + 700 - ((t * 3400 + rnd(k + 72) * 1800) % 1800);
+        return <path key={k} d={`M${xx} ${yy} h${L}`} stroke="#E8E8E8" strokeWidth={3} opacity={0.55 * vitesse} />;
+      }) : null}
       {coffres}
-      {val ? <text x={ZC} y={-60} textAnchor="middle" fontFamily="SG" fontWeight={700} fontSize={250} fill="none" stroke={C.gold} strokeWidth={5} opacity={0.8}>{val[1]}</text> : null}
-      <BulleReve x={ZC} y={-1060} s={1.4 * pop(t, T.BULLE, 0.4)} t={t} />
+      {val ? <text x={ZC} y={-100} textAnchor="middle" fontFamily="SG" fontWeight={700} fontSize={290} fill="none" stroke={C.gold} strokeWidth={5} opacity={0.5}>{val[1]}</text> : null}
+      <BulleReve x={ZC + courbe(t, BULLE_X)} y={-1100} s={courbe(t, BULLE_S)} t={t} />
     </g>
   );
 };

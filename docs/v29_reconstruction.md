@@ -52,7 +52,10 @@
 
 **Dessins refaits au pixel sur l'original** (formes simples et nettes) :
 - le coffre (640 × 742), ses chaînes en V et le cadenas ;
-- la jauge CHANCES : tube-capsule, bouchon gris qui saute sur « JAMAIS », graduations ×1 / ×5 / ×10, flèches grises qui montent.
+- la jauge CHANCES : tube-capsule, bouchon gris qui saute sur « JAMAIS », graduations ×1 / ×5 / ×10, flèches grises qui montent ;
+- le défilé de coffres : le tapis file à 2 720 px/s (un coffre tous les 435 px), freine à 9,4 s et s'arrête à 9,78 s, le dernier coffre au centre ;
+  chaque coffre s'ouvre en passant le centre (« VIDE × », il pâlit, un peu de fumée) ; compteur gris-or « 100 … 900, 1000 … 9000, 10 000 » aux instants mesurés ;
+- la bulle de rêve : nuage à petits festons, contour crème fin, halo gris doux, jeton qui tourne et brille ; elle sort du dernier coffre à 9,25 s.
 
 ## Écarts connus (à combler)
 
