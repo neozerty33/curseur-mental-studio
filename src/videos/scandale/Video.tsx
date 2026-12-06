@@ -21,7 +21,7 @@ import {Calque, FondParallaxe, Onde} from './elements';
 import {BLOCS} from './mots';
 import {camCles, Cle, DUREE, I_SCANDALE, J0X, J0Y, JX, JY, HX, lin, Q, T_BANNIERE, T_FIN_HOOK, uEffondrement} from './monde';
 import {herosHook, LeJeton, SceneTrou, T_ARRIVE, T_COURSE, teteHeros, VoileSousTitres, xCoureur} from './hub';
-import {camSuite, FLASHS_S, ONDES_S, SceneSuite, SECOUSSES_S, T_SUITE, VOILES_S} from './suite';
+import {camSuite, FLASHS_S, ONDES_S, SceneSuite, SECOUSSES_S, T_BOUCLE, T_SUITE, VOILES_S} from './suite';
 export {DUREE};
 
 // ── LA CAMÉRA DU HOOK (0 → 6,3 s) : un cadrage toutes les 0,5 à 1 s, gros plans, suivi du coureur, roulis, plongée ──
@@ -57,7 +57,8 @@ const CLES: Cle[] = [
   {t: T_FIN_HOOK, x: 290, y: -330, z: 0.98, r: 0, e: EASE_MOVE},
 ];
 const camHook = camCles(CLES);
-const camera = (t: number): CamState => (t < T_FIN_HOOK ? camHook(t) : camSuite(t));
+// la BOUCLE : après « même MENTAL ! », cut sec sur le très gros plan du jeton de l'image 0 (le temps rejoint 0 pile à la fin)
+const camera = (t: number): CamState => (t >= T_BOUCLE ? camHook(t - DUREE) : t < T_FIN_HOOK ? camHook(t) : camSuite(t));
 
 // ── LA SCÈNE DU HOOK ──
 const SceneHook = (t: number, cam: CamState) => {
@@ -93,7 +94,7 @@ const SceneHook = (t: number, cam: CamState) => {
     </g>
   );
 };
-const Scene = (t: number, cam: CamState) => (t < T_SUITE ? SceneHook(t, cam) : SceneSuite(t, cam));
+const Scene = (t: number, cam: CamState) => (t >= T_BOUCLE ? SceneHook(t - DUREE, cam) : t < T_SUITE ? SceneHook(t, cam) : SceneSuite(t, cam));
 
 // ── LES IMPACTS (hook puis suite) ──
 const ONDES: Onde[] = [

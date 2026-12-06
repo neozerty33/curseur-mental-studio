@@ -58,28 +58,44 @@ export const teteHeros = (t: number) => {
 };
 
 // Le jeton derrière ses deux rubans ; il s'éteint à « 19h20 », pâlit à « AUCUN contrôle », puis disparaît
+// où est le jeton (et à quelle échelle) : il recule au loin sur « le jeton ? AUCUN contrôle »
+export const jetonVu = (t: number) => {
+  const {x, y} = jetonPos(t);
+  const recul = eInOut(prog(t, Q.AUCUN3 + 0.05, 0.7));
+  return {x: lerp(x, x + 240, recul), y: lerp(y, y - 380, recul), s: lerp(1, 0.55, recul), recul};
+};
 export const LeJeton: React.FC<{t: number}> = ({t}) => {
   const slam = 1 + 0.28 * (1 - eOut(prog(t, 0, 0.2)));
   const eteint = eInOut(prog(t, Q.JETON1, 1.1));
-  const disparait = prog(t, Q.JETON3 - 0.1, 0.5);
   const pale = prog(t, Q.AUCUN3, 0.3);
-  const op = (1 - 0.6 * pale) * (1 - disparait) * (1 - win(t, Q.FINAL - 0.4, Q.SERVEURS2 - 0.5, 0.2, 0.3));
+  const vu = jetonVu(t);
+  const vanish = prog(t, Q.VRAIS - 0.02, 0.22);            // le jeton n'est plus là…
+  const chute = eInOut(prog(t, Q.JETON3 - 0.05, 0.85));      // … ses deux rubans vides tombent au sol
+  const finRubans = prog(t, Q.MENTAL1 + 0.8, 0.4);
+  const op = (1 - 0.55 * pale) * (1 - win(t, Q.PC, Q.SERVEURS2 - 0.5, 0.2, 0.3)) * (1 - finRubans);
   if (op <= 0.01) return null;
   const r1 = t > I_SCANDALE - 0.04 ? 1 + 0.9 * (1 - eOut(prog(t, I_SCANDALE - 0.04, 0.13))) : 0;
   const r2 = t > I_SCANDALE + 0.03 ? 1 + 0.9 * (1 - eOut(prog(t, I_SCANDALE + 0.03, 0.13))) : 0;
-  const {x: jx, y: jy} = jetonPos(t);
+  const jx = vu.x, jy = vu.y;
+  // les rubans qui tombent : ils glissent jusqu'au sol de l'autre côté et se couchent
+  const sol = {x: 800, y: -14};
+  const rx1 = lerp(jx, sol.x - 60, chute), ry1 = lerp(jy, sol.y, chute * chute), rx2 = lerp(jx, sol.x + 40, chute), ry2 = lerp(jy, sol.y - 8, chute * chute);
   return (
     <g opacity={op}>
-      <Rayons x={jx} y={jy} r={520} op={0.55 * (1 - eteint)} t={t} n={14} halo={0.6} />
-      {/* les poussières qui flottent dans sa lumière */}
-      {Array.from({length: 18}).map((_, k) => {
-        const ph = (t * (0.05 + 0.04 * rnd(k + 40)) + rnd(k + 41)) % 1;
-        const mx = jx + (rnd(k + 42) - 0.5) * 640 + 18 * Math.sin(t * 0.8 + k), my = jy + 260 - 560 * ph;
-        return <circle key={k} cx={mx} cy={my} r={1.6 + 2.2 * rnd(k + 43)} fill="#FFF4D6" opacity={(1 - eteint) * 0.7 * Math.sin(Math.PI * ph) * (0.6 + 0.4 * Math.sin(t * 5 + k))} />;
-      })}
-      <JetonTourne t={t} x={jx} y={jy} taille={0.42 * slam} lum={1.7 + bosse(t, I_SCANDALE, 0.4, 0.2) - 0.7 * eteint} eteint={eteint} />
-      <Ruban x={jx} y={jy} ang={28 + 1.6 * Math.sin(t * 2.1) + 14 * (1 - eOut(prog(t, I_SCANDALE - 0.04, 0.13)))} L={560} s={r1} gris={eteint} />
-      <Ruban x={jx} y={jy} ang={-28 + 1.6 * Math.sin(t * 2.4 + 1) - 14 * (1 - eOut(prog(t, I_SCANDALE + 0.03, 0.13)))} L={560} s={r2} gris={eteint} />
+      {vanish < 1 ? (
+        <g opacity={1 - vanish}>
+          <Rayons x={jx} y={jy} r={520 * vu.s} op={0.55 * (1 - eteint)} t={t} n={14} halo={0.6} />
+          {/* les poussières qui flottent dans sa lumière */}
+          {Array.from({length: 18}).map((_, k) => {
+            const ph = (t * (0.05 + 0.04 * rnd(k + 40)) + rnd(k + 41)) % 1;
+            const mx = jx + (rnd(k + 42) - 0.5) * 640 + 18 * Math.sin(t * 0.8 + k), my = jy + 260 - 560 * ph;
+            return <circle key={k} cx={mx} cy={my} r={1.6 + 2.2 * rnd(k + 43)} fill="#FFF4D6" opacity={(1 - eteint) * 0.7 * Math.sin(Math.PI * ph) * (0.6 + 0.4 * Math.sin(t * 5 + k))} />;
+          })}
+          <JetonTourne t={t} x={jx} y={jy} taille={0.42 * slam * vu.s} lum={1.7 + bosse(t, I_SCANDALE, 0.4, 0.2) - 0.7 * eteint} eteint={eteint} />
+        </g>
+      ) : null}
+      <Ruban x={rx1} y={ry1} ang={lerp(28 + 1.6 * Math.sin(t * 2.1) + 14 * (1 - eOut(prog(t, I_SCANDALE - 0.04, 0.13))), 4, chute)} L={560 * lerp(vu.s, 0.8, chute)} s={r1} gris={eteint} />
+      <Ruban x={rx2} y={ry2} ang={lerp(-28 + 1.6 * Math.sin(t * 2.4 + 1) - 14 * (1 - eOut(prog(t, I_SCANDALE + 0.03, 0.13))), -3, chute)} L={560 * lerp(vu.s, 0.8, chute)} s={r2} gris={eteint} />
       <GoldTag x={jx} y={jy - 185} t="×10" size={48} s={pop(t, Q.X10 - 0.05, 0.35) * (1 - eteint) * (1 - prog(t, Q.SERVEURS, 0.3))} />
     </g>
   );

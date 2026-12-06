@@ -11,10 +11,10 @@ const RIM_COL = '#050505';
 const BLEU = '#A8DBFF'; // sueur, larmes
 
 // L'expression : chaque réglage va de 0 à 1 (on peut les mélanger)
-export type Expr = {surprise?: number; colere?: number; tristesse?: number; joie?: number; cri?: number; machoire?: number; regardBas?: number; sueur?: number; larmes?: number; t?: number};
+export type Expr = {surprise?: number; colere?: number; tristesse?: number; joie?: number; cri?: number; machoire?: number; regardBas?: number; sueur?: number; larmes?: number; t?: number; face?: number};
 
 // le visage, dessiné dans le repère de la tête (centre 4, −150 ; rayon 24), tourné vers la droite
-export const Visage: React.FC<Expr> = ({surprise = 0, colere = 0, tristesse = 0, joie = 0, cri = 0, machoire = 0, regardBas = 0, sueur = 0, larmes = 0, t = 0}) => {
+export const Visage: React.FC<Expr> = ({surprise = 0, colere = 0, tristesse = 0, joie = 0, cri = 0, machoire = 0, regardBas = 0, sueur = 0, larmes = 0, t = 0, face = 0}) => {
   const ink = '#050505';
   const yeux: [number, number][] = [[10, -154], [22, -153]];
   const grands = surprise > 0.5 || cri > 0.5;
@@ -25,7 +25,7 @@ export const Visage: React.FC<Expr> = ({surprise = 0, colere = 0, tristesse = 0,
   // bouche
   const ouv = Math.max(surprise * 0.6, cri, machoire);
   return (
-    <g>
+    <g transform={face > 0 ? `translate(${-12 * face} 0)` : undefined}>
       {yeux.map(([x, y], i) => (
         <g key={i}>
           {grands ? (
