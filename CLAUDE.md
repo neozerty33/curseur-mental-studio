@@ -27,6 +27,32 @@ Ne garde jamais un travail seulement sur la machine.
   - Un visuel de fond (map, image) seulement quand Fabian l'indique.
 - **HUD** : « > JETON PIRATE » à gauche, étiquette « 5 DÉC » (ou la date indiquée) à droite.
 
+## Règles validées par Fabian — à appliquer à CHAQUE vidéo
+
+Le détail et les mesures sont dans `docs/LISTE_decisions_et_assets.md`, section 13.
+
+**Dessin**
+1. **Formes simples, épurées et belles par défaut**, sauf indication contraire de Fabian.
+   - Un objet = quelques formes de base bien proportionnées, des contours nets, des aplats.
+   - Pas d'effets en trop. Exemple : la jauge = un tube-capsule + un bouchon + des graduations.
+2. **Lumière diffuse et douce** : un halo radial doux + de fins traits de lumière.
+   - Jamais de faisceaux en triangles nets. Les gros faisceaux éventuels sont flous et transparents.
+3. **Le jeton ne reste jamais à plat.** Il tourne sur lui-même en continu, lentement : un demi-tour toutes les 1,3 s (2,4 rad/s), et on voit sa tranche dorée.
+   - Son éclat est une teinte jaune posée SUR le jeton, jamais un disque autour.
+4. **Fond noir partout.** Un visuel de fond seulement quand Fabian le demande.
+
+**Méthode**
+5. **Rien d'inventé.** Quand on refait une vidéo d'après un rendu, tout se mesure sur ce rendu, image par image : positions, tailles, couleurs au pixel, instants, zooms.
+   - Puis on compare côte à côte (original | nouveau) et on corrige jusqu'à ce que ce soit identique.
+6. **Sous-titres synchro parfaite.** Chaque mot apparaît pile quand il est dit.
+   - Whisper peut se tromper de 0,1 à 0,3 s : on vérifie la synchro et on corrige mot par mot (`corrections.txt`). Écart moyen visé : 0 s.
+7. **Caméra calée au 1/60 s.** Un fouet ou un coup de zoom 0,05 s trop tôt se voit.
+
+**Livraison**
+8. Après chaque étape, appliquer la règle de sauvegarde ci-dessus.
+   - Une vidéo de plus de 7 Mo ne passe pas dans le connecteur Drive : on y dépose une version allégée (moins de 7 Mo).
+   - La version pleine qualité est envoyée dans la conversation.
+
 ## Méthode et style
 
 La méthode complète (pipeline, style, caméra, impacts, sous-titres, voix, son) est celle du kit.

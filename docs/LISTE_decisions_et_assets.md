@@ -286,3 +286,68 @@ Un seul flash à la fois, le plus fort, avec un rayon de 250 à 900 px. Filtre �
   - `jonesy30.png`, `twitch30.png`, `keyart27.jpg`, `carte15*.webp` ;
   - `oscar2.png`, `car21.png`, `profil_a.png`, `grain_*.png`, `jeton_dessin.png` ;
   - MP3 « feu » (v15/v28), Montagem Supersonic (v10).
+
+## 13. Règles validées sur la reconstruction de la v29 (06/12/2026)
+
+Fabian a validé le hook 0–22 s le 06/12 (« ok je valide, note bien toutes les règles »). Ces règles valent pour toutes les vidéos suivantes.
+
+**Dessin**
+- **Formes simples, épurées et belles par défaut**, sauf contre-indication.
+  - Quelques formes de base bien proportionnées, des contours nets, des aplats, peu d'effets.
+  - Fabian a refusé une jauge « thermomètre » avec bulbe et lueur en tache. Il a validé le tube-capsule simple de l'original.
+- **Lumière diffuse et douce** : halo radial doux + fins traits de lumière (traits de 2 px, opacité 0,16-0,3).
+  - Jamais de faisceaux en triangles nets ; un gros faisceau éventuel est flou (flou 22) et transparent (0,2).
+  - Les faisceaux qui jaillissent d'un objet : traits épais à bouts ronds, gris clair translucide (0,4-0,55), qui poussent en 0,5 s.
+- **Le jeton tourne toujours sur lui-même**, lentement et en continu : 2,4 rad/s, de tranche toutes les 1,31 s.
+  - Sa tranche dorée est visible quand il est de profil (composant `JetonTourne`).
+  - Son éclat = le jeton lui-même teinté jaune vif, posé en « écran » par-dessus (jamais un disque de couleur autour).
+  - Lueur chaude derrière : halo doré de rayon 2,3 × la taille du jeton.
+- **Contours** : blanc ou crème (`#F6ECC9`, `#EDE4C8`) avec la lueur `glowS`, fonds intérieurs `#0A0A0A`-`#0D0D0D`.
+- **Gris** des objets : `#434343` (bouchon), `#48484C` (cadenas), `#6E6E6E` (charnières), `#A8A8A8` (rivets), `#C4C4C4` (barreaux).
+
+**Les objets de la série, mesurés sur l'original (réutilisables, code dans `src/videos/v29/Video.tsx`)**
+- **Coffre-fort** 640 × 742 :
+  - le cadre : contour blanc 8, rivets, 2 charnières à gauche ;
+  - la porte : 7 barreaux espacés de 72 avec un reflet clair à gauche, 2 traverses, un volant ;
+  - elle s'ouvre en 0,2 s en se repliant sur la gauche.
+- **Chaînes et cadenas** :
+  - 4 brins de maillons en V : maillons 24 × 13, trait de 6, intérieur noir, un sur deux tourné de 65°, espacés de 41 ;
+  - cadenas : anse blanche de 18, corps gris foncé à bord blanc, reflet clair à gauche, serrure noire ;
+  - quand il casse : voile blanc qui monte 0,17 s avant puis retombe, anneau blanc, éclats gris qui volent, maillons qui tombent au fond.
+- **Jauge** :
+  - tube-capsule 216 × 826 : contour crème 12 (blanc quand elle « brûle »), liseré noir de 8 ;
+  - liquide en dégradé (blanc à la surface → or chaud ; après l'impact : citron lumineux), petites bulles qui montent ;
+  - bouchon gris 156 × 54 qui saute en tournant ;
+  - 9 graduations longues/courtes, `×10`, `×5`, `×1` (SG 500, 40 px), « CHANCES » (SG 700, 56 px, crème) ;
+  - flèches grises qui montent sur les côtés pendant le boost (1 030 px/s).
+- **Coffres néon** (composant du kit `NeonChest`) : allumés = vraie lueur forte.
+  - Le filtre `glowStrong` manque dans le moteur du kit : il faut le définir dans la vidéo, sinon les coffres ne brillent pas.
+- **Bulle de rêve** : nuage à 16 petits festons, contour crème fin (6), halo gris doux derrière, 2 petites bulles en traîne, « zzz » doré.
+- **Compteur** : chiffres seuls, contour or à 50 %, SG 700, sans espace jusqu'à 9000, puis « 10 000 ».
+
+**Méthode de reproduction (quand on refait une vidéo d'après un rendu)**
+- Tout se mesure sur le rendu d'origine, image par image (au 1/60 s) :
+  - positions et tailles au pixel ;
+  - couleurs (pixels échantillonnés) ;
+  - instants : fouets, impacts, apparitions ;
+  - zooms de caméra (écart entre barreaux, graduations…).
+- On compare toujours en côte à côte (original | nouveau) sur des planches d'images, puis en vidéo.
+- On corrige jusqu'à ce que ce soit identique. Ce qui n'est pas mesurable est signalé, jamais inventé.
+
+**Sous-titres**
+- Whisper sur un son mixé se trompe de 0,1 à 0,3 s selon les mots.
+- On vérifie donc la synchro mot par mot, en mesurant l'instant d'apparition de chaque mot, et on corrige dans `corrections.txt`.
+- Objectif : écart moyen 0 s (v29 : il était de 0,13 s, ramené à 0).
+
+**Caméra**
+- Fouets et coups de zoom calés au 1/60 s : un écart de 0,05 s se voit.
+- Un fouet très court (0,06 s) peut remplacer une coupe (« mais surtout » de la v29).
+
+## 14. Mise à jour des assets (06/12/2026)
+
+- Le kit « Curseur Mental » a été retrouvé : c'est le moteur du projet (`src/engine`, `src/components`, polices `public/JetBrainsMono.woff2`, `public/SpaceGrotesk.woff2`).
+- Le jeton : `public/jeton.png`, détouré depuis l'original de Fabian (`jeton_original.webp`, sur le Drive).
+- v29 :
+  - `public/treasure29.webp` (l'image officielle envoyée par Fabian le 02/12) ;
+  - `public/skins/miku.png`, `teto.png`, `asap.png` (les originaux du 28/11).
+- Référence de rendu de la v29 : `r7.mov` (dossier Drive des vidéos de référence).
