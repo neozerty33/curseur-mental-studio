@@ -13,7 +13,8 @@ export const BLANC_FROID = '#DDE6F0'; // le côté du bonhomme : froid
 export const OR_CHAUD = '#FFE3A3'; // le côté du jeton : chaud
 
 // ── Le fond en parallaxe : on recouvre la grille fixe du moteur par une grille qui bouge MOINS vite que le décor ──
-export const FondParallaxe: React.FC<{cam: CamState; k?: number}> = ({cam, k = 0.35}) => {
+export type Onde = {t0: number; x: number; y: number; col?: string; force?: number};
+export const FondParallaxe: React.FC<{cam: CamState; k?: number; t?: number; ondes?: Onde[]}> = ({cam, k = 0.35, t = 0, ondes = []}) => {
   const z = cam.z;
   const sp = 45 * Math.pow(z, 0.35); // la grille se resserre moins que le décor quand on dézoome (elle est « loin »)
   const ox = -(((cam.x * k * z) % sp) + sp) % sp, oy = -(((cam.y * k * z) % sp) + sp) % sp;
@@ -27,6 +28,22 @@ export const FondParallaxe: React.FC<{cam: CamState; k?: number}> = ({cam, k = 0
       <rect x={-200} y={-200} width={1480} height={2320} fill={C.bg} />
       <rect x={-200} y={-200} width={1480} height={2320} fill={`url(#${id})`} />
       <rect x={-200} y={-200} width={1480} height={2320} fill={`url(#${id4})`} />
+      {ondes.map((o, i) => {
+        const p = prog(t, o.t0, 0.9);
+        if (p <= 0 || p >= 1) return null;
+        const sx = 540 + (o.x - cam.x) * z, sy = 960 + (o.y - cam.y) * z;
+        const r = 80 + 1500 * eOut(p);
+        const mid = `ondeM${i}${FID}`, pid = `ondeP${i}${FID}`;
+        return (
+          <g key={i}>
+            <defs>
+              <pattern id={pid} width={sp} height={sp} patternUnits="userSpaceOnUse" patternTransform={`translate(${ox} ${oy})`}><circle cx={sp / 2} cy={sp / 2} r={3.4} fill={o.col ?? C.goldHi} /></pattern>
+              <mask id={mid}><circle cx={sx} cy={sy} r={r} fill="none" stroke="#FFFFFF" strokeWidth={160 * (1 - p) + 30} /></mask>
+            </defs>
+            <rect x={-200} y={-200} width={1480} height={2320} fill={`url(#${pid})`} mask={`url(#${mid})`} opacity={(o.force ?? 0.9) * (1 - p)} />
+          </g>
+        );
+      })}
     </g>
   );
 };
@@ -81,9 +98,9 @@ export const Sol: React.FC<{y: number; x0: number; x1: number; trous?: [number, 
 
 // ── Le trou : bords déchiquetés en éclats plats à contour blanc, intérieur noir profond,
 //    anneaux fins qui rétrécissent vers le centre et tournent lentement (le vide « respire »), débris qui y tombent ──
-export const Trou: React.FC<{x: number; y: number; rx: number; t: number; ouvert: number; chaud?: number; seed?: number; debris?: number}> = ({x, y, rx, t, ouvert, chaud = 1, seed = 1, debris = 1}) => {
+export const Trou: React.FC<{x: number; y: number; rx: number; t: number; ouvert: number; chaud?: number; seed?: number; debris?: number; plonge?: number}> = ({x, y, rx, t, ouvert, chaud = 1, seed = 1, debris = 1, plonge = 0}) => {
   if (ouvert <= 0.005) return null;
-  const R = rx * ouvert, ry = R * 0.38;
+  const R = rx * ouvert, ry = R * (0.38 + 0.26 * plonge);
   const n = 30;
   // les éclats du bord (irréguliers, fixes)
   const eclats = Array.from({length: n}).map((_, i) => {
@@ -421,3 +438,16 @@ export const PointLumiere: React.FC<{x: number; y: number; r: number; op?: numbe
       <circle cx={x} cy={y} r={r} fill="#FFF4D6" filter={fx('glowS')} />
     </g>
   ) : null;
+
+// ── Une carte plate pour une image (Capitaine X, Miku) : fond noir, contour or ou blanc (3 à 5 px), coins arrondis.
+//    w × h = la taille de l'IMAGE dans le décor ; on ne l'affiche jamais plus grande que sa taille d'origine
+//    (zoom de la caméra compris) : la vidéo vérifie cette règle avec tailleMaxOk().
+export const CarteImage: React.FC<{x: number; y: number; s: number; img: string; w: number; h: number; bord?: string; rot?: number; op?: number}> = ({x, y, s, img, w, h, bord = C.goldHi, rot = 0, op = 1}) =>
+  s > 0.01 && op > 0.01 ? (
+    <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`} opacity={op}>
+      <rect x={-w / 2 - 22} y={-h / 2 - 22} width={w + 44} height={h + 44} rx={22} fill="#060606" stroke={bord} strokeWidth={4} />
+      <image href={staticFile(img)} x={-w / 2} y={-h / 2} width={w} height={h} preserveAspectRatio="xMidYMid meet" />
+    </g>
+  ) : null;
+// la taille affichée à l'écran (en px) d'une image de w × h unités dans le décor, au zoom z et à l'échelle s
+export const tailleMaxOk = (wDecor: number, s: number, z: number, wNatif: number) => wDecor * s * z <= wNatif + 0.5;
