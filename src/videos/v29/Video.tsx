@@ -13,7 +13,8 @@ import {bosse, EASE_MOVE, EASE_WHIP, eInOut, eOut, lerp, pop, prog, rnd, win} fr
 import {creerAncres, dureeVideo} from '../../engine/mots';
 import {Symbole} from '../../engine/Symbole';
 import {Voile} from '../../engine/Lumiere';
-import {fx} from '../../engine/fid';
+import {fx, FID} from '../../engine/fid';
+const FID29 = () => FID;
 import {BigNum, GoldTag, Lab, Stamp} from '../../components/texte';
 import {Burst, CoinRain, Confetti, Ring} from '../../components/impacts';
 import {NeonChest} from '../../components/objets';
@@ -178,7 +179,7 @@ const BulleReve: React.FC<{x: number; y: number; s: number; t: number}> = ({x, y
   return (
     <g transform={`translate(${x} ${y}) scale(${s})`}>
       <path d={d} fill="#050505" stroke="#F2F2F2" strokeWidth={10} filter={fx('glowS')} />
-      <Jeton t={t} x={0} y={-10} taille={0.32} lum={1.1} tourne />
+      <JetonTourne t={t} x={0} y={-10} taille={0.32} vit={4} lum={1.2} etoile={false} />
       <Lab x={190} y={110} t="z z z" size={34} w={700} fill={C.goldHi} />
       {[[-200, 230, 26], [-250, 300, 16]].map(([bx, by, r], i) => <circle key={i} cx={bx} cy={by} r={r} fill="#050505" stroke="#F2F2F2" strokeWidth={7} />)}
     </g>
@@ -186,16 +187,63 @@ const BulleReve: React.FC<{x: number; y: number; s: number; t: number}> = ({x, y
 };
 
 // Les rayons de lumière en éventail (derrière un objet)
-const Rayons: React.FC<{x: number; y: number; r: number; op: number; t: number; n?: number}> = ({x, y, r, op, t, n = 14}) =>
-  op > 0.01 ? (
+// La lumière du rendu d'origine : un HALO DIFFUS (dégradé radial doux) + de FINS traits de lumière qui traversent l'écran.
+//  style 'fin'       : seulement les fins traits (explosion de lumière, comme les 10 jetons)
+//  style 'faisceaux' : en plus, de larges faisceaux FLOUS et transparents (×10, ×20), jamais des triangles nets
+let RID = 0;
+const Rayons: React.FC<{x: number; y: number; r: number; op: number; t: number; n?: number; style?: 'fin' | 'faisceaux'; halo?: number}> = ({x, y, r, op, t, n = 26, style = 'fin', halo = 1}) => {
+  if (op <= 0.01) return null;
+  const id = `ray29_${Math.round(x)}_${Math.round(y)}_${RID++ % 1000}`;
+  return (
     <g opacity={op} style={{mixBlendMode: 'screen'}}>
+      <defs>
+        <radialGradient id={id + 'h'}>
+          <stop offset="0" stopColor="#FFF8E6" stopOpacity={0.6} />
+          <stop offset="0.3" stopColor="#FFE7A3" stopOpacity={0.28} />
+          <stop offset="0.65" stopColor="#E9C77B" stopOpacity={0.09} />
+          <stop offset="1" stopColor="#E9C77B" stopOpacity={0} />
+        </radialGradient>
+        <filter id={id + 'f'} x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation={22} /></filter>
+      </defs>
+      {halo > 0 ? <circle cx={x} cy={y} r={r * 0.62} fill={`url(#${id}h)`} opacity={halo} /> : null}
+      {style === 'faisceaux' ? (
+        <g filter={`url(#${id}f)`}>
+          {Array.from({length: 12}).map((_, i) => {
+            const a0 = (i / 12) * Math.PI * 2 + t * 0.12 + 0.13;
+            const w = 0.05 + 0.025 * Math.sin(i * 1.7);
+            return <path key={i} d={`M${x} ${y} L${x + Math.cos(a0 - w) * r} ${y + Math.sin(a0 - w) * r} L${x + Math.cos(a0 + w) * r} ${y + Math.sin(a0 + w) * r} Z`} fill="#FFF4D6" opacity={0.2} />;
+          })}
+        </g>
+      ) : null}
       {Array.from({length: n}).map((_, i) => {
-        const a0 = (i / n) * Math.PI * 2 + t * 0.15;
-        const w = 0.07 + 0.03 * Math.sin(i * 1.7);
-        return <path key={i} d={`M${x} ${y} L${x + Math.cos(a0 - w) * r} ${y + Math.sin(a0 - w) * r} L${x + Math.cos(a0 + w) * r} ${y + Math.sin(a0 + w) * r} Z`} fill="#FFF1CF" opacity={0.18} />;
+        const a0 = (i / n) * Math.PI * 2 + t * 0.05 + 0.31 * Math.sin(i * 2.3);
+        return <line key={i} x1={x + Math.cos(a0) * 60} y1={y + Math.sin(a0) * 60} x2={x + Math.cos(a0) * r * 1.4} y2={y + Math.sin(a0) * r * 1.4} stroke="#FFF6E0" strokeWidth={2.2} opacity={0.16 + 0.14 * (0.5 + 0.5 * Math.sin(i * 1.3 + t * 2))} />;
       })}
     </g>
-  ) : null;
+  );
+};
+
+// Un jeton qui TOURNE sur lui-même (comme une vraie pièce) : la face se rétrécit, puis on voit sa tranche dorée.
+const JetonTourne: React.FC<{t: number; x: number; y: number; taille: number; vit?: number; phase?: number; ang?: number; lum?: number; op?: number; etoile?: boolean}> = ({t, x, y, taille, vit = 5, phase = 0, ang: angImpose, lum = 1.2, op = 1, etoile = true}) => {
+  if (taille <= 0.005 || op <= 0.01) return null;
+  const R = 200 * taille;
+  const ang = angImpose ?? vit * t + phase;
+  const sx = Math.abs(Math.cos(ang));
+  const ep = R * 0.11; // l'épaisseur de la pièce
+  return (
+    <g opacity={op}>
+      <circle cx={x} cy={y} r={R * 1.9} fill={`url(#halo${FID29()})`} opacity={Math.min(1.4, lum)} />
+      {sx < 0.35 ? <rect x={x - ep / 2 - R * sx * 0.2} y={y - R * 0.97} width={ep + R * sx * 0.4} height={R * 1.94} rx={ep / 2} fill="#FFD23F" stroke="#FFF1B8" strokeWidth={2} filter={fx('glowS')} /> : null}
+      {sx > 0.04 ? (
+        <g transform={`translate(${x} ${y}) scale(${sx} 1)`}>
+          <image href={staticFile('jeton.png')} x={-R} y={-R} width={2 * R} height={2 * R} preserveAspectRatio="xMidYMid meet" />
+          {lum > 1.01 ? <circle r={R * 0.95} fill={lum > 1.5 ? '#FFE14D' : '#FFF4D6'} opacity={Math.min(0.62, (lum - 1) * 0.55)} style={{mixBlendMode: 'screen'}} /> : null}
+        </g>
+      ) : null}
+      {etoile ? <path d={`M${x} ${y - R * 0.9} L${x + R * 0.08} ${y - R * 0.08} L${x + R * 0.9} ${y} L${x + R * 0.08} ${y + R * 0.08} L${x} ${y + R * 0.9} L${x - R * 0.08} ${y + R * 0.08} L${x - R * 0.9} ${y} L${x - R * 0.08} ${y - R * 0.08} Z`} fill="#FFFDF2" opacity={0.55 + 0.35 * Math.sin(t * 7 + phase)} transform={`rotate(${15 * Math.sin(t + phase)} ${x} ${y})`} style={{mixBlendMode: 'screen'}} /> : null}
+    </g>
+  );
+};
 
 // La jauge des chances (comme le rendu d'origine) : un tube en verre blanc, un bulbe en bas, le liquide doré qui monte
 const JaugeChances: React.FC<{x: number; y: number; s: number; v: number; t: number; hot: number}> = ({x, y, s, v, t, hot}) => {
@@ -316,10 +364,10 @@ const SceneChances: React.FC<{t: number}> = ({t}) => {
   const v = lerp(0.12, 1, eOut(prog(t, T.CHANCES + 0.35, T.JAMAIS - T.CHANCES - 0.35)));
   return (
     <g>
-      <Rayons x={ZD} y={-900} r={1200} op={prog(t, T.JAMAIS - 0.05, 0.2)} t={t} />
+      <Rayons x={ZD} y={-960} r={1200} op={prog(t, T.JAMAIS - 0.05, 0.2)} t={t} n={18} halo={0.45} />
       <JaugeChances x={ZD} y={-600} s={pop(t, T.CHANCES + 0.1, 0.35)} v={v} t={t} hot={prog(t, T.JAMAIS, 0.2)} />
       <CoinRain t={t} t0={T.JAMAIS - 0.05} x={ZD} y0={-1400} y1={-150} w={1000} n={30} />
-      {t > T.JAMAIS - 0.03 ? <Stamp x={ZD} y={-980} txt="BOOST MAX 🚀" s={1 + 2 * (1 - eOut(prog(t, T.JAMAIS - 0.03, 0.16)))} col="#F2F2F2" rot={-8} size={54} fillBg /> : null}
+      {t > T.JAMAIS - 0.03 ? <Stamp x={ZD} y={-1060} txt="BOOST MAX 🚀" s={1 + 2 * (1 - eOut(prog(t, T.JAMAIS - 0.03, 0.16)))} col="#F2F2F2" rot={-8} size={54} fillBg /> : null}
     </g>
   );
 };
@@ -329,7 +377,7 @@ const SceneVoitures: React.FC<{t: number}> = ({t}) => {
   if (t < T.VOITURES - 0.3 || t > T.SKINS + 0.45) return null;
   return (
     <g>
-      <Rayons x={ZE} y={-560} r={1300} op={0.9 * prog(t, T.X10A - 0.03, 0.2)} t={t} />
+      <Rayons x={ZE} y={-560} r={1300} op={prog(t, T.X10A - 0.03, 0.2)} t={t} style="faisceaux" />
       <GoldTag x={ZE} y={-1034} t="VOITURES EN OR" size={50} s={pop(t, T.VOITURES + 0.15, 0.35)} />
       <OrPlein x={ZE} y={-560} t="×10" size={450} s={t > T.X10A - 0.03 ? 1 + 2 * (1 - eOut(prog(t, T.X10A - 0.03, 0.16))) : 0} />
     </g>
@@ -337,15 +385,15 @@ const SceneVoitures: React.FC<{t: number}> = ({t}) => {
 };
 
 // « Les skins en or, Miku, Teto, A$AP Rocky… ×20 ! » : les cartes tombent une par une, puis ×20 géant derrière
-const SKINS: [number, string, string][] = [[-318, 'skins/skin_miku.png', 'MIKU'], [0, 'skins/skin_teto.png', 'TETO'], [318, 'skins/skin_asap.png', 'A$AP ROCKY']];
+const SKINS: [number, string, string][] = [[-318, 'skins/miku.png', 'MIKU'], [0, 'skins/teto.png', 'TETO'], [318, 'skins/asap.png', 'A$AP ROCKY']];
 const SceneSkins: React.FC<{t: number}> = ({t}) => {
   if (t < T.SKINS - 0.3 || t > T.SURTOUT + 0.45) return null;
   const tombe = [T.MIKU, T.TETO, T.ASAP];
   return (
     <g>
       <circle cx={ZF} cy={-640} r={720} fill="none" stroke="#DADADA" strokeWidth={4} opacity={0.35 * prog(t, T.SKINS + 0.2, 0.4)} />
-      <Rayons x={ZF} y={-560} r={1400} op={0.9 * prog(t, T.X20 - 0.03, 0.2)} t={t} />
-      <OrPlein x={ZF} y={-960} t="×20" size={720} s={t > T.X20 - 0.03 ? 1 + 2 * (1 - eOut(prog(t, T.X20 - 0.03, 0.16))) : 0} />
+      <Rayons x={ZF} y={-700} r={1400} op={prog(t, T.X20 - 0.03, 0.2)} t={t} style="faisceaux" />
+      <OrPlein x={ZF} y={-940} t="×20" size={600} s={t > T.X20 - 0.03 ? 1 + 2 * (1 - eOut(prog(t, T.X20 - 0.03, 0.16))) : 0} />
       {SKINS.map(([dx], i) => <rect key={'v' + i} x={ZF + dx - 130} y={-520 - 205} width={260} height={410} rx={20} fill="none" stroke="#8A8A8A" strokeWidth={4} strokeDasharray="14 12" opacity={prog(t, T.SKINS + 0.2, 0.3) * (1 - prog(t, tombe[i], 0.1))} />)}
       {SKINS.map(([dx, img, nom], i) => {
         const p = prog(t, tombe[i] - 0.12, 0.22);
@@ -361,24 +409,36 @@ const SceneSkins: React.FC<{t: number}> = ({t}) => {
 const SceneProjecteur: React.FC<{t: number}> = ({t}) => {
   if (t < T.SURTOUT - 0.3) return null;
   const cercle = eOut(prog(t, T.CLONE - 0.03, 0.4));
-  const boum = prog(t, T.X10B - 0.03, 0.6); // les 10 clones explosent en même temps
-  const tranche = Math.abs(Math.cos(Math.PI * 0.5 * prog(t, T.SURTOUT + 1.4, 0.5))); // il pivote et se présente sur la tranche
+  const boum = prog(t, T.X10B - 0.03, 0.7); // les 10 clones explosent en même temps
+  const tourne = prog(t, T.SURTOUT + 1.3, 0.3); // il se met à tourner sur lui-même
+  const RC = 330;
+  const angC = (i: number) => (i / 10) * Math.PI * 2 + 0.5 * (t - T.CLONE) - Math.PI / 2;
   return (
     <g>
-      <Projecteur x={ZG} y={-640} op={prog(t, T.SURTOUT + 0.1, 0.25) * (1 - 0.7 * cercle)} />
-      <g transform={`translate(${ZG} -660) scale(${Math.max(0.08, tranche)} 1) translate(${-ZG} 660)`}>
-        <Jeton t={t} x={ZG} y={-660} taille={0.8} lum={1 + 0.3 * prog(t, T.CLONE - 0.05, 0.2)} />
-      </g>
-      {cercle > 0.01 && boum < 1 ? Array.from({length: 10}).map((_, i) => {
-        const ang = (i / 10) * Math.PI * 2 + 0.6 * (t - T.CLONE);
-        return <Jeton key={i} t={t} x={ZG + Math.cos(ang) * 330 * cercle} y={-660 + Math.sin(ang) * 330 * cercle} taille={0.2 * (1 - boum)} lum={1.2} op={1 - boum} />;
-      }) : null}
-      {cercle > 0.01 && boum < 0.01 ? <circle cx={ZG} cy={-660} r={330 * cercle} fill="none" stroke="#F2F2F2" strokeWidth={4} opacity={0.5 * cercle} /> : null}
+      <Projecteur x={ZG} y={-640} op={prog(t, T.SURTOUT + 0.1, 0.25) * (1 - 0.8 * cercle)} />
+      <Rayons x={ZG} y={-660} r={1300} op={0.95 * cercle} t={t} halo={1.2} />
+      {/* le grand cercle très fin autour */}
+      {cercle > 0.01 ? <circle cx={ZG} cy={-660} r={1050} fill="none" stroke="#F2F2F2" strokeWidth={3} opacity={0.35 * cercle * (1 - boum)} /> : null}
+      {/* le cercle en pointillés qui relie les clones */}
+      {cercle > 0.01 && boum < 0.3 ? <circle cx={ZG} cy={-660} r={RC * cercle} fill="none" stroke="#EDEDED" strokeWidth={5} strokeDasharray="12 16" opacity={0.85 * cercle * (1 - boum / 0.3)} /> : null}
+      <JetonTourne t={t} x={ZG} y={-660} taille={0.8 - 0.3 * cercle} ang={5 * Math.max(0, t - T.SURTOUT - 1.3) * tourne} lum={1.25 + 0.3 * cercle} etoile={tourne > 0.5} />
+      {cercle > 0.01 && boum < 1 ? Array.from({length: 10}).map((_, i) => (
+        <JetonTourne key={i} t={t} x={ZG + Math.cos(angC(i)) * RC * cercle} y={-660 + Math.sin(angC(i)) * RC * cercle} taille={0.34 * (1 - boum)} ang={5 * (t - T.CLONE) + i * 0.9} lum={2.1} op={1 - boum} />
+      )) : null}
+      {/* l'explosion : chaque clone devient un anneau gradué qui s'agrandit (la « fleur » du rendu d'origine) */}
       {boum > 0 ? Array.from({length: 10}).map((_, i) => {
-        const ang = (i / 10) * Math.PI * 2 + 0.6 * (T.X10B - T.CLONE);
-        return <circle key={'b' + i} cx={ZG + Math.cos(ang) * 330} cy={-660 + Math.sin(ang) * 330} r={40 + 220 * eOut(boum)} fill="none" stroke="#F2F2F2" strokeWidth={4} opacity={0.8 * (1 - 0.6 * boum)} />;
+        const a0 = (i / 10) * Math.PI * 2 + 0.5 * (T.X10B - T.CLONE) - Math.PI / 2;
+        const cx = ZG + Math.cos(a0) * RC, cy = -660 + Math.sin(a0) * RC, rr = 40 + 190 * eOut(boum);
+        return (
+          <g key={'b' + i} opacity={0.85 * (1 - 0.5 * prog(t, T.X10B + 0.6, 0.6))}>
+            <circle cx={cx} cy={cy} r={rr} fill="none" stroke="#EDEDED" strokeWidth={4} />
+            {Array.from({length: 14}).map((_, k) => {
+              const g = (k / 14) * Math.PI * 2;
+              return <line key={k} x1={cx + Math.cos(g) * (rr - 9)} y1={cy + Math.sin(g) * (rr - 9)} x2={cx + Math.cos(g) * (rr + 9)} y2={cy + Math.sin(g) * (rr + 9)} stroke="#EDEDED" strokeWidth={4} />;
+            })}
+          </g>
+        );
       }) : null}
-      <Rayons x={ZG} y={-660} r={1300} op={0.6 * cercle} t={t} />
     </g>
   );
 };
@@ -400,7 +460,8 @@ const Scene = (t: number, _cam: CamState) => (
     <Burst t={t} t0={T.X10A} x={ZE} y={-760} r={300} n={20} color={C.goldHi} />
     {[T.MIKU, T.TETO, T.ASAP].map((t0, i) => <Ring key={i} t={t} t0={t0 + 0.1} x={ZF + SKINS[i][0]} y={-520} r0={60} r1={420} color={C.goldHi} w={6} />)}
     <Ring t={t} t0={T.X20} x={ZF} y={-700} r0={150} r1={1300} d={1.0} color={C.goldHi} w={12} />
-    <Ring t={t} t0={T.X10B} x={ZG} y={-640} r0={150} r1={1300} d={1.0} color={C.goldHi} w={12} />
+    <Ring t={t} t0={T.CLONE} x={ZG} y={-660} r0={300} r1={1300} d={1.1} color="#F2F2F2" w={7} />
+    <Ring t={t} t0={T.X10B} x={ZG} y={-660} r0={150} r1={1300} d={1.0} color={C.goldHi} w={12} />
     <Burst t={t} t0={T.X10B} x={ZG} y={-640} r={340} n={24} color={C.goldHi} />
     <Confetti t={t} t0={T.X10B} x={ZG} y={-760} n={40} />
   </g>
