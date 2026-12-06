@@ -363,3 +363,13 @@ Fabian a validé le hook 0–22 s le 06/12 (« ok je valide, note bien toutes le
   - `public/treasure29.webp` (l'image officielle envoyée par Fabian le 02/12) ;
   - `public/skins/miku.png`, `teto.png`, `asap.png` (les originaux du 28/11).
 - Référence de rendu de la v29 : `r7.mov` (dossier Drive des vidéos de référence).
+
+## 15. Vidéo « C'est un SCANDALE ! » (06/12/2026)
+
+- Hook choisi par Fabian : la version A (0 → 6,3 s), avec le son corrigé. Consigne : « que tout soit net » → flou de mouvement des fouets réduit (`flou={0.25}` sur le Cadre).
+- Code en modules : `monde.ts` (ancres, repères, caméra à clés), `hub.tsx` (sol, trou, jeton, bonhomme du hook), `Video.tsx` (le hook + la vidéo), `suite.tsx` (les 8 sections de la suite, d'après les DIRECTIVES VISUELLES de Fabian).
+- Sous-titres : 244 débuts de mots calés par `npm run aligner` (Whisper était 0,1 à 0,5 s en avance).
+- Images : Capitaine X affichée à 629 px de large (original 740), Miku à 480 px de haut (= sa taille d'origine, 204 × 480 : pour l'afficher plus grand, il faut une image plus grande), Travis en « photocopie » à 532–683 px (original 740).
+- Son : `musique_fixe.txt` (4 drops, creux du noir à −6 dB, 13 bosses), 203 bruitages, mix −13,9 LUFS / −1,4 dBTP en loudnorm linéaire ; courbe de la musique seule vérifiée.
+- Boucle : après « même MENTAL ! », cut sec sur le très gros plan du jeton de l'image 0 (le temps rejoint 0 pile à la fin).
+

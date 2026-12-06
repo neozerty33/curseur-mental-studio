@@ -46,7 +46,7 @@ Le détail et les mesures sont dans `docs/LISTE_decisions_et_assets.md`, section
    - Puis on compare côte à côte (original | nouveau) et on corrige jusqu'à ce que ce soit identique.
 6. **Sous-titres synchro parfaite.** Chaque mot apparaît pile quand il est dit.
    - Whisper peut se tromper de 0,1 à 0,5 s (il place souvent le mot trop TÔT, dans le silence ou le souffle d'avant) : on vérifie la synchro et on corrige mot par mot (`corrections.txt`). Écart moyen visé : 0 s.
-   - Méthode : énergie de la voix toutes les 10 ms + repérage des fricatives (s, f, ch, j) et des explosions (b, d, k…), phonème par phonème.
+   - Outil : `npm run aligner -- <nom>` (alignement forcé lettre par lettre, modèle wav2vec2 français), puis recopier les débuts (moins 0,046 s) dans `corrections.txt`. Validé le 06/12 contre une mesure à la main, phonème par phonème : écart ≤ 0,07 s.
 7. **Caméra calée au 1/60 s.** Un fouet ou un coup de zoom 0,05 s trop tôt se voit.
 
 **Son** (demandé par Fabian le 06/12/2026 ; détail dans la section 10 de la liste)
