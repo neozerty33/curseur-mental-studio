@@ -9,7 +9,7 @@ import {staticFile} from 'remotion';
 import {C, GRIS, ROUGE, SQUAD} from '../../theme';
 import {Cadre, Flash, Secousse} from '../../engine/Cadre';
 import {CamState, creerCamera, P, Seg} from '../../engine/camera';
-import {bosse, EASE_MOVE, EASE_WHIP, eInOut, eOut, lerp, pop, prog, rnd, win} from '../../engine/maths';
+import {bosse, EASE_MOVE, EASE_WHIP, eInOut, eOut, lerp, mixHex, pop, prog, rnd, win} from '../../engine/maths';
 import {creerAncres, dureeVideo} from '../../engine/mots';
 import {Symbole} from '../../engine/Symbole';
 import {Voile} from '../../engine/Lumiere';
@@ -37,9 +37,9 @@ const Q = {
 // Les instants des grands mouvements, relevés image par image sur le rendu d'origine (pics de mouvement).
 // La caméra et les impacts sont calés dessus : c'est ce qui redonne exactement le rythme de la vidéo 29.
 const T = {
-  OFFICIEL: 0.8, CARTE: 1.2, DEZOOM: 1.55, CONFIRME: 2.38, DECEMBRE: 3.4, RETOUR: 4.95, TOUT: 5.85, JETON: 6.62,
-  DEFILE: 6.85, BULLE: 8.6, BULLE2: 9.95, CHANCES: 10.7, JAMAIS: 11.92, VOITURES: 12.55, X10A: 13.72, SKINS: 14.5,
-  MIKU: 15.45, TETO: 15.95, ASAP: 16.5, X20: 17.42, SURTOUT: 17.95, CLONE: 20.45, X10B: 21.42,
+  CASSE: 0.745, OFFICIEL: 0.8, CARTE: 1.65, DEZOOM: 1.55, CONFIRME: 2.38, DECEMBRE: 3.4, RETOUR: 4.95, TOUT: 5.85, JETON: 6.62,
+  DEFILE: 6.85, BULLE: 8.6, BULLE2: 9.95, CHANCES: 10.58, BOOST: 11.36, JAMAIS: 11.92, DEZOOM_J: 12.35, VOITURES: 12.65, X10A: 13.72, SKINS: 14.5,
+  MIKU: 15.45, TETO: 15.95, ASAP: 16.5, X20: 17.42, SURTOUT: 17.95, FOUET_S: 18.085, CLONE: 20.45, X10B: 21.42,
 };
 const FIN_HOOK = T.X10B + 0.9;
 
@@ -54,30 +54,36 @@ const VY = -620;   // le centre du coffre-fort
 
 // ── 3. LA CAMÉRA ────────────────────────────────────────────────────────────
 const SEGS: Seg[] = [
-  {s: T.OFFICIEL - 0.03, d: 0.14, e: EASE_WHIP, to: P(ZA, -716, 2.05), drift: 0},
-  {s: T.OFFICIEL + 0.3, d: 0.4, e: EASE_MOVE, to: P(ZA, -716, 1.86), drift: 0.02},
+  // l'ouverture (mesurée sur le rendu d'origine) : le coffre entier, zoom très lent (1,674 → 1,76),
+  // petit coup de zoom sur « OFFICIEL » (1,867), puis retour doux (1,708)
+  {s: 0, d: 0.01, e: EASE_MOVE, to: P(ZA, -722, 1.674), drift: 0.0514},
+  {s: T.CASSE + 0.02, d: 0.08, e: EASE_WHIP, to: P(ZA, -721, 1.867), drift: 0},
+  {s: 1.2, d: 0.22, e: EASE_MOVE, to: P(ZA, -721, 1.708), drift: 0},
   {s: T.DEZOOM, d: 0.42, e: EASE_WHIP, to: P(ZA, -1198, 0.716), drift: 0.02},
   {s: T.CONFIRME - 0.03, d: 0.14, e: EASE_WHIP, to: P(ZA, -1190, 0.76), drift: 0},
   {s: T.CONFIRME + 0.3, d: 0.4, e: EASE_MOVE, to: P(ZA, -1190, 0.74), drift: 0.02},
   {s: T.DECEMBRE - 0.03, d: 0.14, e: EASE_WHIP, to: P(ZA, -1180, 0.78), drift: 0.02},
   {s: T.RETOUR, d: 0.42, e: EASE_WHIP, to: P(ZA, -667, 1.48), drift: 0.02},
-  {s: T.TOUT - 0.03, d: 0.3, e: EASE_WHIP, to: P(ZA, VY - 20, 1.75), drift: 0.02},
-  {s: T.DEFILE, d: 0.42, e: EASE_WHIP, to: P(ZC, -700, 1.0), drift: 0.02},
+  {s: T.TOUT - 0.03, d: 0.3, e: EASE_WHIP, to: P(ZA, -650, 1.67), drift: 0.02},
+  {s: T.DEFILE + 0.05, d: 0.42, e: EASE_WHIP, to: P(ZC, -700, 1.0), drift: 0.02},
   {s: T.BULLE2, d: 0.45, e: EASE_MOVE, to: P(ZC, -900, 1.0), drift: 0.02},
-  {s: T.CHANCES, d: 0.42, e: EASE_WHIP, to: P(ZD, -700, 1.0), drift: 0.02},
-  {s: T.JAMAIS - 0.03, d: 0.14, e: EASE_WHIP, to: P(ZD, -720, 1.08), drift: 0},
-  {s: T.JAMAIS + 0.3, d: 0.4, e: EASE_MOVE, to: P(ZD, -700, 1.02), drift: 0.02},
+  // la jauge : arrivée en fouet, petit coup de zoom sur « boostées », puis sur « JAMAIS » la caméra monte vers le goulot et zoome
+  // (zooms et cadrages mesurés sur le rendu d'origine : 0,93 → 0,98 → 1,114 → 0,95)
+  {s: T.CHANCES, d: 0.34, e: EASE_WHIP, to: P(ZD, -677, 0.93), drift: 0.015},
+  {s: T.BOOST - 0.03, d: 0.08, e: EASE_WHIP, to: P(ZD, -699, 0.979), drift: 0.0215},
+  {s: T.JAMAIS + 0.03, d: 0.11, e: EASE_WHIP, to: P(ZD, -808, 1.114), drift: -0.019},
+  {s: T.DEZOOM_J, d: 0.17, e: EASE_MOVE, to: P(ZD, -746, 0.95), drift: 0},
   {s: T.VOITURES, d: 0.42, e: EASE_WHIP, to: P(ZE, -700, 1.0), drift: 0.02},
   {s: T.X10A - 0.03, d: 0.14, e: EASE_WHIP, to: P(ZE, -720, 1.1), drift: 0},
   {s: T.X10A + 0.3, d: 0.4, e: EASE_MOVE, to: P(ZE, -700, 1.02), drift: 0.02},
-  {s: T.SKINS, d: 0.42, e: EASE_WHIP, to: P(ZF, -660, 1.0), drift: 0.02},
+  {s: T.SKINS + 0.05, d: 0.42, e: EASE_WHIP, to: P(ZF, -660, 1.0), drift: 0.02},
   {s: T.X20 - 0.03, d: 0.14, e: EASE_WHIP, to: P(ZF, -800, 0.82), drift: 0},
   {s: T.X20 + 0.12, d: 0.5, e: EASE_MOVE, to: P(ZF, -760, 1.0), drift: 0.03},
-  {s: T.SURTOUT, d: 0.42, e: EASE_WHIP, to: P(ZG, -700, 1.0), drift: 0.01},
+  {s: T.FOUET_S, d: 0.06, e: EASE_WHIP, to: P(ZG, -700, 1.0), drift: 0.01},
   {s: T.CLONE - 0.03, d: 0.14, e: EASE_WHIP, to: P(ZG, -690, 1.0), drift: 0},
   {s: T.X10B - 0.03, d: 0.14, e: EASE_WHIP, to: P(ZG, -700, 0.92), drift: 0.02},
 ];
-const camera = creerCamera({x: ZA, y: -716, z: 1.82}, SEGS, DUREE);
+const camera = creerCamera({x: ZA, y: -722, z: 1.674}, SEGS, DUREE);
 
 // ── 4. LES ÉLÉMENTS « MAISON » ──────────────────────────────────────────────
 // Le jeton (le PNG d'origine, détouré)
@@ -85,63 +91,91 @@ const Jeton: React.FC<{t: number; x: number; y: number; taille: number; lum?: nu
   <Symbole t={p.t} x={p.x} y={p.y} taille={p.taille} lum={p.lum ?? 1} tourne={p.tourne} reflets={p.reflets ?? []} image="jeton.png" op={p.op ?? 1} />
 );
 
-// Le coffre-fort à barreaux (porte qui pivote sur la gauche quand « ouvre » va de 0 à 1)
+// Le coffre-fort à barreaux, dessiné comme le rendu d'origine (formes simples, mesurées au pixel) :
+//  cadre noir à contour blanc lumineux, rivets gris, 2 charnières à gauche ; la porte : cadre gris clair,
+//  7 barreaux (reflet clair sur le bord gauche), 2 traverses, un volant à droite.
+//  « ouvre » de 0 à 1 : la porte pivote sur sa gauche (elle se replie contre les charnières).
+const CF = {W: 640, H: 742};
 const Coffre: React.FC<{x: number; y: number; s: number; ouvre: number; children?: React.ReactNode}> = ({x, y, s, ouvre, children}) => {
-  const W = 640, H = 700;
-  const bars = Array.from({length: 7}).map((_, i) => -232 + i * 77.3);
+  const {W, H} = CF;
+  const bars = Array.from({length: 7}).map((_, i) => -216 + i * 72);
+  const pli = Math.max(0.04, 1 - 0.96 * ouvre);
   return (
     <g transform={`translate(${x} ${y}) scale(${s})`}>
-      <rect x={-W / 2} y={-H / 2} width={W} height={H} rx={42} fill="#0A0A0A" stroke="#E8E8E8" strokeWidth={12} filter={fx('glowS')} />
-      <rect x={-W / 2 + 34} y={-H / 2 + 34} width={W - 68} height={H - 68} rx={24} fill="#050505" stroke="#9C9C9C" strokeWidth={5} />
+      <rect x={-W / 2} y={-H / 2} width={W} height={H} rx={33} fill="#0A0A0A" stroke="#F4F4F4" strokeWidth={8} filter={fx('glowS')} />
       {children}
-      {/* les rivets du haut */}
-      {[-200, -100, 0, 100, 200].map((rx) => <circle key={rx} cx={rx} cy={-H / 2 + 17} r={7} fill="#DADADA" />)}
-      {/* les charnières à gauche */}
-      {[-210, 170].map((hy) => <rect key={hy} x={-W / 2 - 16} y={hy} width={24} height={64} rx={6} fill="#BDBDBD" stroke="#050505" strokeWidth={4} />)}
-      {/* la porte à barreaux : pivote sur la charnière gauche */}
-      <g transform={`translate(${-W / 2 + 40} 0) scale(${Math.max(0.04, 1 - 0.96 * ouvre)} 1) translate(${W / 2 - 40} 0)`} opacity={1 - 0.5 * ouvre}>
-        {bars.map((bx, i) => <rect key={i} x={bx - 13} y={-282} width={26} height={564} rx={13} fill="#DADADA" stroke="#050505" strokeWidth={4} />)}
-        {[-150, 150].map((by) => <rect key={by} x={-262} y={by - 12} width={524} height={24} rx={10} fill="#BDBDBD" stroke="#050505" strokeWidth={4} />)}
-        {/* la poignée-volant */}
-        <g transform="translate(250 -40)">
-          <circle r={50} fill="#0A0A0A" stroke="#E8E8E8" strokeWidth={9} />
-          <path d="M-30 -30 L30 30 M30 -30 L-30 30" stroke="#E8E8E8" strokeWidth={8} strokeLinecap="round" />
-          <circle r={10} fill="#E8E8E8" />
+      {/* les rivets du cadre */}
+      {[-298, -148, 0, 148, 298].flatMap((rx) => [-345, 345].map((ry) => <circle key={`r${rx}_${ry}`} cx={rx} cy={ry} r={6} fill="#A8A8A8" />))}
+      {[-170, 5, 180].flatMap((ry) => [-298, 298].map((rx) => <circle key={`c${rx}_${ry}`} cx={rx} cy={ry} r={6} fill="#A8A8A8" />))}
+      {/* la porte : pivote sur la gauche */}
+      <g transform={`translate(-278 0) scale(${pli} 1) translate(278 0)`} opacity={1 - 0.5 * ouvre}>
+        <rect x={-278} y={-326} width={556} height={660} rx={18} fill="none" stroke="#D9D9D9" strokeWidth={13} />
+        {bars.map((bx, i) => (
+          <g key={i}>
+            <rect x={bx - 8} y={-308} width={16} height={625} rx={8} fill="#C4C4C4" />
+            <rect x={bx - 6} y={-304} width={6} height={617} rx={3} fill="#EEEEEE" />
+          </g>
+        ))}
+        {[-184, 194].map((by) => <rect key={by} x={-261} y={by - 8.5} width={522} height={17} rx={8.5} fill="#B4B4B4" />)}
+        <g transform="translate(216 -99)">
+          <circle r={39} fill="#0A0A0A" stroke="#F2F2F2" strokeWidth={6} />
+          <path d="M-39 0 H39 M0 -39 V39" stroke="#F2F2F2" strokeWidth={6} />
+          <circle r={7} fill="#0A0A0A" stroke="#F2F2F2" strokeWidth={4} />
         </g>
       </g>
+      {/* les charnières (par-dessus le cadre et la porte) */}
+      {[[-258, -200], [210, 269]].map(([h0, h1]) => <rect key={h0} x={-305} y={h0} width={36} height={h1 - h0} rx={7} fill="#6E6E6E" stroke="#F2F2F2" strokeWidth={3} />)}
     </g>
   );
 };
 
-// Les chaînes (maillons blancs) + le gros cadenas ; « casse » de 0 à 1 : tout explose et tombe
-const Chaines: React.FC<{x: number; y: number; s: number; casse: number; t: number}> = ({x, y, s, casse, t}) => {
-  if (casse >= 1) return null;
-  const maillon = (cx: number, cy: number, rot: number, k: number) => {
-    const fall = casse * casse;
-    const dx = (rnd(k) - 0.5) * 900 * casse, dy = 1200 * fall + (rnd(k + 3) - 0.5) * 300 * casse;
-    return <ellipse key={k} cx={cx + dx} cy={cy + dy} rx={38} ry={20} transform={`rotate(${rot + 300 * casse * (rnd(k + 7) - 0.5)} ${cx + dx} ${cy + dy})`} fill="none" stroke="#F2F2F2" strokeWidth={9} />;
-  };
-  const links: React.ReactNode[] = [];
-  for (let i = 0; i < 9; i++) {
-    const u = i / 8;
-    links.push(maillon(lerp(-330, 330, u), lerp(-40, 200, u) + 30 * Math.sin(u * Math.PI), lerp(15, 25, u) + (i % 2 ? 70 : 0), i));
-    links.push(maillon(lerp(330, -330, u), lerp(-40, 200, u) + 30 * Math.sin(u * Math.PI), -lerp(15, 25, u) + (i % 2 ? 70 : 0), 40 + i));
-  }
-  const lock = 1 - prog(casse, 0, 0.35);
+// Les chaînes : 4 brins de maillons en V qui tiennent le cadenas (mesurés sur le rendu d'origine).
+// Sur « OFFICIEL » (t0) : le cadenas éclate en morceaux gris, les maillons tombent au fond du coffre (gravité) et sortent du cadre.
+const BRINS: [number, number, number, number][] = [[-345, 82, -88, 170], [345, 82, 88, 170], [-345, 326, -96, 250], [345, 326, 96, 250]];
+const Maillon: React.FC<{x: number; y: number; rot: number; large: boolean}> = ({x, y, rot, large}) => (
+  <ellipse cx={x} cy={y} rx={large ? 24 : 23} ry={large ? 13 : 12} transform={`rotate(${rot} ${x} ${y})`} fill="#050505" stroke="#F2F2F2" strokeWidth={6} />
+);
+const Chaines: React.FC<{x: number; y: number; t: number; t0: number}> = ({x, y, t, t0}) => {
+  const dt = t - t0;
+  if (dt > 1.1) return null;
+  const maillons: React.ReactNode[] = [];
+  BRINS.forEach(([x0, y0, x1, y1], b) => {
+    const L = Math.hypot(x1 - x0, y1 - y0), n = Math.round(L / 41);
+    const ang = (Math.atan2(y1 - y0, x1 - x0) * 180) / Math.PI;
+    for (let i = 0; i <= n; i++) {
+      const u = i / n, k = b * 40 + i;
+      let cx = lerp(x0, x1, u), cy = lerp(y0, y1, u) + 10 * Math.sin(u * Math.PI);
+      let rot = ang + (i % 2 ? 65 : 0);
+      if (dt > 0) {
+        const q = Math.max(0, dt - 0.01 - 0.09 * (1 - u) - 0.03 * rnd(k)); // le bout côté cadenas tombe en premier
+        cx += (rnd(k + 5) - 0.5) * 120 * q - Math.sign(x0) * 40 * q;
+        cy += 4600 * q * q;
+        rot += (rnd(k + 9) - 0.5) * 500 * q;
+      }
+      maillons.push(<Maillon key={k} x={cx} y={cy} rot={rot} large={i % 2 === 0} />);
+    }
+  });
   return (
-    <g transform={`translate(${x} ${y}) scale(${s})`} opacity={1 - prog(casse, 0.6, 0.4)}>
-      {links}
-      {lock > 0.01 ? (
-        <g transform={`translate(0 ${120 + 400 * casse}) scale(${1 + 0.6 * casse}) rotate(${40 * casse})`} opacity={lock}>
-          <path d="M-62 -60 L-62 -120 A62 62 0 0 1 62 -120 L62 -60" fill="none" stroke="#E8E8E8" strokeWidth={22} />
-          <rect x={-110} y={-70} width={220} height={190} rx={34} fill="#3A3A3A" stroke="#050505" strokeWidth={6} />
-          <circle cx={0} cy={10} r={20} fill="#050505" /><rect x={-9} y={20} width={18} height={50} rx={6} fill="#050505" />
+    <g transform={`translate(${x} ${y})`}>
+      {maillons}
+      {dt < 0 ? (
+        <g>
+          {/* le cadenas : anse blanche, corps gris foncé à bord blanc, reflet clair à gauche, serrure */}
+          <path d="M-57 161 V117 A57 57 0 0 1 57 117 V161" fill="none" stroke="#F2F2F2" strokeWidth={18} />
+          <rect x={-90} y={161} width={180} height={147} rx={15} fill="#48484C" stroke="#F4F4F4" strokeWidth={6} filter={fx('glowS')} />
+          <rect x={-73} y={173} width={25} height={123} rx={10} fill="#65656D" />
+          <circle cx={0} cy={221} r={17} fill="#050505" />
+          <rect x={-7} y={221} width={14} height={42} rx={5} fill="#050505" />
         </g>
-      ) : null}
-      {/* les éclats du cadenas */}
-      {casse > 0 ? Array.from({length: 10}).map((_, k) => (
-        <rect key={'e' + k} x={(rnd(k + 20) - 0.5) * 700 * casse} y={120 - 300 * casse + 900 * casse * casse * rnd(k + 30)} width={34} height={28} rx={4} fill="#9C9C9C" opacity={1 - casse} transform={`rotate(${400 * rnd(k + 40) * casse})`} />
-      )) : null}
+      ) : (
+        // les éclats du cadenas : petits carrés gris qui s'envolent en tournant puis s'effacent
+        Array.from({length: 10}).map((_, k) => {
+          const a = (k / 10) * Math.PI * 2 + rnd(k + 60) * 0.6;
+          const d = (190 + 160 * rnd(k + 61)) * eOut(prog(dt, 0, 0.7));
+          const ex = Math.cos(a) * d, ey = 235 + Math.sin(a) * d * 0.8 - 90 * eOut(prog(dt, 0, 0.5)) + 260 * dt * dt;
+          return <rect key={'e' + k} x={ex - 17} y={ey - 15} width={34} height={30} rx={6} fill="#8E8E94" stroke="#D2D2D6" strokeWidth={2.5} opacity={0.9 * (1 - prog(dt, 0.35, 0.45))} transform={`rotate(${(rnd(k + 62) - 0.5) * 420 * dt + 25 * k} ${ex} ${ey})`} />;
+        })
+      )}
     </g>
   );
 };
@@ -232,12 +266,14 @@ const JetonTourne: React.FC<{t: number; x: number; y: number; taille: number; vi
   const ep = R * 0.11; // l'épaisseur de la pièce
   return (
     <g opacity={op}>
+      <defs><filter id={`jaunir29${FID29()}`}><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 0.86  0 0 0 0 0  0 0 0 1 0" /></filter></defs>
       <circle cx={x} cy={y} r={R * 1.9} fill={`url(#halo${FID29()})`} opacity={Math.min(1.4, lum)} />
       {sx < 0.35 ? <rect x={x - ep / 2 - R * sx * 0.2} y={y - R * 0.97} width={ep + R * sx * 0.4} height={R * 1.94} rx={ep / 2} fill="#FFD23F" stroke="#FFF1B8" strokeWidth={2} filter={fx('glowS')} /> : null}
       {sx > 0.04 ? (
         <g transform={`translate(${x} ${y}) scale(${sx} 1)`}>
           <image href={staticFile('jeton.png')} x={-R} y={-R} width={2 * R} height={2 * R} preserveAspectRatio="xMidYMid meet" />
-          {lum > 1.01 ? <circle r={R * 0.95} fill={lum > 1.5 ? '#FFE14D' : '#FFF4D6'} opacity={Math.min(0.62, (lum - 1) * 0.55)} style={{mixBlendMode: 'screen'}} /> : null}
+          {/* l'éclat : le même jeton, teinté jaune vif, posé en « écran » par-dessus (seulement sur le jeton, jamais autour) */}
+          {lum > 1.01 ? <image href={staticFile('jeton.png')} x={-R} y={-R} width={2 * R} height={2 * R} preserveAspectRatio="xMidYMid meet" filter={`url(#jaunir29${FID29()})`} opacity={Math.min(0.62, (lum - 1) * 0.55)} style={{mixBlendMode: 'screen'}} /> : null}
         </g>
       ) : null}
       {etoile ? <path d={`M${x} ${y - R * 0.9} L${x + R * 0.08} ${y - R * 0.08} L${x + R * 0.9} ${y} L${x + R * 0.08} ${y + R * 0.08} L${x} ${y + R * 0.9} L${x - R * 0.08} ${y + R * 0.08} L${x - R * 0.9} ${y} L${x - R * 0.08} ${y - R * 0.08} Z`} fill="#FFFDF2" opacity={0.55 + 0.35 * Math.sin(t * 7 + phase)} transform={`rotate(${15 * Math.sin(t + phase)} ${x} ${y})`} style={{mixBlendMode: 'screen'}} /> : null}
@@ -245,26 +281,91 @@ const JetonTourne: React.FC<{t: number; x: number; y: number; taille: number; vi
   );
 };
 
-// La jauge des chances (comme le rendu d'origine) : un tube en verre blanc, un bulbe en bas, le liquide doré qui monte
-const JaugeChances: React.FC<{x: number; y: number; s: number; v: number; t: number; hot: number}> = ({x, y, s, v, t, hot}) => {
-  if (s <= 0.01) return null;
-  const H = 640, W = 118, top = -H / 2 - 40, bas = H / 2 - 40; // le tube va de top à bas ; le bulbe est centré sur bas + 60
-  const niveau = lerp(bas + 60, top + 20, v);
+// La jauge des chances : un dessin simple et net, mesuré au pixel sur le rendu d'origine.
+//  · un tube-capsule : contour crème épais (blanc après « JAMAIS »), liseré noir, liquide en dégradé (blanc à la surface)
+//  · un bouchon gris posé au-dessus : il saute sur « JAMAIS » et s'envole en tournant
+//  · 9 graduations à droite (longues / courtes), ×10 en haut, ×5 au milieu, ×1 en bas, et « CHANCES » dessous
+const TUBE = {W: 216, H: 826, BORD: 12, JEU: 8};
+const LIQ_AVANT: [number, string][] = [[0, '#FEFAF0'], [0.23, '#FFF5B2'], [0.39, '#FFEF62'], [0.47, '#FFE946'], [0.75, '#FCD928'], [1, '#F5C80F']]; // or chaud
+const LIQ_APRES: [number, string][] = [[0, '#FFFFFF'], [0.14, '#FFFFFF'], [0.27, '#FEFEBF'], [0.41, '#FEFF61'], [0.6, '#FCFD40'], [0.82, '#FFFB1E'], [1, '#FFF014']]; // citron lumineux
+const GOULOT = -TUBE.H / 2; // le haut du tube (par rapport à son centre)
+const JaugeChances: React.FC<{x: number; y: number; v: number; t: number; hot: number; vol: {dx: number; dy: number; rot: number}}> = ({x, y, v, t, hot, vol}) => {
+  const {W, H, BORD, JEU} = TUBE;
+  const iw = W - 2 * (BORD + JEU), ih = H - 2 * (BORD + JEU); // l'intérieur (là où coule le liquide)
+  const fond = ih / 2; // le bas de l'intérieur
+  const surface = fond - ih * v;
+  const id = `jauge29${FID29()}`;
+  const contour = mixHex('#F6ECC9', '#FFFFFF', hot);
+  const grad = (nom: string, stops: [number, string][]) => (
+    <linearGradient id={id + nom} x1="0" y1="0" x2="0" y2="1">{stops.map(([o, c], i) => <stop key={i} offset={o} stopColor={c} />)}</linearGradient>
+  );
+  const pas = (H - 2 * 86) / 8; // 9 graduations, de ×10 (en haut) à ×1 (en bas)
   return (
-    <g transform={`translate(${x} ${y}) scale(${s})`}>
-      <defs><clipPath id="tubeCh"><rect x={-W / 2 + 12} y={top + 12} width={W - 24} height={H} rx={(W - 24) / 2} /><circle cx={0} cy={bas + 60} r={80} /></clipPath></defs>
-      <g clipPath="url(#tubeCh)">
-        <rect x={-W} y={niveau} width={2 * W} height={H + 200} fill="#FFE14D" filter={fx('glowS')} />
-        {Array.from({length: 6}).map((_, i) => <circle key={i} cx={(rnd(i) - 0.5) * 50} cy={bas + 40 - ((t * 120 + rnd(i + 9) * 600) % (bas + 40 - niveau + 1))} r={6 + 6 * rnd(i + 3)} fill="#FFF7C2" opacity={0.7} />)}
+    <g transform={`translate(${x} ${y})`}>
+      <defs>
+        {grad('a', LIQ_AVANT)}
+        {grad('b', LIQ_APRES)}
+        <clipPath id={id + 'c'}><rect x={-iw / 2} y={-ih / 2} width={iw} height={ih} rx={iw / 2} /></clipPath>
+      </defs>
+      {/* le bouchon (il s'envole sur « JAMAIS ») */}
+      <g transform={`translate(${-3 + vol.dx} ${GOULOT - 40 + vol.dy}) rotate(${vol.rot})`}>
+        <rect x={-78} y={-27} width={156} height={54} rx={12} fill="#434343" stroke="#F7F7F7" strokeWidth={6} />
       </g>
-      <rect x={-W / 2} y={top} width={W} height={H + 24} rx={W / 2} fill="none" stroke="#F2F2F2" strokeWidth={10} filter={fx('glowS')} />
-      <circle cx={0} cy={bas + 60} r={92} fill="none" stroke="#F2F2F2" strokeWidth={10} />
-      {[0, 0.25, 0.5, 0.75, 1].map((k, i) => <path key={i} d={`M${W / 2 + 18} ${lerp(bas, top + 30, k)} h${i % 2 ? 22 : 36}`} stroke="#F2F2F2" strokeWidth={5} />)}
-      <Lab x={W / 2 + 92} y={top + 42} t="×10" size={34} w={800} fill="#F2F2F2" />
-      <Lab x={W / 2 + 80} y={lerp(bas, top + 30, 0.5) + 12} t="×5" size={34} w={800} fill="#F2F2F2" />
-      <Lab x={W / 2 + 80} y={bas + 12} t="×1" size={34} w={800} fill="#F2F2F2" />
-      <Lab x={0} y={bas + 230} t="CHANCES" size={46} w={800} fill="#F2F2F2" />
-      {hot > 0.01 ? <circle cx={0} cy={top} r={120} fill={C.goldHi} opacity={0.35 * hot} filter={fx('glowS')} /> : null}
+      {/* le tube : intérieur sombre, puis le liquide, puis le contour qui brille */}
+      <rect x={-W / 2 + BORD} y={-H / 2 + BORD} width={W - 2 * BORD} height={H - 2 * BORD} rx={W / 2 - BORD} fill="#0D0D0D" />
+      {v > 0.002 ? (
+        <g clipPath={`url(#${id}c)`}>
+          <rect x={-iw / 2} y={surface} width={iw} height={fond - surface + 2} fill={`url(#${id}a)`} />
+          {hot > 0.01 ? <rect x={-iw / 2} y={surface} width={iw} height={fond - surface + 2} fill={`url(#${id}b)`} opacity={hot} /> : null}
+          {Array.from({length: 8}).map((_, i) => {
+            const r = 6 + 6 * rnd(i * 3 + 1);
+            const by = fond - r - ((t * (45 + 50 * rnd(i * 3 + 2)) + rnd(i * 3 + 7) * ih) % ih);
+            if (by < surface + r + 4) return null;
+            return <circle key={i} cx={(rnd(i * 3 + 5) - 0.5) * (iw - 40)} cy={by} r={r} fill="#FFFBEA" opacity={0.62} />;
+          })}
+        </g>
+      ) : null}
+      <rect x={-W / 2 + BORD / 2} y={-H / 2 + BORD / 2} width={W - BORD} height={H - BORD} rx={(W - BORD) / 2} fill="none" stroke={contour} strokeWidth={BORD} filter={fx('glowS')} />
+      {/* les graduations */}
+      {Array.from({length: 9}).map((_, i) => <path key={i} d={`M${W / 2 + 1} ${-H / 2 + 86 + i * pas} h${i % 2 ? 27 : 48}`} stroke="#F2F2F2" strokeWidth={5.5} />)}
+      {[['×10', 0], ['×5', 4], ['×1', 8]].map(([txt, i]) => (
+        <text key={txt as string} x={W / 2 + 71} y={-H / 2 + 86 + (i as number) * pas + 14} fontFamily="SG" fontWeight={500} fontSize={40} fill={mixHex('#E4E4E4', '#FFFFFF', hot)}>{txt}</text>
+      ))}
+      <text x={0} y={H / 2 + 74} textAnchor="middle" fontFamily="SG" fontWeight={700} fontSize={56} letterSpacing={3.5} fill="#F3EBCB">CHANCES</text>
+    </g>
+  );
+};
+
+// Les petites flèches grises qui montent de chaque côté de la jauge pendant le boost (elles défilent vite, en boucle)
+const FlechesBoost: React.FC<{x: number; y: number; t: number; t0: number; op: number}> = ({x, y, t, t0, op}) => {
+  if (op <= 0.01) return null;
+  const ESP = 247, VIT = 1030, BAS = 400, HAUT = -210; // espacement, vitesse (px/s), apparition en bas, disparition en haut
+  const phase = (t - t0) * VIT;
+  const fl: React.ReactNode[] = [];
+  for (let k = 0; k < 3; k++) {
+    const yy = BAS - ((phase + k * ESP) % (3 * ESP));
+    const o = op * prog(BAS - yy, 0, 50) * prog(yy - HAUT, 0, 120) * lerp(0.55, 1, prog(yy - HAUT, 0, BAS - HAUT));
+    if (o <= 0.01) continue;
+    for (const sx of [-1, 1]) {
+      fl.push(<path key={`${k}${sx}`} d={`M${x + sx * 268} ${y + yy - 25} L${x + sx * 268 + 29} ${y + yy + 25} L${x + sx * 268 - 29} ${y + yy + 25} Z`} fill="#B9B497" stroke="#B9B497" strokeWidth={4} strokeLinejoin="round" opacity={o} />);
+    }
+  }
+  return <g>{fl}</g>;
+};
+
+// Les faisceaux qui jaillissent du goulot quand le bouchon saute (traits épais gris clair, bouts arrondis, lueur douce)
+const FAISCEAUX: [number, number, number][] = [[-40, 300, 10], [-27, 620, 12], [-16, 820, 13], [-7, 600, 11], [1, 880, 14], [9, 700, 12], [19, 840, 13], [29, 560, 11], [39, 320, 10]];
+const Faisceaux: React.FC<{x: number; y: number; t: number; t0: number}> = ({x, y, t, t0}) => {
+  const p = prog(t, t0, 0.5);
+  if (p <= 0) return null;
+  const e = eOut(p);
+  return (
+    <g filter={fx('glowS')}>
+      {FAISCEAUX.map(([a, L, w], i) => {
+        const ar = ((a + 1.5 * Math.sin(t * 1.3 + i)) * Math.PI) / 180;
+        const r0 = 25, r1 = r0 + (L - r0) * eOut(prog(p, 0.04 * (i % 3), 1 - 0.08));
+        return <line key={i} x1={x + Math.sin(ar) * r0} y1={y - Math.cos(ar) * r0} x2={x + Math.sin(ar) * r1} y2={y - Math.cos(ar) * r1} stroke="#DCDAD2" strokeWidth={w * 0.8} strokeLinecap="round" opacity={(0.42 + 0.14 * Math.sin(t * 5 + i * 1.7)) * Math.min(1, e * 3)} />;
+      })}
     </g>
   );
 };
@@ -306,21 +407,43 @@ const Projecteur: React.FC<{x: number; y: number; op: number}> = ({x, y, op}) =>
 
 // ── 5. LES SCÈNES ───────────────────────────────────────────────────────────
 // HOOK : le jeton enfermé (chaînes + cadenas) ; « OFFICIEL » : le cadenas explose ; la carte officielle ; « TOUT » : la porte s'ouvre, le jeton fonce
+// une courbe par points (temps, valeur), interpolée en ligne droite : pour recopier une mesure faite sur le rendu d'origine
+const courbe = (t: number, pts: [number, number][]) => {
+  if (t <= pts[0][0]) return pts[0][1];
+  for (let i = 1; i < pts.length; i++) if (t <= pts[i][0]) return lerp(pts[i - 1][1], pts[i][1], (t - pts[i - 1][0]) / (pts[i][0] - pts[i - 1][0]));
+  return pts[pts.length - 1][1];
+};
+// le jeton du coffre (mesuré image par image sur le rendu d'origine) :
+//  il tourne sur lui-même en continu, lentement (de tranche à 0,62 s, 1,93 s, 3,24 s, 4,55 s, 5,86 s : 2,4 rad/s),
+//  et sur « TOUT » il fonce vers nous jusqu'à remplir l'écran
+const ANG_JETON = (t: number) => 2.4 * (t + 0.034);
+const TAILLE_JETON: [number, number][] = [[5.85, 0.62], [5.95, 0.85], [6.12, 0.76], [6.3, 0.99], [6.5, 1.79], [6.7, 3.2], [7.0, 5.0]];
+const VOILE_OFFICIEL = (t: number) => 0.42 * (t < 0.77 ? (1 - Math.cos(Math.PI * prog(t, 0.6, 0.17))) / 2 : Math.exp(-Math.pow((t - 0.77) / 0.085, 2)));
 const SceneCoffre: React.FC<{t: number}> = ({t}) => {
   if (t > T.DEFILE + 0.35) return null;
-  const casse = prog(t, T.OFFICIEL - 0.02, 0.9);
-  const ouvre = eOut(prog(t, T.TOUT, 0.35));
-  const fonce = eInOut(prog(t, T.TOUT + 0.05, 0.7));
+  const ouvre = eInOut(prog(t, T.TOUT + 0.03, 0.2)); // la porte s'ouvre en 0,2 s (mesuré)
   const carte = pop(t, T.CARTE, 0.4) * (1 - prog(t, T.RETOUR + 0.05, 0.25));
+  const devant = t > T.TOUT + 0.2; // une fois la porte ouverte, le jeton passe devant le coffre
+  const tj = courbe(t, TAILLE_JETON);
+  const jeton = (
+    <JetonTourne t={t} x={devant ? ZA : 0} y={devant ? VY - 50 : -50} taille={courbe(t, TAILLE_JETON)} ang={ANG_JETON(t)}
+      lum={1.7 + bosse(t, T.OFFICIEL, 0.3, 0.25) + 0.3 * prog(t, 6.3, 0.4) + bosse(t, T.JETON, 0.15, 0.2)} etoile={false} />
+  );
+  const voile = VOILE_OFFICIEL(t);
   return (
     <g>
-      <CarteOfficielle x={ZA} y={-1356} s={carte} />
+      <CarteOfficielle x={ZA} y={-1337} s={carte} />
       {t > T.CONFIRME - 0.03 && carte > 0.01 ? <Stamp x={ZA + 400} y={-1620} txt="CONFIRMÉ ✓" s={(1 + 2 * (1 - eOut(prog(t, T.CONFIRME - 0.03, 0.16)))) * carte} col="#57E389" rot={-8} size={56} fillBg /> : null}
       <Calendrier5 x={ZA - 470} y={-1060} s={1.15 * pop(t, T.DECEMBRE, 0.35) * carte} />
       <Coffre x={ZA} y={VY} s={1} ouvre={ouvre}>
-        <Jeton t={t} x={0} y={-20} taille={0.62 + 0.95 * fonce} lum={1 + 0.12 * fonce + bosse(t, T.OFFICIEL, 0.3, 0.25) + bosse(t, T.JETON, 0.15, 0.2)} reflets={[[0.4, 0.6], [T.TOUT, 0.5]]} />
+        {/* la lueur chaude autour du jeton (plus large et plus forte que son halo) */}
+        <circle cx={0} cy={-50} r={200 * tj * 2.3} fill={`url(#halo${FID29()})`} opacity={0.85} />
+        {devant ? null : jeton}
       </Coffre>
-      <Chaines x={ZA} y={VY} s={1} casse={casse} t={t} />
+      <Chaines x={ZA} y={VY} t={t} t0={T.CASSE} />
+      {devant ? jeton : null}
+      {/* le voile blanc qui monte juste avant « OFFICIEL » puis retombe d'un coup (mesuré sur le rendu d'origine) */}
+      {voile > 0.005 ? <rect x={ZA - 3000} y={-4000} width={6000} height={7000} fill="#FFFFFF" opacity={voile} /> : null}
     </g>
   );
 };
@@ -358,16 +481,27 @@ const SceneDefile: React.FC<{t: number}> = ({t}) => {
   );
 };
 
-// « Les chances sont boostées comme JAMAIS » : la jauge CHANCES monte au max, « BOOST MAX », pièces qui volent
+// « Les chances sont boostées comme JAMAIS » : la jauge CHANCES (déjà au tiers) se remplit d'un coup sur « boostées »,
+// les flèches grises défilent ; « JAMAIS » : le bouchon saute, des faisceaux jaillissent du goulot, « BOOST MAX », pluie de pièces
+const JY = -616; // le centre du tube
 const SceneChances: React.FC<{t: number}> = ({t}) => {
   if (t < T.CHANCES - 0.3 || t > T.VOITURES + 0.45) return null;
-  const v = lerp(0.12, 1, eOut(prog(t, T.CHANCES + 0.35, T.JAMAIS - T.CHANCES - 0.35)));
+  const v = 0.3 + 0.095 * eOut(prog(t, T.CHANCES + 0.25, 0.3)) + 0.605 * eInOut(prog(t, T.BOOST + 0.04, 0.36)); // mesuré sur le rendu d'origine
+  const dt = Math.max(0, t - T.JAMAIS);
+  const vol = {
+    dx: 145 * eInOut(prog(dt, 0.1, 0.55)),
+    dy: -185 * eOut(prog(dt, 0, 0.13)) - 600 * Math.max(0, dt - 0.25),
+    rot: 72 * eOut(prog(dt, 0, 0.13)) + 340 * Math.max(0, dt - 0.13),
+  };
+  const goulot = JY + GOULOT;
   return (
     <g>
-      <Rayons x={ZD} y={-960} r={1200} op={prog(t, T.JAMAIS - 0.05, 0.2)} t={t} n={18} halo={0.45} />
-      <JaugeChances x={ZD} y={-600} s={pop(t, T.CHANCES + 0.1, 0.35)} v={v} t={t} hot={prog(t, T.JAMAIS, 0.2)} />
-      <CoinRain t={t} t0={T.JAMAIS - 0.05} x={ZD} y0={-1400} y1={-150} w={1000} n={30} />
-      {t > T.JAMAIS - 0.03 ? <Stamp x={ZD} y={-1060} txt="BOOST MAX 🚀" s={1 + 2 * (1 - eOut(prog(t, T.JAMAIS - 0.03, 0.16)))} col="#F2F2F2" rot={-8} size={54} fillBg /> : null}
+      <Rayons x={ZD} y={goulot} r={1200} op={prog(t, T.JAMAIS - 0.05, 0.2)} t={t} n={18} halo={0.45} />
+      <FlechesBoost x={ZD} y={JY} t={t} t0={T.BOOST} op={prog(t, T.BOOST, 0.08)} />
+      <Faisceaux x={ZD} y={goulot} t={t} t0={T.JAMAIS + 0.06} />
+      <JaugeChances x={ZD} y={JY} v={v} t={t} hot={prog(t, T.JAMAIS, 0.15)} vol={vol} />
+      <CoinRain t={t} t0={T.JAMAIS - 0.05} x={ZD} y0={-1750} y1={100} w={1000} n={30} />
+      {t > T.JAMAIS + 0.015 ? <Stamp x={ZD} y={-1123} txt="BOOST MAX 🚀" s={2 - eInOut(prog(t, T.JAMAIS + 0.02, 0.11))} col={mixHex('#F3EBCF', '#EDEDED', prog(t, T.JAMAIS + 0.05, 0.08))} rot={-5} size={60} fillBg /> : null}
     </g>
   );
 };
@@ -415,7 +549,7 @@ const SceneProjecteur: React.FC<{t: number}> = ({t}) => {
   const angC = (i: number) => (i / 10) * Math.PI * 2 + 0.5 * (t - T.CLONE) - Math.PI / 2;
   return (
     <g>
-      <Projecteur x={ZG} y={-640} op={prog(t, T.SURTOUT + 0.1, 0.25) * (1 - 0.8 * cercle)} />
+      <Projecteur x={ZG} y={-640} op={prog(t, T.FOUET_S, 0.04) * (1 - 0.8 * cercle)} />
       <Rayons x={ZG} y={-660} r={1300} op={0.95 * cercle} t={t} halo={1.2} />
       {/* le grand cercle très fin autour */}
       {cercle > 0.01 ? <circle cx={ZG} cy={-660} r={1050} fill="none" stroke="#F2F2F2" strokeWidth={3} opacity={0.35 * cercle * (1 - boum)} /> : null}
@@ -451,11 +585,12 @@ const Scene = (t: number, _cam: CamState) => (
     <SceneVoitures t={t} />
     <SceneSkins t={t} />
     <SceneProjecteur t={t} />
-    <Ring t={t} t0={T.OFFICIEL} x={ZA} y={VY} r0={120} r1={1300} d={1.0} color={C.goldHi} w={12} />
-    <Burst t={t} t0={T.OFFICIEL} x={ZA} y={VY + 120} r={320} n={22} color={C.goldHi} />
+    <Ring t={t} t0={T.CASSE} x={ZA} y={VY + 200} r0={90} r1={1000} d={0.9} color="#F2F2F2" w={6} />
+    <Burst t={t} t0={T.CASSE} x={ZA} y={VY + 210} r={240} n={18} color="#F3EBCB" />
     <Ring t={t} t0={T.CONFIRME} x={ZA + 400} y={-1620} r0={60} r1={600} color="#57E389" w={7} />
-    <Ring t={t} t0={T.TOUT} x={ZA} y={VY} r0={150} r1={1400} d={1.0} color={C.goldHi} w={12} />
-    <Ring t={t} t0={T.JAMAIS} x={ZD} y={-1080} r0={100} r1={1000} color={C.goldHi} w={9} />
+    <Ring t={t} t0={T.TOUT} x={ZA} y={VY} r0={150} r1={1400} d={1.0} color="#F2F2F2" w={8} />
+    <Ring t={t} t0={T.JAMAIS} x={ZD} y={-1029} r0={130} r1={1100} d={0.9} color="#F2F2F2" w={7} />
+    <Burst t={t} t0={T.JAMAIS} x={ZD} y={-1029} r={230} n={18} color="#F3EBCB" />
     <Ring t={t} t0={T.X10A} x={ZE} y={-760} r0={120} r1={1100} color={C.goldHi} w={10} />
     <Burst t={t} t0={T.X10A} x={ZE} y={-760} r={300} n={20} color={C.goldHi} />
     {[T.MIKU, T.TETO, T.ASAP].map((t0, i) => <Ring key={i} t={t} t0={t0 + 0.1} x={ZF + SKINS[i][0]} y={-520} r0={60} r1={420} color={C.goldHi} w={6} />)}
@@ -469,15 +604,14 @@ const Scene = (t: number, _cam: CamState) => (
 
 // ── 6. LES IMPACTS ──────────────────────────────────────────────────────────
 const FLASHS: Flash[] = [
-  {t0: T.OFFICIEL, x: ZA, y: VY, force: 0.5},
+  {t0: T.CASSE, x: ZA, y: VY + 200, force: 0.3},
   {t0: T.TOUT, x: ZA, y: VY, force: 0.35, rayon: 1100},
-  {t0: T.JAMAIS, x: ZD, y: -900, force: 0.4},
+  {t0: T.JAMAIS, x: ZD, y: -1029, force: 0.4},
   {t0: T.X10A, x: ZE, y: -760, force: 0.45},
   {t0: T.X20, x: ZF, y: -700, force: 0.45},
   {t0: T.X10B, x: ZG, y: -640, force: 0.55, rayon: 1100},
 ];
 const VOILES: Voile[] = [
-  {t0: T.OFFICIEL, couleur: 'or', force: 0.2},
   {t0: T.TOUT, couleur: 'or', force: 0.2},
   {t0: T.X10B, couleur: 'or', force: 0.4},
 ];

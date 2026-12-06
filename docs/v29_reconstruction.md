@@ -13,8 +13,9 @@
 
 **Sous-titres**
 - Ils viennent de la voix transcrite (Whisper) sur le son du rendu d'origine.
-- La transcription sur le son mixé place les mots environ 0,33 s trop tôt. On a vérifié que le son et l'image de `r7.mov` sont parfaitement synchrones : les chocs sonores tombent sur les chocs visuels.
-- Tous les mots sont donc décalés de +0,33 s, sauf le premier mot (`corrections.txt`).
+- Puis chaque mot a été recalé sur le rendu d'origine : on mesure, image par image, l'instant où le mot apparaît à l'écran dans `r7.mov`, et on reporte cet instant dans `corrections.txt` (un temps par mot).
+  - Avant ce calage, les mots arrivaient en moyenne 0,13 s trop tard.
+  - Les mots criés (OFFICIEL, TOUT, JAMAIS, ×20) ont été vérifiés à l'œil sur des bandes d'images côte à côte.
 
 **Grands mouvements** (fouets, slams, explosions)
 - Ils sont relevés image par image sur le rendu d'origine (pics de mouvement), puis recoupés avec les chocs sonores du mix (même instant à ±0,07 s).
@@ -22,27 +23,36 @@
 
 | Moment | Instant |
 |---|---|
-| OFFICIEL | 0,8 s |
-| Carte officielle | 1,2 s |
+| Le cadenas éclate (voile blanc qui monte de 0,6 s à 0,77 s) | 0,745 s |
+| OFFICIEL (petit coup de zoom 1,76 → 1,867) | 0,8 s |
 | Dézoom | 1,55 s |
+| La carte officielle apparaît | 1,65 s |
 | Tampon CONFIRMÉ | 2,38 s |
 | Calendrier | 3,4 s |
 | Retour sur le coffre | 4,95 s |
-| TOUT (la porte s'ouvre) | 5,85 s |
-| Défilé de coffres | 6,85 s |
+| TOUT (la porte s'ouvre en 0,2 s, le jeton fonce) | 5,85 s |
+| Défilé de coffres (fouet à 6,9 s) | 6,85 s |
 | Bulle de rêve | 8,6 s |
-| Jauge CHANCES | 10,7 s |
-| JAMAIS | 11,92 s |
-| Voitures | 12,55 s |
+| Jauge CHANCES (fouet) | 10,58 s |
+| Boost : la jauge se remplit, flèches grises | 11,36 s |
+| JAMAIS (bouchon qui saute, faisceaux) | 11,92 s |
+| Dézoom de la jauge | 12,35 s |
+| Voitures (fouet) | 12,65 s |
 | ×10 | 13,72 s |
-| Skins | 14,5 s |
+| Skins (fouet à 14,55 s) | 14,5 s |
 | Miku | 15,45 s |
 | Teto | 15,95 s |
 | A$AP Rocky | 16,5 s |
 | ×20 | 17,42 s |
-| Mais surtout | 17,95 s |
+| Mais surtout (fouet éclair à 18,085 s) | 17,95 s |
 | 10 clones | 20,45 s |
 | Les clones explosent | 21,42 s |
+
+**Le jeton du coffre** tourne sur lui-même en continu, lentement (2,4 rad/s : de tranche à 0,62 s, 1,93 s, 3,24 s, 4,55 s, 5,86 s), comme dans l'original.
+
+**Dessins refaits au pixel sur l'original** (formes simples et nettes) :
+- le coffre (640 × 742), ses chaînes en V et le cadenas ;
+- la jauge CHANCES : tube-capsule, bouchon gris qui saute sur « JAMAIS », graduations ×1 / ×5 / ×10, flèches grises qui montent.
 
 ## Écarts connus (à combler)
 
