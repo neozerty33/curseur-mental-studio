@@ -9,6 +9,6 @@ mkdir -p sauvegardes
 NOM="sauvegardes/$(date +%Y-%m-%d_%H%M)_${SLUG:-etape}.tgz"
 tar --exclude=./node_modules --exclude=./sauvegardes --exclude=./out --exclude=./.git --exclude=./public/ecoute \
     --exclude='./medias/*/*.wav' --exclude='./medias/*/*.mp3' --exclude='./medias/*/*.mp4' --exclude='./medias/*/*.mov' \
-    --exclude='./medias/*/f*' --exclude='./medias/*/rendu*' --exclude='./medias/*/*.jpg' --exclude='./medias/*/*.jpeg' --exclude='./docs/*.pdf' \
+    --exclude='./medias/*/f*' --exclude='./medias/*/rendu*' --exclude='./medias/*/*.jpg' --exclude='./medias/*/*.jpeg' --exclude='./medias/*/*courbe*.png' --exclude='./medias/*/apercu' --exclude='./docs/*.pdf' \
     -czf "$NOM" .
 echo "$NOM $(du -h "$NOM" | cut -f1)"
