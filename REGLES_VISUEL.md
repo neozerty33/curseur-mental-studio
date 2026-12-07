@@ -129,3 +129,17 @@ Outil : `adoucir()` dans `src/components/cles.ts`, appliqué à la liste des cl�
   - roulis ≈ 0 ;
   - vitesse latérale moyenne ≤ 2 px par image (v3 : 7,7 ; v4 : 1,4) ;
   - aucun plan de moins de 0,3 s.
+
+## Couverture (image de couverture TikTok) — nouvelle DA
+
+Demandé par Fabian le 07/12/2026 : « je change de DA : avant je mettais le fond noir avec le jeton, là il me faut autre chose ».
+Modèle : `src/components/couverture.tsx`. Exemple : `src/videos/reveille-toi/Couverture.tsx` (compositions `couverture-reveille-toi-a` et `-b`).
+Rendu en PNG 1080 × 1920 : `IDS=<id> OUT=<dossier> node scripts/couverture.mjs`.
+
+- **Fond** : noir et poussières en profondeur, qui s'allument en or champagne près de la lumière. Un léger vignettage sur les bords.
+- **Lumière** : la recette 10K€, centrée sur le visuel (halo radial doux, rayons fins, anneaux fins, quelques particules).
+- **En haut** : « > CURSEUR MENTAL » (police du terminal, chevron doré) et une étiquette à droite (ex. « 24 JOURS »).
+- **Le titre** : le mot du hook, en Anton très gros (≈ 170 px), en dégradé or premium, avec un liseré clair d'1 px et une ombre douce.
+- **Au centre** : LE visuel gravé de la vidéo (pour « Réveille-toi » : le 24 en engrenages qui brise l'écran, ou lui en or sur son piédestal).
+- **En bas** : une ligne de sous-titre en Anton crème (≈ 110 px).
+- **Grille du profil** : tout ce qui compte reste dans la zone 3:4 du centre (y de 240 à 1680), car la grille recadre l'image.

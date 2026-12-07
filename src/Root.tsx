@@ -11,6 +11,7 @@ import {Catalogue, DUREE_CATALOGUE} from './videos/catalogue/Catalogue';
 import {DUREE as DUREE_V29, Video29} from './videos/v29/Video';
 import {DUREE as DUREE_VIDEO_SCANDALE, Video_Scandale} from './videos/scandale/Video';
 import {DUREE as DUREE_VIDEO_REVEILLETOI, Video_ReveilleToi} from './videos/reveille-toi/Video';
+import {Couverture_ReveilleToi_A, Couverture_ReveilleToi_B} from './videos/reveille-toi/Couverture';
 // ↑ IMPORTS (npm run nouvelle ajoute ici)
 
 export const Racine: React.FC = () => (
@@ -20,6 +21,8 @@ export const Racine: React.FC = () => (
     <Composition id="v29" component={Video29} durationInFrames={Math.round(DUREE_V29 * FPS)} fps={FPS} width={LARGEUR} height={HAUTEUR} />
     <Composition id="scandale" component={Video_Scandale} durationInFrames={Math.round(DUREE_VIDEO_SCANDALE * FPS)} fps={FPS} width={LARGEUR} height={HAUTEUR} />
     <Composition id="reveille-toi" component={Video_ReveilleToi} durationInFrames={Math.round(DUREE_VIDEO_REVEILLETOI * FPS)} fps={FPS} width={LARGEUR} height={HAUTEUR} />
+    <Composition id="couverture-reveille-toi-a" component={Couverture_ReveilleToi_A} durationInFrames={1} fps={FPS} width={LARGEUR} height={HAUTEUR} />
+    <Composition id="couverture-reveille-toi-b" component={Couverture_ReveilleToi_B} durationInFrames={1} fps={FPS} width={LARGEUR} height={HAUTEUR} />
     {/* ↑ VIDÉOS (npm run nouvelle ajoute ici) */}
   </>
 );

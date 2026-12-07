@@ -408,3 +408,6 @@ Brief complet de Fabian (voix ElevenLabs, script, DA, 10 scènes, son, 8 consign
     - Corrections : aucun roulis ; fouets latéraux remplacés par des coupes franches sur le mot ; coups de zoom doux ; plans fixes au lieu des travellings rapides (course sur l'éphéméride, sauts, 3 cadres, 3 portes, jour 24) ; zoom en échelle logarithmique ; 9 secousses légères ; aucun plan de moins de 0,3 s.
     - Résultat : vitesse latérale moyenne 1,4 px par image, roulis ±0,2°.
   - « remets les sous-titres comme ils étaient avant » : retour aux sous-titres du moteur du kit. Le style premium est écarté ; Anton reste pour les textes de la scène.
+- **Couverture (07/12/2026)** : nouvelle DA à la place du « fond noir + jeton » (modèle `src/components/couverture.tsx`, règles dans `REGLES_VISUEL.md`).
+  - Deux propositions : A « le 24 en engrenages qui brise l'écran » et B « lui en or sur son piédestal, TA MEILLEURE VERSION ».
+  - Fichiers : `medias/reveille-toi/couverture/*.png`.
