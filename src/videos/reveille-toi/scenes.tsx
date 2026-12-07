@@ -16,7 +16,7 @@ import {clamp, EASE_MOVE, EASE_WHIP, eInOut, eOut, lerp, pop, prog, rnd, win} fr
 import {creerAncres, dureeVideo} from '../../engine/mots';
 import {mixPose, PoseSet, PZ, runPose} from '../../components/personnages';
 import {FID, PS} from '../../components/_base';
-import {camCles, Cle, K, lin, net, Num, vise} from '../../components/cles';
+import {adoucir, camCles, Cle, EASE_DOUX, K, lin, net, Num, vise} from '../../components/cles';
 import {Bonhomme, Expr} from '../scandale/bonhomme';
 import {aLEcran, LumierePoints, Poussiere} from '../../components/poussiere';
 import {BLOCS} from './mots';
@@ -858,18 +858,18 @@ const CLES: Cle[] = [
   K(Q.PLUS - 0.1, vise(O1 - 175, -103, 540, 1150, 3.9), 1, lin),
   // il bondit hors du lit
   K(Q.PLUS - 0.09, vise(O1 + 120, -150, 540, 1250, 1.45), -2, net),
-  K(Q.PLUS + 0.3, vise(O1 + 300, -170, 540, 1250, 1.6), 0, EASE_MOVE),
+  K(Q.PLUS + 0.3, vise(O1 + 300, -170, 540, 1250, 1.6), 0, EASE_DOUX),
   K(Q.VINGT - 0.04, vise(O1 + 330, -175, 540, 1250, 1.75), 0, lin),
   // « VINGT-QUATRE » : le 24 jaillit vers nous et brise l'écran ; derrière la vitre fêlée, son visage paniqué
   K(Q.VINGT + 0.1, tete(O1 + 330, 0, 2.6, 1260), 2, EASE_WHIP),
   K(Q.JOURS1 - 0.13, tete(O1 + 330, 0, 2.9, 1260), 1, lin),
   // « jours avant 2027 » : il court sur l'éphéméride, travelling latéral
-  K(Q.JOURS1 - 0.12, suit((t) => hx(t) + 60, -500, 0.95), -2, net),
-  K(Q.AN2027 - 0.04, suit((t) => hx(t) + 60, -500, 1.0), 0, lin),
-  K(Q.AN2027 + 0.08, suit((t) => hx(t) + 40, -520, 1.2), 2, EASE_WHIP),
-  K(Q.DECEMBRE - 0.3, suit((t) => hx(t) + 40, -520, 1.25), 1, lin),
+  K(Q.JOURS1 - 0.12, vise(EPHX + 60, -520, 540, 1120, 0.92), -2, net),
+  K(Q.AN2027 - 0.04, vise(EPHX + 60, -520, 540, 1120, 0.97), 0, lin),
+  K(Q.AN2027 + 0.08, vise(EPHX + 100, -540, 540, 1120, 1.12), 2, EASE_WHIP),
+  K(Q.DECEMBRE - 0.3, vise(EPHX + 100, -540, 540, 1120, 1.16), 1, lin),
   // ═ S2 — la foule grise : travelling latéral à travers le groupe ═
-  K(Q.DECEMBRE - 0.07, vise(O2 - 900, -200, 540, 1300, 1.5), 2, EASE_WHIP),
+  K(Q.DECEMBRE - 0.07, vise(O2 - 700, -200, 540, 1300, 1.5), 2, EASE_WHIP),
   K(Q.MOIS - 0.02, vise(O2 - 350, -200, 540, 1300, 1.55), -1, lin),
   K(Q.MOIS + 0.12, suit((t) => fouleX(5, t) + 5, -195 - 190 / 2.6, 2.6), 2, EASE_WHIP),
   K(Q.TOUT - 0.05, suit((t) => fouleX(5, t) + 5, -195 - 190 / 2.7, 2.7), 1, lin),
@@ -900,7 +900,7 @@ const CLES: Cle[] = [
   // « même si t'es tombé » : il trébuche, tombe ; la caméra plonge avec lui
   K(Q.MEME2 - 0.02, vise(O3 + 560, -150, 540, 1200, 1.6), 2, EASE_WHIP),
   K(Q.MEME2 + 0.22, vise(O3 + 640, -150, 540, 1200, 1.7), 0, lin),
-  K(Q.TOMBE - 0.1, suit(hx, (t) => hy(t) - 120, 1.9), 6, EASE_MOVE),
+  K(Q.TOMBE - 0.1, suit(hx, (t) => hy(t) - 120, 1.9), 6, EASE_DOUX),
   K(Q.QUE_DUR - 0.14, suit(hx, (t) => hy(t) - 120, 2.0), 8, lin),
   // « que c'est DUR » : l'énorme bloc, les dents serrées
   K(Q.QUE_DUR - 0.02, vise(O3 + 2050, -300, 540, 1300, 1.25), -2, EASE_WHIP),
@@ -917,22 +917,24 @@ const CLES: Cle[] = [
   K(Q.CA - 0.04, vise(O3 + 2900, -1600, 620, 1150, 1.4), 0, lin),
   K(Q.CA + 0.06, vise(O3 + 2900, -1600, 620, 1150, 2.2), 3, EASE_WHIP),
   K(Q.CHANGER - 0.26, vise(O3 + 2900, -1600, 620, 1150, 2.3), 2, lin),
-  // « de tout changer PUTAIN ! » : le mur immense ; ses yeux s'illuminent ; le mur s'ouvre, on traverse la fissure
-  K(Q.CHANGER - 0.14, vise(O3 + 3500, -600, 540, 1250, 0.75), -2, EASE_WHIP),
-  K(Q.CHANGER + 0.08, tete(O3 + 3490, 0, 3.2, 1150), 0, EASE_WHIP),
-  K(Q.PUTAIN1 - 0.14, tete(O3 + 3490, 0, 3.4, 1150), 0, lin),
-  K(Q.PUTAIN1 - 0.02, vise(O3 + 3545, -420, 540, 1100, 1.2), 2, EASE_WHIP),
-  K(T_S4 - 0.01, vise(O3 + 3525, -370, 540, 1120, 1.6), 0, EASE_MOVE),
+  // « de tout changer PUTAIN ! » : le mur immense (la fissure s'allume en éclairs d'or) ; ses yeux s'illuminent ;
+  // sur « PUTAIN », le mur s'ouvre et on avance dans la lumière (plans d'au moins 0,3 s, coupes sur le mot)
+  K(Q.CHANGER - 0.25, vise(O3 + 3500, -620, 540, 1250, 0.72), 0, net),
+  K(Q.CHANGER + 0.08, vise(O3 + 3500, -600, 540, 1250, 0.8), 0, lin),
+  K(Q.CHANGER + 0.09, tete(O3 + 3490, 0, 3.1, 1150), 0, net),
+  K(Q.PUTAIN1 - 0.03, tete(O3 + 3490, 0, 3.4, 1150), 0, lin),
+  K(Q.PUTAIN1 - 0.02, vise(O3 + 3545, -420, 540, 1100, 1.2), 0, net),
+  K(T_S4 - 0.01, vise(O3 + 3525, -370, 540, 1120, 1.6), 0, EASE_DOUX),
   // ═ S4 — « ça paraît loin » : son visage impressionné, puis zoom arrière : l'objectif doré, si loin ═
   K(T_S4, tete(O4, 0, 3.0, 1150), -2, net),
   K(Q.LOIN - 0.42, tete(O4, 0, 3.25, 1150), 0, lin),
-  K(Q.LOIN + 0.16, vise(O4, 0, 150, 1560, 0.4), 2, EASE_MOVE),
-  K(Q.MAIS1 - 0.12, vise(O4, 0, 150, 1560, 0.41), 1, lin),
+  K(Q.LOIN + 0.26, vise(O4, 0, 150, 1560, 0.4), 2, EASE_DOUX),
+  K(Q.MAIS1 - 0.1, vise(O4, 0, 150, 1560, 0.41), 1, lin),
   // « chaque effort te rapproche » : les plateformes, travelling vertical
-  K(Q.MAIS1 + 0.12, suit((t) => sautAt(t, false).x + 150, (t) => sautAt(t, false).y - 280, 1.25), -2, EASE_WHIP),
-  K(Q.RAPPROCHE - 0.05, suit((t) => sautAt(t, false).x + 150, (t) => sautAt(t, false).y - 280, 1.3), 1, lin),
-  K(Q.RAPPROCHE + 0.1, suit((t) => sautAt(t, false).x + 60, (t) => sautAt(t, false).y - 230, 1.7), 4, EASE_WHIP),
-  K(Q.OBJECTIFS - 0.2, suit((t) => sautAt(t, false).x + 60, (t) => sautAt(t, false).y - 240, 1.75), 2, lin),
+  K(Q.MAIS1 - 0.02, vise(O4 + 400, -330, 540, 1100, 1.12), 0, net),
+  K(Q.RAPPROCHE - 0.03, vise(O4 + 440, -360, 540, 1100, 1.2), 0, lin),
+  K(Q.RAPPROCHE - 0.02, vise(O4 + 1020, -780, 540, 1100, 1.2), 0, net),
+  K(Q.OBJECTIFS - 0.09, vise(O4 + 1050, -800, 540, 1100, 1.3), 0, lin),
   // « de tes OBJECTIFS » : la cible, énorme ; la flèche s'y plante en plein centre, onde de choc
   K(Q.OBJECTIFS - 0.08, vise(CIBLE.x, CIBLE.y, 540, 1000, 0.62), -2, EASE_WHIP),
   K(Q.OBJECTIFS + 0.02, vise(CIBLE.x, CIBLE.y, 540, 1000, 0.64), 0, lin),
@@ -946,8 +948,8 @@ const CLES: Cle[] = [
   K(Q.COMPTE + 0.4, tete(O4 + 1560, -1100, 3.4, 1150), 0, EASE_WHIP),
   K(Q.CHAQUE3 - 0.2, tete(O4 + 1560, -1100, 3.55, 1150), 1, lin),
   // « chaque effort te CHANGE » : il traverse les 3 cadres, la caméra traverse avec lui
-  K(Q.CHAQUE3 - 0.06, suit((t) => hx(t) + 60, -1300, 1.6), -1, EASE_WHIP),
-  K(Q.CHANGE - 0.06, suit((t) => hx(t) + 40, -1300, 1.85), 1, lin),
+  K(Q.CHAQUE3 - 0.02, vise(O4 + 2200, -1290, 540, 1200, 1.05), -1, net),
+  K(Q.CHANGE - 0.06, vise(O4 + 2260, -1290, 540, 1200, 1.15), 1, lin),
   K(Q.CHANGE + 0.06, tete(O4 + 2650, -1100, 3.6, 1150), 2, EASE_WHIP),
   K(Q.JUSQUA - 0.12, tete(O4 + 2650, -1100, 3.7, 1150), 0, lin),
   // « cette meilleure version de toi » : la silhouette dorée, au loin, en contre-plongée ; il est émerveillé
@@ -967,46 +969,39 @@ const CLES: Cle[] = [
   K(Q.REGARDE - 0.07, tete(O4 + 3060, -1100, 3.9, 1150), 0, lin),
   // ═ S5 — « Regarde. » : noir… puis il pointe la timeline ; zoom arrière : l'immense timeline à 4 étapes ═
   K(Q.REGARDE + 0.5, tete(TL.x0 - 150, -11, 1.7, 1150), 0, net),
-  K(Q.JOUR1 + 0.02, vise(21675, -450, 540, 1150, 0.24), 0, EASE_MOVE),
-  K(Q.JOUR1 + 0.2, vise(21600, -460, 540, 1150, 0.25), 0, lin),
-  K(Q.JOUR1 + 0.45, vise(J1, -600, 540, 1150, 0.5), -2, EASE_WHIP),
-  K(Q.JOUR1 + 0.59, vise(J1, -600, 540, 1150, 0.53), 0, lin),
+  K(Q.JOUR1 - 0.03, tete(TL.x0 - 150, -11, 1.5, 1150), 0, lin),
+  K(Q.JOUR1 - 0.02, vise(21675, -450, 540, 1150, 0.24), 0, net),
+  K(Q.JOUR1 + 0.59, vise(J1 + 150, -600, 540, 1150, 0.4), 0, EASE_DOUX),
   // ═ S6 — jour 1 : les 3 portes ═
   K(Q.JOUR1 + 0.6, vise(D1 - 250, -380, 540, 1150, 0.55), 2, net),
   K(Q.SPORT - 0.14, vise(D1 - 400, -380, 540, 1150, 0.6), 0, lin),
-  K(Q.SPORT - 0.02, vise(D1 - 700, -290, 540, 1120, 1.36), -2, EASE_WHIP),
-  K(Q.SPORT + 0.3, vise(D1 - 700, -290, 540, 1120, 1.44), 0, lin),
-  K(Q.SPORT + 0.42, tete(D1 - 700, 0, 2.4, 1150), 2, EASE_WHIP),
-  K(Q.UNE2 - 0.06, tete(D1 - 700, 0, 2.5, 1150), 1, lin),
-  K(Q.UNE2 + 0.08, vise(D1, -290, 540, 1120, 1.36), -1, EASE_WHIP),
-  K(Q.PROJET - 0.04, vise(D1, -290, 540, 1120, 1.46), 1, lin),
-  K(Q.PROJET + 0.08, tete(D1 - 60, 0, 2.45, 1150), -1, EASE_WHIP),
-  K(Q.DEUX - 0.33, tete(D1 - 60, 0, 2.55, 1150), 0, lin),
-  K(Q.DEUX - 0.2, vise(D1 + 650, -290, 540, 1120, 1.3), 2, EASE_WHIP),
-  K(Q.REVISION - 0.04, vise(D1 + 650, -290, 540, 1120, 1.42), 0, lin),
-  K(Q.REVISION + 0.08, tete(D1 + 530, 0, 2.45, 1150), -2, EASE_WHIP),
-  K(Q.TASPAS - 0.37, tete(D1 + 530, 0, 2.5, 1150), -1, lin),
+  // une porte par phrase, coupe franche sur le mot, puis une lente poussée vers lui
+  K(Q.SPORT - 0.02, vise(D1 - 700, -290, 540, 1120, 1.36), 0, net),
+  K(Q.UNE2 - 0.03, vise(D1 - 700, -270, 540, 1120, 1.58), 0, lin),
+  K(Q.UNE2 - 0.02, vise(D1, -290, 540, 1120, 1.36), 0, net),
+  K(Q.PROJET + 0.06, vise(D1 - 30, -270, 540, 1120, 1.55), 0, lin),
+  K(Q.PROJET + 0.07, tete(D1 - 60, 0, 2.45, 1150), 0, net),
+  K(Q.DEUX - 0.06, tete(D1 - 60, 0, 2.6, 1150), 0, lin),
+  K(Q.DEUX - 0.05, vise(D1 + 650, -290, 540, 1120, 1.3), 0, net),
+  K(Q.TASPAS - 0.37, vise(D1 + 640, -270, 540, 1120, 1.5), 0, lin),
   // « t'as pas envie… » : assis, téléphone en main ; le lit l'appelle au premier plan
   K(Q.TASPAS - 0.35, vise(D1 - 680, -320, 540, 1250, 0.74), 1, net),
   K(Q.MAIS2 - 0.07, vise(D1 - 620, -300, 540, 1250, 0.84), -1, lin),
   // « mais tu le FAIS putain » : la mâchoire serrée ; il jette le téléphone, se lève, traverse les 3 portes en courant
   K(Q.MAIS2 + 0.05, tete(D1 - 300, ASSIS, 3.4, 1150), 0, EASE_WHIP),
   K(Q.FAIS - 0.05, tete(D1 - 300, ASSIS, 3.6, 1150), 0, lin),
-  K(Q.FAIS + 0.06, tete(D1 - 300, 0, 4.2, 1150), 2, EASE_WHIP),
-  K(Q.FAIS + 0.11, tete(D1 - 300, 0, 4.25, 1150), 2, lin),
-  K(Q.FAIS + 0.12, suit((t) => hx(t) + 280, -330, 0.9), -3, net),
-  K(Q.JOUR7 - 0.16, suit((t) => hx(t) + 280, -330, 0.95), 2, lin),
+  K(Q.FAIS + 0.11, tete(D1 - 300, ASSIS - 50, 3.5, 1150), 0, EASE_DOUX),
+  K(Q.FAIS + 0.12, vise(D1 + 350, -340, 540, 1250, 0.56), -3, net),
+  K(Q.JOUR7 - 0.16, vise(D1 + 420, -340, 540, 1250, 0.6), 2, lin),
   // ═ S7 — jour 7 : la timeline avance à 7, le réveil géant affiche 05:59 ═
   K(Q.JOUR7 - 0.15, vise(J1 + 450, -600, 540, 1150, 0.4), 0, net),
-  K(Q.JOUR7 + 0.16, vise(J7, -650, 540, 1150, 0.5), 0, EASE_MOVE),
+  K(Q.JOUR7 + 0.3, vise(J7, -650, 540, 1150, 0.5), 0, EASE_DOUX),
   K(Q.TU - 0.18, vise(J7, -680, 540, 1150, 0.58), 0, lin),
   // « tu te lèves avant ton réveil » : il est déjà debout ; le réveil sonne dans le vide ; son demi-sourire
   K(Q.TU - 0.17, vise(D7 + 20, -260, 540, 1200, 1.1), -2, net),
-  K(Q.REVEIL - 0.2, vise(D7 + 60, -260, 540, 1200, 1.2), 1, lin),
-  K(Q.REVEIL - 0.1, vise(D7 - 750, -224, 540, 1100, 2.4), 2, EASE_WHIP),
-  K(Q.REVEIL + 0.1, vise(D7 - 750, -224, 540, 1100, 2.55), 0, lin),
-  K(Q.REVEIL + 0.11, tete(D7 + 200, 0, 3.3, 1150, true), 0, net),
-  K(Q.PERSONNE - 0.05, tete(D7 + 200, 0, 3.4, 1150, true), 0, lin),
+  K(Q.REVEIL - 0.37, vise(D7 + 50, -260, 540, 1200, 1.18), 0, lin),
+  K(Q.REVEIL - 0.36, vise(D7 - 750, -250, 540, 1100, 2.3), 0, net),
+  K(Q.PERSONNE - 0.05, vise(D7 - 750, -250, 540, 1100, 2.6), 0, lin),
   // « personne le voit… » : recul sur la ville de nuit, fenêtres éteintes
   K(Q.PERSONNE - 0.04, vise(D7 + 4185, -380, 540, 1000, 2.0), 0, net),
   K(Q.VOIT + 0.3, vise(D7 + 4000, -620, 540, 1150, 0.55), 0, EASE_MOVE),
@@ -1020,7 +1015,7 @@ const CLES: Cle[] = [
   K(Q.JOUR14 - 0.19, tete(D7 + 200, 0, 3.2, 1150, true), 0, lin),
   // ═ S8 — jour 14 : énorme « 14 » ═
   K(Q.JOUR14 - 0.18, vise(J7 + 450, -600, 540, 1150, 0.4), 0, net),
-  K(Q.JOUR14 + 0.14, vise(J14, -650, 540, 1150, 0.5), 0, EASE_MOVE),
+  K(Q.JOUR14 + 0.3, vise(J14, -650, 540, 1150, 0.5), 0, EASE_DOUX),
   K(Q.TON - 0.15, vise(J14, -680, 540, 1150, 0.58), 0, lin),
   // « ton reflet change » : le miroir, le reflet au contour doré ; il le touche, bouche en « o »
   K(Q.TON - 0.14, vise(D14 - 200, -330, 540, 1150, 0.95), -2, net),
@@ -1032,17 +1027,14 @@ const CLES: Cle[] = [
   // « tes notes remontent » : le bulletin, 8 → 16 ; il écarquille les yeux
   K(Q.NOTES - 0.2, vise(D14 + 1650, -560, 540, 1000, 1.15), 2, EASE_WHIP),
   K(Q.REMONTENT - 0.04, vise(D14 + 1650, -560, 540, 1000, 1.3), 0, lin),
-  K(Q.REMONTENT + 0.08, vise(D14 + 1749, -494, 540, 1100, 1.7), 2, EASE_WHIP),
-  K(Q.REMONTENT + 0.27, vise(D14 + 1749, -494, 540, 1100, 1.78), 1, lin),
+  K(Q.REMONTENT + 0.27, vise(D14 + 1730, -510, 540, 1060, 1.66), 0, EASE_DOUX),
   K(Q.REMONTENT + 0.28, tete(D14 + 1250, 0, 3.3, 1150), 0, net),
   K(Q.VUES - 0.38, tete(D14 + 1250, 0, 3.4, 1150), 0, lin),
   // « tes vues DÉCOLLENT » : le compteur de vues s'emballe, le téléphone devient une fusée ; on la suit vers le haut
   K(Q.VUES - 0.26, vise(D14 + 3250, -430, 540, 1000, 1.45), -2, EASE_WHIP),
   K(Q.DECOLLENT - 0.04, vise(D14 + 3250, -430, 540, 1000, 1.65), 0, lin),
   K(Q.DECOLLENT + 0.1, suit(D14 + 3250, (t) => fuseeY(t) - 100, 1.1), 2, EASE_WHIP),
-  K(Q.ETLA - 0.32, suit(D14 + 3250, (t) => fuseeY(t) - 100, 1.0), 0, lin),
-  K(Q.ETLA - 0.31, tete(D14 + 2950, 0, 3.0, 1150), 0, net),
-  K(Q.ETLA - 0.12, tete(D14 + 2950, 0, 3.1, 1150), 0, lin),
+  K(Q.ETLA - 0.12, suit(D14 + 3250, (t) => fuseeY(t) - 100, 0.95), 0, lin),
   // « et là, tu comprends que ça MARCHE PUTAIN ! » : les 3 résultats autour de lui ; explosion de joie ; la caméra tourne
   K(Q.ETLA - 0.11, vise(D14 + 4500, -380, 540, 1150, 0.95), -6, net),
   K(Q.COMPRENDS, vise(D14 + 4500, -380, 540, 1150, 1.05), 6, lin),
@@ -1053,8 +1045,8 @@ const CLES: Cle[] = [
   K(Q.PUTAIN3 + 0.1, vise(D14 + 4500, -330, 540, 1150, 1.0), -10, EASE_WHIP),
   K(Q.JOUR24 - 0.24, vise(D14 + 4500, -330, 540, 1150, 1.15), 8, lin),
   // ═ S9 — jour 24 : il arrive au bout de la timeline, entièrement doré ═
-  K(Q.JOUR24 - 0.23, suit((t) => hx(t) + 150, -450, 0.55), 0, net),
-  K(Q.JOUR24 + 0.38, suit((t) => hx(t) + 60, -450, 0.68), 0, lin),
+  K(Q.JOUR24 - 0.23, vise(J24 - 120, -520, 540, 1150, 0.58), 0, net),
+  K(Q.JOUR24 + 0.38, vise(J24 - 60, -520, 540, 1150, 0.66), 0, lin),
   K(Q.JOUR24 + 0.5, tete(HJ24, -11, 2.4, 1150), 0, EASE_WHIP),
   K(Q.PLUS2 - 0.02, tete(HJ24, -11, 2.6, 1150), 0, lin),
   // « plus de soixante-dix heures investies sur toi » : +70H, les vignettes de ses efforts fusionnent en lui
@@ -1114,13 +1106,11 @@ const CLES: Cle[] = [
   K(T_CLIN, vise(F + 11035, -185, 540, 1150, 2.4), 0, net),
   K(DUREE + 1, vise(F + 11035, -185, 540, 1150, 2.9), 0, lin),
 ];
-export const camera = camCles(CLES);
+// la caméra « fluide » : sans roulis, les fouets latéraux deviennent des coupes sur le mot, coups de zoom doux
+export const camera = camCles(adoucir(CLES, Object.values(Q)), () => 0, 0.6, true);
 
 // ═══ LES IMPACTS ═══
 export const SECOUSSES: Secousse[] = [
-  [0.02, 10], [Q.REVEILLE, 14], [Q.REVEILLE + 0.42, 8], [T_IMPACT24, 22], [Q.EXACT, 10], [Q.PAS1, 14], [Q.TOI1, 10], [Q.BESOIN, 8],
-  [Q.DUR, 10], [Q.BIEN, 8], [Q.CA, 8], [Q.PUTAIN1, 18], [Q.OBJECTIFS, 10], [Q.COMPTE, 8], [Q.CHANGE, 8], [T_FUSION, 20],
-  [Q.JOUR1, 10], [Q.SPORT, 5], [Q.PROJET, 5], [Q.REVISION, 5], [Q.FAIS, 12], [Q.JOUR7, 10], [Q.REVEIL, 6], [Q.TOI3, 8],
-  [Q.JOUR14, 10], [Q.DECOLLENT, 10], [Q.MARCHE, 10], [Q.PUTAIN3, 18], [Q.JOUR24, 10], [Q.SOIXANTE, 8], [Q.SCROLL, 12],
-  [Q.MAINTENANT, 16], [Q.GO, 6], [Q.AN2027B, 8], [Q.RESULTATS, 14], [T_BOUCLE, 10],
+  // seulement sur les gros impacts, et légères (Fabian : « fluide, sans donner le mal de mer »)
+  [T_IMPACT24, 12], [Q.PAS1, 7], [Q.PUTAIN1, 10], [Q.OBJECTIFS, 5], [T_FUSION, 10], [Q.FAIS, 6], [Q.PUTAIN3, 10], [Q.MAINTENANT, 8], [Q.RESULTATS, 8],
 ];
