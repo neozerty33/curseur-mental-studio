@@ -1,0 +1,3 @@
+// LES BRUITAGES : une ligne = un son (mode d'emploi en haut de atelier/bruitages.py)
+// bloc  mot   décalage  son   volume
+0       ton             pop   -18

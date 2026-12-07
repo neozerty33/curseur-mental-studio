@@ -21,7 +21,7 @@ code, med = dossier_code(nom), dossier_medias(nom)
 BLOCS = lire_blocs_ts(nom)
 
 # comment se prononcent les jetons spéciaux (à compléter au besoin, en minuscules)
-DIT = {'×10': 'fois dix', 'x10': 'fois dix', '19h20': 'dix-neuf heures vingt', 'pc': 'pécé', 'x': 'ix', 'ok': 'ok'}
+DIT = {'×10': 'fois dix', 'x10': 'fois dix', '19h20': 'dix-neuf heures vingt', 'pc': 'pécé', 'x': 'ix', 'ok': 'ok', '2027': 'deux mille vingt-sept', '24': 'vingt-quatre', '1er': 'premier'}
 
 import torch, torchaudio
 from transformers import Wav2Vec2ForCTC, Wav2Vec2Processor

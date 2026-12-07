@@ -1,0 +1,8 @@
+vingtquatre = 24
+un = 1
+sept = 7
+quatorze = 14
+soixantedix = 70
+premier = 1er
+leurs = leur
+resolutions = resolution
