@@ -403,3 +403,8 @@ Brief complet de Fabian (voix ElevenLabs, script, DA, 10 scènes, son, 8 consign
   - objets plus gros, plus détaillés, plus créatifs (style montre de luxe / billet gravé) : réveil à fenêtre squelette, éphéméride à spirale (jour de la semaine, mini-calendrier), cible à 7 anneaux + flèche sur « objectifs » (bruitage `fleche`), compteurs à rouleaux (efforts, 1H/2H, +70H, vues ; bruitage `engrenage`), timeline en rail à stations gravées, portes avec la lumière qui filtre, mur aux fissures en éclairs d'or, téléphone à vraie interface et notifications empilées ;
   - personnage détaillé (sweat à capuche, baskets) avec des motifs gravés lumineux quand il devient doré ;
   - typographie premium : sous-titres en JetBrains Mono (Regular `#EDE8DC` + mots clés ExtraBold en dégradé or), textes de la scène en Anton, ombres douces, plus de contours épais.
+- **Retours de Fabian sur la v3 (07/12/2026) → v4** :
+  - « ça donne le tourni, ça bouge trop de droite à gauche ; dynamique mais fluide, smooth, pas le mal de mer ». Mesures de la v3 : roulis jusqu'à ±10° (396° cumulés), 30 allers-retours latéraux rapides, vitesse latérale moyenne 7,7 px par image, 36 secousses.
+    - Corrections : aucun roulis ; fouets latéraux remplacés par des coupes franches sur le mot ; coups de zoom doux ; plans fixes au lieu des travellings rapides (course sur l'éphéméride, sauts, 3 cadres, 3 portes, jour 24) ; zoom en échelle logarithmique ; 9 secousses légères ; aucun plan de moins de 0,3 s.
+    - Résultat : vitesse latérale moyenne 1,4 px par image, roulis ±0,2°.
+  - « remets les sous-titres comme ils étaient avant » : retour aux sous-titres du moteur du kit. Le style premium est écarté ; Anton reste pour les textes de la scène.

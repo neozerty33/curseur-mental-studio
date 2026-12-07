@@ -35,7 +35,8 @@ Le détail et les mesures sont dans `docs/LISTE_decisions_et_assets.md`, section
 1. **Objets détaillés, style « montre de luxe / billet gravé »** (demande de Fabian du 07/12/2026, remplace « formes simples »).
    - Trois niveaux : une forme forte et lisible, des détails intérieurs (gravures, graduations, chiffres), des micro-textures fines (guilloché, hachures, grain, reflets).
    - Au moins une micro-animation continue par objet, et une idée originale (mécanisme, transformation, surprise).
-   - L'élément principal occupe 50 à 80 % de l'écran. Détail, briques et typographie (Anton pour la scène, JetBrains Mono pour les sous-titres, ombres douces, jamais de contour épais) : **`REGLES_VISUEL.md`**.
+   - L'élément principal occupe 50 à 80 % de l'écran. Détail, briques et typographie : **`REGLES_VISUEL.md`**.
+   - Textes de la scène en Anton (ombre douce, jamais de contour épais). Sous-titres : ceux du moteur du kit, inchangés.
 2. **Lumière diffuse et douce** : un halo radial doux + de fins traits de lumière.
    - Recette exacte du flash, fond « poussières en profondeur » et or premium (`#D4AF37`, jamais de jaune vif) : **`REGLES_VISUEL.md`** (référence : capture des téléphones 10K€).
    - Jamais de faisceaux en triangles nets. Les gros faisceaux éventuels sont flous et transparents.
@@ -50,6 +51,7 @@ Le détail et les mesures sont dans `docs/LISTE_decisions_et_assets.md`, section
    - Whisper peut se tromper de 0,1 à 0,5 s (il place souvent le mot trop TÔT, dans le silence ou le souffle d'avant) : on vérifie la synchro et on corrige mot par mot (`corrections.txt`). Écart moyen visé : 0 s.
    - Outil : `npm run aligner -- <nom>` (alignement forcé lettre par lettre, modèle wav2vec2 français), puis recopier les débuts (moins 0,046 s) dans `corrections.txt`. Validé le 06/12 contre une mesure à la main, phonème par phonème : écart ≤ 0,07 s.
 7. **Caméra calée au 1/60 s.** Un fouet ou un coup de zoom 0,05 s trop tôt se voit.
+   - **Dynamique mais fluide, jamais le mal de mer** (Fabian, 07/12/2026) : aucun roulis ; les changements de sujet se font par une coupe franche sur le mot, pas par un fouet qui traverse l'écran ; les coups de zoom sont doux ; pas de travelling rapide (caméra fixe, le personnage traverse le plan) ; pas de plan de moins de 0,3 s ; peu de secousses, et légères. Outil : `adoucir()` (`src/components/cles.ts`). Détail : `REGLES_VISUEL.md`.
 
 **Son** (demandé par Fabian le 06/12/2026, validé sur la vidéo « scandale » publiée le jour même ; détail dans la section 10 de la liste)
 8. **Musique à niveau fixe**, environ 6 dB sous la voix, du début à la fin : jamais de ducking, de sidechain, de compresseur ni de limiteur sur la musique.

@@ -103,15 +103,29 @@ Exemples complets : `src/videos/reveille-toi/objets.tsx`.
 
 **La lumière la plus intense naît d'un événement** : dans « Réveille-toi », c'est la fusion avec sa meilleure version, pile sur « PUTAIN ». Le flash démarre au contact, pas après.
 
-## Typographie premium
+## Typographie
 
-Demandé par Fabian le 07/12/2026. Composant : `src/components/SousTitresPremium.tsx`.
+- **Sous-titres : ceux du moteur du kit, inchangés** (terminal JetBrains Mono, chevron doré, curseur, mots clés du kit).
+  - Fabian a demandé le 07/12/2026, après la v3 de « Réveille-toi », de les remettre « comme ils étaient avant ».
+  - Le style « premium » testé dans la v3 est écarté : dégradé doré, lettres qui tombent, balayage lumineux. Le code reste dans `src/components/SousTitresPremium.tsx`, mais il n'est plus utilisé.
+- **Textes affichés dans la scène** (chiffres géants, étiquettes, cadrans, pancartes, notifications) : **Anton**, une police très grasse et serrée comme le logo « THE POLICE » envoyé par Fabian.
+  - Avec une ombre douce (flou 8 à 12 px, noir 40 %), jamais de contour épais.
+  - Cinzel et Montserrat ExtraBold ont été testés, puis écartés.
 
-- **Plus aucun contour épais** autour des textes. À la place : une ombre douce (flou 8 à 12 px, noir 40 %).
-- **Sous-titres** : toujours la police du terminal, JetBrains Mono.
-  - Texte courant : JetBrains Mono Regular, couleur `#EDE8DC`.
-  - Mots clés : JetBrains Mono ExtraBold, espacement +3,5 %, remplissage en dégradé doré subtil (`#F3E2B3` → `#D4AF37` → `#A67C2E`), liseré clair d'1 px en haut, petit halo diffus sur les mots criés.
-  - Arrivée travaillée : le texte courant sort d'un flou qui se dissipe ; les lettres des mots clés tombent une à une, puis un balayage lumineux les traverse.
-  - Un seul gros mot clé à la fois : le précédent redescend à une taille discrète quand le suivant arrive.
-- **Textes affichés dans la scène** (chiffres géants, étiquettes, cadrans, pancartes, notifications) : **Anton**, une police très grasse et serrée comme le logo « THE POLICE » envoyé par Fabian. Toujours avec l'ombre douce, sans contour.
-- Cinzel et Montserrat ExtraBold ont été testés, puis écartés.
+## Caméra : dynamique mais fluide (jamais le mal de mer)
+
+Demandé par Fabian le 07/12/2026, après la v3 : « ça donne le tourni, ça bouge trop de droite à gauche ; ça doit être dynamique mais fluide, smooth, et ne pas donner le mal de mer ».
+Outil : `adoucir()` dans `src/components/cles.ts`, appliqué à la liste des clés, et `camCles(…, derive 0.6, zlog true)`.
+
+- **Aucun roulis** : l'image ne penche jamais. C'est le roulis gauche-droite qui donne le mal de mer (la v3 roulait jusqu'à ±10°, 396° cumulés).
+- **Pas de fouet qui traverse l'écran** : pour changer de sujet, une coupe franche une image avant le mot.
+  - Le dynamisme vient des coupes sur le mot, pas des balayages.
+- **Coups de zoom doux** sur le même sujet : la courbe part vite et freine longuement, sans arrêt sec.
+- **Pas de travelling rapide** : quand le personnage court ou saute, la caméra reste fixe et c'est lui qui traverse le plan. Le décor ne défile pas.
+- **Grands mouvements** (révélation, zoom arrière) : lents, avec une courbe douce et un zoom interpolé en échelle logarithmique.
+- **Pas de plan de moins de 0,3 s.**
+- **Secousses** : seulement sur les gros impacts, et légères (5 à 12 px, une dizaine par vidéo au plus).
+- **Contrôle** (mesuré sur la courbe de la caméra, image par image) :
+  - roulis ≈ 0 ;
+  - vitesse latérale moyenne ≤ 2 px par image (v3 : 7,7 ; v4 : 1,4) ;
+  - aucun plan de moins de 0,3 s.
