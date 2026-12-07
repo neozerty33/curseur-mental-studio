@@ -5,8 +5,8 @@
 // « Regarde. » (29,36 → 29,86 s) : SILENCE TOTAL, aucun son.
 
 // ── S1 · LE HOOK ──
-@0.00          reveil         -3   1.32     // le réveil sonne violemment dès la 1re image
-@0.02          impact_grave   -4
+@0.000          reveil         -3   1.32     // le réveil sonne violemment dès la 1re image
+@0.020          impact_grave   -4
 0 reveilletoi  impact_grave   +2
 0 reveilletoi  coup           -2
 0 reveilletoi 0.42 whoosh_court -14          // ses yeux s'ouvrent d'un coup
@@ -18,46 +18,46 @@
 1 vingtquatre  coup           -2
 1 vingtquatre 0.04 boom       -7
 1 jours -0.12  whoosh_court   -14
-@2.580       tic            -17       // page 8
-@2.630       tic            -17       // page 9
-@2.679       tic            -17       // page 10
-@2.729       tic            -17       // page 11
-@2.778       tic            -17       // page 12
-@2.828       tic            -17       // page 13
-@2.877       tic            -16       // page 14
-@2.927       tic            -16       // page 15
-@2.977       tic            -16       // page 16
-@3.026       tic            -16       // page 17
-@3.076       tic            -16       // page 18
-@3.125       tic            -16       // page 19
-@3.175       tic            -15       // page 20
-@3.225       tic            -15       // page 21
-@3.274       tic            -15       // page 22
-@3.324       tic            -15       // page 23
-@3.373       tic            -15       // page 24
-@3.423       tic            -15       // page 25
-@3.472       tic            -14       // page 26
-@3.522       tic            -14       // page 27
-@3.572       tic            -14       // page 28
-@3.621       tic            -14       // page 29
-@3.671       tic            -14       // page 30
-@3.720       tic            -14       // page 31
+@2.325       tic            -17       // page 8
+@2.375       tic            -17       // page 9
+@2.424       tic            -17       // page 10
+@2.474       tic            -17       // page 11
+@2.523       tic            -17       // page 12
+@2.573       tic            -17       // page 13
+@2.622       tic            -16       // page 14
+@2.672       tic            -16       // page 15
+@2.722       tic            -16       // page 16
+@2.771       tic            -16       // page 17
+@2.821       tic            -16       // page 18
+@2.870       tic            -16       // page 19
+@2.920       tic            -15       // page 20
+@2.970       tic            -15       // page 21
+@3.019       tic            -15       // page 22
+@3.069       tic            -15       // page 23
+@3.118       tic            -15       // page 24
+@3.168       tic            -15       // page 25
+@3.217       tic            -14       // page 26
+@3.267       tic            -14       // page 27
+@3.317       tic            -14       // page 28
+@3.366       tic            -14       // page 29
+@3.416       tic            -14       // page 30
+@3.465       tic            -14       // page 31
 1 2027         tampon         -8
-@3.720         erreur         -9             // le 31 : plus rien
+@3.465         erreur         -9             // le 31 : plus rien
 2 decembre -0.12 whoosh_fouet -14
 
 // ── S2 · TOUT LE MONDE LÂCHE ──
-@4.67          pop            -21            // un de plus qui s'arrête
-@4.80          pop            -21            // un de plus qui s'arrête
-@4.93          pop            -21            // un de plus qui s'arrête
-@5.06          pop            -21            // un de plus qui s'arrête
-@5.19          pop            -21            // un de plus qui s'arrête
-@5.32          pop            -21            // un de plus qui s'arrête
-@5.45          pop            -21            // un de plus qui s'arrête
-@5.58          pop            -21            // un de plus qui s'arrête
-@5.71          pop            -21            // un de plus qui s'arrête
-@5.84          pop            -21            // un de plus qui s'arrête
-@5.32          ping           -14            // le téléphone sort
+@4.415          pop            -21            // un de plus qui s'arrête
+@4.545          pop            -21            // un de plus qui s'arrête
+@4.675          pop            -21            // un de plus qui s'arrête
+@4.805          pop            -21            // un de plus qui s'arrête
+@4.935          pop            -21            // un de plus qui s'arrête
+@5.065          pop            -21            // un de plus qui s'arrête
+@5.195          pop            -21            // un de plus qui s'arrête
+@5.325          pop            -21            // un de plus qui s'arrête
+@5.455          pop            -21            // un de plus qui s'arrête
+@5.585          pop            -21            // un de plus qui s'arrête
+@5.065          ping           -14            // le téléphone sort
 2 tout 0.08    whoosh_court   -16
 3 et 0.0       whoosh_fouet   -14
 3 exactement   impact_grave   +2
@@ -69,9 +69,9 @@
 3 pas          erreur         -5
 3 faire -0.04  whoosh_fouet   -14
 3 faire 0.06   clic           -6             // « MONTER »
-@8.66          pas            -14
-@8.79          pas            -14
-@8.92          pas            -14
+@8.405          pas            -14
+@8.535          pas            -14
+@8.665          pas            -14
 
 // ── S3 · LE DÉCLIC ──
 4 toi -0.04    whoosh_fouet   -13
@@ -86,7 +86,7 @@
 5 doute        blip           -12            // les points d'interrogation
 5 doute 0.14   blip           -14
 5 doute 0.28   blip           -16
-@12.60         craquement     -12            // il trébuche
+@12.345         craquement     -12            // il trébuche
 5 tombe -0.3   whoosh_long    -8             // la chute dans le vide
 6 que -0.02    whoosh_fouet   -14
 6 que 0.1      coup           -10            // il pousse le bloc
@@ -115,26 +115,26 @@
 9 je -0.05     whoosh_doux    -16
 9 loin -0.2    whoosh_long    -13            // zoom arrière : l'objectif, si loin
 9 loin 0.1     carillon       -16
-@19.15          whoosh_court   -20            // il saute
-@19.45          cristal1       -8             // plateforme 1 : elle s'allume
-@19.65          whoosh_court   -20            // il saute
-@19.95          cristal2       -8             // plateforme 2 : elle s'allume
-@20.12          whoosh_court   -20            // il saute
-@20.42          cristal3       -8             // plateforme 3 : elle s'allume
-@20.65          whoosh_court   -20            // il saute
-@20.95          cristal4       -8             // plateforme 4 : elle s'allume
-@21.12          whoosh_court   -20            // il saute
-@21.42          cristal5       -8             // plateforme 5 : elle s'allume
-@21.59         blip           -10            // le compteur d'efforts
-@22.00         blip           -9
+@18.895          whoosh_court   -20            // il saute
+@19.195          cristal1       -8             // plateforme 1 : elle s'allume
+@19.395          whoosh_court   -20            // il saute
+@19.695          cristal2       -8             // plateforme 2 : elle s'allume
+@19.865          whoosh_court   -20            // il saute
+@20.165          cristal3       -8             // plateforme 3 : elle s'allume
+@20.395          whoosh_court   -20            // il saute
+@20.695          cristal4       -8             // plateforme 4 : elle s'allume
+@20.865          whoosh_court   -20            // il saute
+@21.165          cristal5       -8             // plateforme 5 : elle s'allume
+@21.335         blip           -10            // le compteur d'efforts
+@21.745         blip           -9
 11 compte      impact_grave   +2
 11 compte      coup           -2
 11 compte      tampon         -6
 11 compte 0.4  whoosh_court   -16
 12 chaque -0.06 whoosh_fouet  -14
-@23.536        cristal2       -9             // cadre 1
-@23.725        cristal3       -9             // cadre 2
-@23.914        cristal4       -9             // cadre 3
+@23.281        cristal2       -9             // cadre 1
+@23.470        cristal3       -9             // cadre 2
+@23.659        cristal4       -9             // cadre 3
 12 change      impact_grave   +2
 12 change      coup           -2
 12 change      cristal5       -8
@@ -154,8 +154,8 @@
 14 putain 0.02 etincelles     -8
 
 // ── S5 · « REGARDE. » — rien entre 29,36 et 29,86 s ──
-silence @29.34 @29.86
-@29.90         whoosh_long    -13            // zoom arrière : l'immense timeline
+silence @29.085 @29.605
+@29.645         whoosh_long    -13            // zoom arrière : l'immense timeline
 16 jourun      impact_grave   +2             // JOUR 1
 16 jourun      coup           -2
 16 jourun      tampon         -6
@@ -163,18 +163,18 @@ silence @29.34 @29.86
 16 jourun 0.32 whoosh_fouet   -15
 
 // ── S6 · JOUR 1 ──
-@30.88          pas            -18
-@31.03          pas            -18
-@31.18          pas            -18
+@30.625          pas            -18
+@30.775          pas            -18
+@30.925          pas            -18
 17 sport -0.12 whoosh_fouet   -14
 17 sport       tampon         -6             // 1H
 17 sport 0.06  coup           -10            // l'haltère
 18 une 0.04    whoosh_fouet   -14
 18 projet      tampon         -6             // 1H
-@32.70          clic           -14            // le clavier
-@32.80          clic           -14            // le clavier
-@32.88          clic           -14            // le clavier
-@32.99          clic           -14            // le clavier
+@32.445          clic           -14            // le clavier
+@32.545          clic           -14            // le clavier
+@32.625          clic           -14            // le clavier
+@32.735          clic           -14            // le clavier
 19 deux -0.2   whoosh_fouet   -14
 19 revision    tampon         -6             // 2H
 19 revision 0.08 whoosh_doux  -18            // la page du livre
@@ -185,14 +185,14 @@ silence @29.34 @29.86
 20 fais        coup           -2
 20 fais -0.1   whoosh_court   -12            // le téléphone jeté
 20 putain -0.1 whoosh_long    -10            // il traverse les 3 portes en courant
-@35.90          pas            -12
-@36.03          pas            -12
-@36.16          pas            -12
-@36.29          pas            -12
-@36.42          pas            -12
-@35.97          coup           -14            // une porte s'ouvre en grand
-@36.12          coup           -14            // une porte s'ouvre en grand
-@36.28          coup           -14            // une porte s'ouvre en grand
+@35.645          pas            -12
+@35.775          pas            -12
+@35.905          pas            -12
+@36.035          pas            -12
+@36.165          pas            -12
+@35.715          coup           -14            // une porte s'ouvre en grand
+@35.865          coup           -14            // une porte s'ouvre en grand
+@36.025          coup           -14            // une porte s'ouvre en grand
 
 // ── S7 · JOUR 7 ──
 21 joursept    impact_grave   +2             // JOUR 7
@@ -222,18 +222,18 @@ silence @29.34 @29.86
 26 notes 0.12  coup           -10            // le 8 barré
 26 remontent   cristal4       -6             // 16 !
 27 vues -0.26  whoosh_court   -14
-@44.73          blip           -20       // les vues s'emballent
-@44.78          blip           -20       // les vues s'emballent
-@44.83          blip           -19       // les vues s'emballent
-@44.88          blip           -19       // les vues s'emballent
-@44.93          blip           -18       // les vues s'emballent
-@44.98          blip           -18       // les vues s'emballent
-@45.03          blip           -17       // les vues s'emballent
-@45.08          blip           -17       // les vues s'emballent
-@45.13          blip           -16       // les vues s'emballent
-@45.18          blip           -16       // les vues s'emballent
-@45.23          blip           -15       // les vues s'emballent
-@45.28          blip           -15       // les vues s'emballent
+@44.475          blip           -20       // les vues s'emballent
+@44.525          blip           -20       // les vues s'emballent
+@44.575          blip           -19       // les vues s'emballent
+@44.625          blip           -19       // les vues s'emballent
+@44.675          blip           -18       // les vues s'emballent
+@44.725          blip           -18       // les vues s'emballent
+@44.775          blip           -17       // les vues s'emballent
+@44.825          blip           -17       // les vues s'emballent
+@44.875          blip           -16       // les vues s'emballent
+@44.925          blip           -16       // les vues s'emballent
+@44.975          blip           -15       // les vues s'emballent
+@45.025          blip           -15       // les vues s'emballent
 27 decollent   grondement     -8   0.3
 27 decollent   impact_grave   +2
 27 decollent   boom           -4
@@ -255,49 +255,49 @@ silence @29.34 @29.86
 29 jourvingtquatre impact_grave +2           // JOUR 24
 29 jourvingtquatre coup       -2
 29 jourvingtquatre tampon     -6
-@48.50          pas            -18
-@48.68          pas            -18
-@48.86          pas            -18
-@49.04          pas            -18
+@48.245          pas            -18
+@48.425          pas            -18
+@48.605          pas            -18
+@48.785          pas            -18
 29 jourvingtquatre 0.42 cristal5 -8          // au bout de la timeline
-@49.75          tic            -15            // +70H
-@49.80          tic            -15            // +70H
-@49.85          tic            -15            // +70H
-@49.90          tic            -15            // +70H
-@49.95          tic            -15            // +70H
-@50.00          tic            -15            // +70H
-@50.05          tic            -15            // +70H
-@50.10          tic            -15            // +70H
-@50.15          tic            -15            // +70H
-@50.20          tic            -15            // +70H
-@50.25          tic            -15            // +70H
-@50.30          tic            -15            // +70H
-@50.35          tic            -15            // +70H
-@50.40          tic            -15            // +70H
+@49.495          tic            -15            // +70H
+@49.545          tic            -15            // +70H
+@49.595          tic            -15            // +70H
+@49.645          tic            -15            // +70H
+@49.695          tic            -15            // +70H
+@49.745          tic            -15            // +70H
+@49.795          tic            -15            // +70H
+@49.845          tic            -15            // +70H
+@49.895          tic            -15            // +70H
+@49.945          tic            -15            // +70H
+@49.995          tic            -15            // +70H
+@50.045          tic            -15            // +70H
+@50.095          tic            -15            // +70H
+@50.145          tic            -15            // +70H
 30 soixantedix 0.02 tampon    -6
-@51.100        piece          -11            // une vignette fusionne en lui
-@51.175        piece          -11            // une vignette fusionne en lui
-@51.250        piece          -11            // une vignette fusionne en lui
-@51.325        piece          -11            // une vignette fusionne en lui
-@51.400        piece          -11            // une vignette fusionne en lui
-@51.475        piece          -11            // une vignette fusionne en lui
-@51.550        piece          -11            // une vignette fusionne en lui
-@51.625        piece          -11            // une vignette fusionne en lui
+@50.845        piece          -11            // une vignette fusionne en lui
+@50.920        piece          -11            // une vignette fusionne en lui
+@50.995        piece          -11            // une vignette fusionne en lui
+@51.070        piece          -11            // une vignette fusionne en lui
+@51.145        piece          -11            // une vignette fusionne en lui
+@51.220        piece          -11            // une vignette fusionne en lui
+@51.295        piece          -11            // une vignette fusionne en lui
+@51.370        piece          -11            // une vignette fusionne en lui
 30 toi 0.12    ding           -7
 31 a -0.02     whoosh_doux    -16
 31 version 0.0 whoosh_court   -16
 31 toi 0.18    whoosh_long    -14
 31 pendant -0.01 whoosh_court -15
-@54.05          clic           -21            // ils scrollent
-@54.20          clic           -21            // ils scrollent
-@54.35          clic           -21            // ils scrollent
-@54.50          clic           -21            // ils scrollent
-@54.65          clic           -21            // ils scrollent
-@54.80          clic           -21            // ils scrollent
-@54.95          clic           -21            // ils scrollent
-@55.10          clic           -21            // ils scrollent
-@55.25          clic           -21            // ils scrollent
-@55.40          clic           -21            // ils scrollent
+@53.795          clic           -21            // ils scrollent
+@53.945          clic           -21            // ils scrollent
+@54.095          clic           -21            // ils scrollent
+@54.245          clic           -21            // ils scrollent
+@54.395          clic           -21            // ils scrollent
+@54.545          clic           -21            // ils scrollent
+@54.695          clic           -21            // ils scrollent
+@54.845          clic           -21            // ils scrollent
+@54.995          clic           -21            // ils scrollent
+@55.145          clic           -21            // ils scrollent
 31 autres 0.0  whoosh_fouet   -15
 32 scrollaient impact_grave   +2
 32 scrollaient coup           -2
@@ -311,41 +311,41 @@ silence @29.34 @29.86
 33 maintenant  boom           -3
 33 maintenant  coup           -1
 33 maintenant 0.18 whoosh_long -10           // il traverse l'écran en courant
-@56.80          pas            -13
-@56.93          pas            -13
-@57.06          pas            -13
-@57.19          pas            -13
+@56.545          pas            -13
+@56.675          pas            -13
+@56.805          pas            -13
+@56.935          pas            -13
 34 ecris       pop            -8             // le champ de commentaire
 34 commentaire -0.05 whoosh_court -14        // la flèche
 34 go -0.06    clic           -6             // G
 34 go 0.08     clic           -6             // O
-@58.42          pop            -7             // bulle GO
-@58.46          pop            -7             // bulle GO
-@58.50          pop            -7             // bulle GO
-@58.54          pop            -7             // bulle GO
-@58.58          pop            -7             // bulle GO
-@58.62          pop            -7             // bulle GO
+@58.165          pop            -7             // bulle GO
+@58.205          pop            -7             // bulle GO
+@58.245          pop            -7             // bulle GO
+@58.285          pop            -7             // bulle GO
+@58.325          pop            -7             // bulle GO
+@58.365          pop            -7             // bulle GO
 35 le -0.06    whoosh_doux    -16
-@58.86          whoosh_court   -19            // une page de décembre se retourne
-@59.06          whoosh_court   -19            // une page de décembre se retourne
-@59.26          whoosh_court   -19            // une page de décembre se retourne
-@58.91          feu            -8
-@59.11          feu            -9
-@59.34          feu            -6
-@59.54          feu            -9
-@59.66          feu            -5
-@59.91          feu            -9
-@60.11          feu            -8
-@60.31          feu            -10
-@60.46          feu            -8
+@58.605          whoosh_court   -19            // une page de décembre se retourne
+@58.805          whoosh_court   -19            // une page de décembre se retourne
+@59.005          whoosh_court   -19            // une page de décembre se retourne
+@58.655          feu            -8
+@58.855          feu            -9
+@59.085          feu            -6
+@59.285          feu            -9
+@59.405          feu            -5
+@59.655          feu            -9
+@59.855          feu            -8
+@60.055          feu            -10
+@60.205          feu            -8
 35 2027        impact_grave   +1
 35 2027        coup           -3
 35 2027        tampon         -6             // 01.01.2027
 36 les -0.05   whoosh_doux    -16
 36 ecriront 0.0 whoosh_court  -15
-@61.20          whoosh_doux    -20            // une feuille tombe
-@61.45          whoosh_doux    -20            // une feuille tombe
-@61.70          whoosh_doux    -20            // une feuille tombe
+@60.945          whoosh_doux    -20            // une feuille tombe
+@61.195          whoosh_doux    -20            // une feuille tombe
+@61.445          whoosh_doux    -20            // une feuille tombe
 36 resolutions 0.06 whoosh_court -15
 37 toi -0.13   whoosh_court   -15
 37 publieras -0.08 whoosh_fouet -14
@@ -356,26 +356,26 @@ silence @29.34 @29.86
 37 resultats 0.02 jackpot     -8             // les likes explosent
 37 resultats 0.03 carillon    -9             // la lumière du téléphone
 37 resultats 0.06 etincelles  -10
-@63.89          blip           -19            // les vues : 0 → 1M
-@63.94          blip           -19            // les vues : 0 → 1M
-@63.99          blip           -19            // les vues : 0 → 1M
-@64.04          blip           -18            // les vues : 0 → 1M
-@64.09          blip           -18            // les vues : 0 → 1M
-@64.14          blip           -18            // les vues : 0 → 1M
-@64.19          blip           -17            // les vues : 0 → 1M
-@64.24          blip           -17            // les vues : 0 → 1M
-@64.29          blip           -17            // les vues : 0 → 1M
-@64.34          blip           -16            // les vues : 0 → 1M
-@64.39          blip           -16            // les vues : 0 → 1M
-@64.44          blip           -16            // les vues : 0 → 1M
-@64.49          blip           -15            // les vues : 0 → 1M
-@64.54          blip           -15            // les vues : 0 → 1M
-@63.89          pop            -12
-@63.97          pop            -12
-@64.05          pop            -12
-@64.13          pop            -12
-@64.21          pop            -12
-@64.29          pop            -12
-@64.60         blip           -6             // clin d'œil
-@65.427        impact_grave   -2             // cut sec : le réveil du début (la boucle)
-@65.427        reveil         -3   0.84
+@63.635          blip           -19            // les vues : 0 → 1M
+@63.685          blip           -19            // les vues : 0 → 1M
+@63.735          blip           -19            // les vues : 0 → 1M
+@63.785          blip           -18            // les vues : 0 → 1M
+@63.835          blip           -18            // les vues : 0 → 1M
+@63.885          blip           -18            // les vues : 0 → 1M
+@63.935          blip           -17            // les vues : 0 → 1M
+@63.985          blip           -17            // les vues : 0 → 1M
+@64.035          blip           -17            // les vues : 0 → 1M
+@64.085          blip           -16            // les vues : 0 → 1M
+@64.135          blip           -16            // les vues : 0 → 1M
+@64.185          blip           -16            // les vues : 0 → 1M
+@64.235          blip           -15            // les vues : 0 → 1M
+@64.285          blip           -15            // les vues : 0 → 1M
+@63.635          pop            -12
+@63.715          pop            -12
+@63.795          pop            -12
+@63.875          pop            -12
+@63.955          pop            -12
+@64.035          pop            -12
+@64.345         blip           -6             // clin d'œil
+@65.172        impact_grave   -2             // cut sec : le réveil du début (la boucle)
+@65.172        reveil         -3   0.84

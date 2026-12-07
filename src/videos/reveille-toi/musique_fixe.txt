@@ -12,7 +12,7 @@ drop 8 putain 47.953 coupure 0.40
 // DROP 2 « ce soit juste TOI PUTAIN ! »
 drop 14 putain 5.138 coupure 0.40
 // « Regarde. » : silence total d'une demi-seconde sur l'écran noir, puis la relance sur la grosse caisse
-drop @29.86 47.953 coupure 0.50
+drop @29.605 47.953 coupure 0.50
 // DROP 3 « que ça MARCHE PUTAIN ! »
 drop 28 putain 5.138 coupure 0.40
 // DROP 4 « alors commence MAINTENANT ! »
