@@ -375,3 +375,16 @@ Fabian a validé le hook 0–22 s le 06/12 (« ok je valide, note bien toutes le
 - Son : `musique_fixe.txt` (4 drops, creux du noir à −6 dB, 13 bosses), 203 bruitages, mix −13,9 LUFS / −1,4 dBTP en loudnorm linéaire ; courbe de la musique seule vérifiée.
 - Boucle : après « même MENTAL ! », cut sec sur le très gros plan du jeton de l'image 0 (le temps rejoint 0 pile à la fin).
 
+
+## 16. Vidéo « Réveille-toi, 24 jours avant 2027 » (07/12/2026)
+
+Brief complet de Fabian (voix ElevenLabs, script, DA, 10 scènes, son, 8 consignes générales). Durée 66,3 s (3 976 images).
+
+- **DA flat obligatoire** : fond noir pur + grille de points discrète (points gris : l'or est réservé à la réussite), aplats, contours nets de 4 px à l'écran (`vectorEffect: non-scaling-stroke`), zéro dégradé, zéro biseau, zéro ombre. Bandeau « > CURSEUR MENTAL » à gauche, badge « 24 JOURS » à droite.
+  - Pas de flashs ni de voiles du moteur (ce sont des dégradés radiaux) : les explosions de lumière (3 « PUTAIN » + le final) sont en aplats : flash plein écran or qui décroît, anneaux, rayons, étoiles à 4 branches. Le mur qui s'ouvre montre un soleil de rayons plats (or / or clair).
+- **Personnage** : `scandale/bonhomme.tsx` enrichi (yeux fermés, mi-clos, étoiles, spirales, clin d'œil, coin de bouche, langue, dents serrées, reflets dorés, traits de choc, larmes en traits, grand sourire ouvert ; contour `rim` et `aura` dorés). Blanc et un peu voûté au début → or : vision dorée (S4), redevenu blanc au JOUR 1, or qui monte en lui au JOUR 7, à moitié doré au JOUR 14, entièrement doré au JOUR 24.
+- **Code** : `objets.tsx` (tous les objets flat), `scenes.tsx` (ancres → décor → personnage → scènes → premier plan → caméra à clés → impacts), `Video.tsx`. Caméra à clés partagée : `src/components/cles.ts` (`vise`, `K`, `net` pour les coupes franches, `camCles`).
+- **Timeline géante** (fil conducteur) : 4 mâts JOUR 1 · 7 · 14 · 24 + une graduation par jour ; à chaque « JOUR X », retour sur la timeline, l'or avance jusqu'à X (« 1 », réveil 05:59, « 14 », « 24 » doré). Il finit au bout de la ligne.
+- **Son** : `musique_fixe.txt` (départ sur le drop 1, drops sur les 3 « PUTAIN » et « MAINTENANT », coupure 0,4 s ; « Regarde » = demi-seconde de silence total, musique ET bruitages, puis relance), 18 bosses +2 dB sur les mots criés ; 342 bruitages (slams sur chaque mot crié et chaque JOUR X, ding de cristal montant do-mi-sol-do-mi sur les plateformes et les cadres, réveil au début et à la boucle, feux d'artifice, pop sur les bulles GO). Mix −13,9 LUFS / −1,5 dBTP, loudnorm linéaire une seule fois.
+- **Nouveaux outils** : bruitages `reveil` (vieux réveil mécanique, durée en 5e nombre), `feu`, `cristal1…5` ; consigne `silence @a @b` ; commentaires « // » acceptés en fin de ligne.
+- **Boucle** : après le clin d'œil et le dernier flash doré, cut sec sur le réveil du début qui sonne (le temps rejoint 0 pile à la fin).

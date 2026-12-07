@@ -13,11 +13,13 @@
 #
 #   • « demain:2 » = le 2e « demain » du bloc.     • « @12.5 » à la place de « bloc mot » = à 12,5 s pile.
 #   • un 5e nombre facultatif = une durée (pour « montee » : la longueur de la montée ; pour les autres : on coupe le son).
-#   • une ligne qui commence par // est un commentaire.
+#   • « // » = un commentaire (toute la ligne, ou la fin d'une ligne).
+#   • « silence @29.34 @29.86 » = aucun bruitage entre ces deux instants (on coupe aussi la fin des sons d'avant).
 #
 #  Les sons : tous les fichiers du dossier sons/ (CC0, BigSoundBank), plus des sons fabriqués ici :
 #   boom, montee, blip, ping, ding, erreur, tic, battement, grondement (monte et finit sur le mot), craquement, pas,
-#   sonnerie (téléphone), disque (disque rayé), carillon (vision céleste)
+#   sonnerie (téléphone), disque (disque rayé), carillon (vision céleste), reveil (vieux réveil mécanique ; 5e nombre = durée),
+#   feu (feu d'artifice), cristal1 … cristal5 (ding de cristal, de plus en plus aigu)
 #  Raccourcis : « pop » (choisit pop_1…pop_4 à tour de rôle), « piece » (piece_1 / piece_2), « whoosh » (= whoosh_fouet).
 #  Calage automatique : les whoosh tombent avec leur « souffle » le plus fort SUR le mot ;
 #  « aspiration » et « montee » se TERMINENT sur le mot ; tous les autres COMMENCENT sur le mot.
@@ -125,6 +127,33 @@ def synth(nom_son, duree=None):
         t = _t(1.6); sh = rng.standard_normal(len(t)).astype(np.float32) * (np.sin(2 * np.pi * 7 * t) ** 2) * np.exp(-t / 0.7)
         x[:len(sh)] += 0.05 * (sh - np.convolve(sh, np.ones(3) / 3, 'same'))
         return x
+    if nom_son == 'reveil':  # le vieux réveil mécanique : le marteau frappe deux cloches, très vite (24 coups/s)
+        d = duree or 1.0
+        x = np.zeros(int((d + 0.15) * SR), np.float32)
+        for k in range(int(d * 24)):
+            f0 = 2350.0 if k % 2 == 0 else 2780.0
+            t = _t(0.12)
+            b = (np.sin(2 * np.pi * f0 * t) + 0.5 * np.sin(2 * np.pi * f0 * 2.32 * t) + 0.25 * np.sin(2 * np.pi * f0 * 3.9 * t)) * np.exp(-t / 0.035)
+            i = int(k / 24 * SR); x[i:i + len(b)] += 0.32 * b.astype(np.float32)
+            c = rng.standard_normal(int(0.003 * SR)).astype(np.float32) * 0.25   # le clic du marteau
+            x[i:i + len(c)] += c
+        return (x / (np.abs(x).max() + 1e-9) * 0.8).astype(np.float32)
+    if nom_son == 'feu':  # un feu d'artifice : un « poum » sourd, puis une pluie de crépitements
+        d = 1.3
+        x = np.zeros(int(d * SR), np.float32)
+        p_ = _note(120, 50, 0.5, dec=0.12) * 0.8; x[:len(p_)] += p_
+        b = rng.standard_normal(int(0.05 * SR)).astype(np.float32) * np.exp(-np.arange(int(0.05 * SR)) / SR / 0.01)
+        x[:len(b)] += 0.6 * b
+        for k in range(60):
+            i = int((0.08 + 1.1 * rng.random()) * SR); L = int(0.003 * SR)
+            x[i:i + L] += rng.standard_normal(L).astype(np.float32) * np.exp(-np.arange(L) / SR / 0.0008) * (0.5 * rng.random() + 0.1)
+        return (x / (np.abs(x).max() + 1e-9) * 0.85).astype(np.float32)
+    if nom_son.startswith('cristal'):  # un « ding » de cristal ; cristal1 … cristal5 : de plus en plus aigu (do mi sol do mi)
+        k = int(nom_son[7:] or 3)
+        f0 = [1046.5, 1318.5, 1568.0, 2093.0, 2637.0][min(4, max(0, k - 1))]
+        t = _t(1.2)
+        x = (np.sin(2 * np.pi * f0 * t) + 0.4 * np.sin(2 * np.pi * f0 * 2.0 * t) * np.exp(-t / 0.15) + 0.2 * np.sin(2 * np.pi * f0 * 3.01 * t) * np.exp(-t / 0.08)) * np.exp(-t / 0.45) * _env(len(t), 0.002)
+        return (0.5 * x).astype(np.float32)
     if nom_son == 'pas':  # un pas de course (petit choc sourd)
         x = _note(150, 70, 0.07, dec=0.018) * 0.8
         b = rng.standard_normal(int(0.02 * SR)).astype(np.float32) * np.exp(-np.arange(int(0.02 * SR)) / SR / 0.004) * 0.25
@@ -132,7 +161,8 @@ def synth(nom_son, duree=None):
         return x
     return None
 
-SYNTH = ['boom', 'montee', 'blip', 'ping', 'ding', 'erreur', 'tic', 'battement', 'grondement', 'craquement', 'pas', 'sonnerie', 'disque', 'carillon']
+SYNTH = ['boom', 'montee', 'blip', 'ping', 'ding', 'erreur', 'tic', 'battement', 'grondement', 'craquement', 'pas', 'sonnerie', 'disque', 'carillon',
+         'reveil', 'feu', 'cristal', 'cristal1', 'cristal2', 'cristal3', 'cristal4', 'cristal5']
 FICHIERS = {os.path.splitext(os.path.basename(f))[0]: f for f in glob.glob(os.path.join(RACINE, 'sons', '*.wav'))}
 _cache, _tour = {}, {'pop': 0, 'piece': 0}
 
@@ -186,12 +216,15 @@ if not os.path.isabs(chemin):
 if not os.path.exists(chemin):
     sys.exit(f'❌ Je ne trouve pas src/videos/{nom}/bruitages.txt (la liste des sons à placer).')
 bus = np.zeros((int((DUREE + 2) * SR), 2), np.float32)
-journal = []
+journal, silences = [], []
 for num, ligne in enumerate(open(chemin, encoding='utf-8'), 1):
-    ligne = ligne.split('//')[0].strip() if ligne.strip().startswith('//') else ligne.strip()
+    ligne = ligne.split('//')[0].strip()   # « // » : commentaire, en début de ligne ou après le son
     if not ligne:
         continue
     p = ligne.split()
+    if p[0] == 'silence':   # « silence @29.34 @29.86 » : aucun bruitage entre ces deux instants (même la fin d'un son plus tôt)
+        silences.append((float(p[1].lstrip('@')), float(p[2].lstrip('@'))))
+        continue
     try:
         if p[0].startswith('@'):
             t = float(p[0][1:]); reste = p[1:]
@@ -224,6 +257,13 @@ for num, ligne in enumerate(open(chemin, encoding='utf-8'), 1):
     i1 = min(len(bus), i0 + len(a))
     bus[i0:i1] += a[:i1 - i0]
     journal.append((t, vrai, vol))
+
+for (a_, b_) in silences:
+    f = int(0.01 * SR); i0, i1 = int(a_ * SR), int(b_ * SR)
+    g = np.ones(len(bus), np.float32); g[i0:i1] = 0
+    g[max(0, i0 - f):i0] = np.linspace(1, 0, i0 - max(0, i0 - f))
+    bus *= g[:, None]
+    print(f'  silence de {a_:.2f} à {b_:.2f} s')
 
 bus = bus[:int(DUREE * SR)]
 pic = np.abs(bus).max()

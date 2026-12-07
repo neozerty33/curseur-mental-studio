@@ -1,0 +1,39 @@
+// LA MUSIQUE À NIVEAU FIXE (règles son de Fabian, validées sur « scandale ») — lue par « npm run mix-fixe -- reveille-toi »
+// Synthtopia Pt. 28 : drop 1 à 5,138 s, drop 2 à 47,953 s (attaque de la grosse caisse) ;
+// partie énergique 5,1 → 42 s et 47,9 → 85,7 s. Musique constante et bien audible du début à la fin.
+morceau = medias/reveille-toi/musique.mp3
+niveau = -6                       // 6 dB sous la voix, du début à la fin
+reference = 5.124 42.0
+
+// HOOK : on entre directement sur le drop 1 (le réveil sonne sur la grosse caisse)
+depart @0 5.128
+// DROP 1 « t'es à ÇA de tout changer PUTAIN ! » : coupure de 0,4 s, puis le drop pile sur le mot
+drop 8 putain 47.953 coupure 0.40
+// DROP 2 « ce soit juste TOI PUTAIN ! »
+drop 14 putain 5.138 coupure 0.40
+// « Regarde. » : silence total d'une demi-seconde sur l'écran noir, puis la relance sur la grosse caisse
+drop @29.86 47.953 coupure 0.50
+// DROP 3 « que ça MARCHE PUTAIN ! »
+drop 28 putain 5.138 coupure 0.40
+// DROP 4 « alors commence MAINTENANT ! »
+drop 33 maintenant 47.953 coupure 0.40
+
+// les mots criés : +2 dB pile sur l'impact (avec un slam dans les bruitages)
+bosse 0 reveilletoi
+bosse 1 vingtquatre
+bosse 3 exactement
+bosse 3 pas
+bosse 4 toi
+bosse 4 besoin
+bosse 6 dur
+bosse 7 bien
+bosse 8 ca
+bosse 11 compte
+bosse 12 change
+bosse 14 toi
+bosse 20 fais
+bosse 23 toi
+bosse 27 decollent
+bosse 28 marche
+bosse 32 scrollaient
+bosse 37 resultats

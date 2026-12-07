@@ -214,7 +214,7 @@ const heros = (t: number): Etat => {
   }
   if (t < Q.CHAQUE3 - 0.15) return {x: O4 + 1560, y: -1100, pose: t < Q.COMPTE + 0.25 ? P.regarde : PZ.stand, expr: {colere: 0.6, t}};
   if (t < Q.JUSQUA - 0.15) { // il traverse les 3 cadres : blanc → contour doré → aura dorée
-    const x = lerp(O4 + 1560, O4 + 2650, eInOut(prog(t, Q.CHAQUE3 - 0.15, Q.CHANGE - Q.CHAQUE3 + 0.1)));
+    const x = lerp(O4 + 1560, O4 + 2650, prog(t, Q.CHAQUE3 - 0.15, Q.CHANGE - Q.CHAQUE3 + 0.1)); // à vitesse régulière : un cadre toutes les 0,19 s
     const rim = x > O4 + 2220 ? COUL.or : undefined, aura = x > O4 + 2420 ? 1 : 0;
     return {x, y: -1100, pose: x < O4 + 2645 ? marche(t) : P.fier, rim, aura, expr: {colere: 0.3, coin: x > O4 + 2220 ? 1 : 0, t}};
   }
