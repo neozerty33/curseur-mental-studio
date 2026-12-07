@@ -32,9 +32,10 @@ Ne garde jamais un travail seulement sur la machine.
 Le détail et les mesures sont dans `docs/LISTE_decisions_et_assets.md`, section 13.
 
 **Dessin**
-1. **Formes simples, épurées et belles par défaut**, sauf indication contraire de Fabian.
-   - Un objet = quelques formes de base bien proportionnées, des contours nets, des aplats.
-   - Pas d'effets en trop. Exemple : la jauge = un tube-capsule + un bouchon + des graduations.
+1. **Objets détaillés, style « montre de luxe / billet gravé »** (demande de Fabian du 07/12/2026, remplace « formes simples »).
+   - Trois niveaux : une forme forte et lisible, des détails intérieurs (gravures, graduations, chiffres), des micro-textures fines (guilloché, hachures, grain, reflets).
+   - Au moins une micro-animation continue par objet, et une idée originale (mécanisme, transformation, surprise).
+   - L'élément principal occupe 50 à 80 % de l'écran. Détail, briques et typographie (Anton pour la scène, JetBrains Mono pour les sous-titres, ombres douces, jamais de contour épais) : **`REGLES_VISUEL.md`**.
 2. **Lumière diffuse et douce** : un halo radial doux + de fins traits de lumière.
    - Recette exacte du flash, fond « poussières en profondeur » et or premium (`#D4AF37`, jamais de jaune vif) : **`REGLES_VISUEL.md`** (référence : capture des téléphones 10K€).
    - Jamais de faisceaux en triangles nets. Les gros faisceaux éventuels sont flous et transparents.

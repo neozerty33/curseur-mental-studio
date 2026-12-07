@@ -396,3 +396,10 @@ Brief complet de Fabian (voix ElevenLabs, script, DA, 10 scènes, son, 8 consign
   - l'or premium : `#D4AF37`, `#F3E2B3`, `#A67C2E`, jamais de jaune vif (thème modifié, donc toute la série) ;
   - contrôle de chaque image : au moins 60 % de pixels sombres (luminance < 80) et aucune zone de jaune vif de plus de 8 %.
 - **Livrée le 07/12/2026** : `medias/reveille-toi/finale.mp4` (1080 × 1920, 60 i/s, 3 976 images, 66,3 s, −13,9 LUFS, crête −1,5 dBTP) ; version allégée sur le Drive.
+- **Retours de Fabian sur la v2 (07/12/2026) → v3** (détail dans `REGLES_VISUEL.md`) :
+  - la pause avant « 24 jours » sonnait bizarre : 0,255 s de silence retirés dans la voix (2 coupes, fondus de 8 ms) ; sous-titres, bruitages et musique recalés ; la vidéo dure maintenant 66,0 s ;
+  - le « 24 » doit « briser l'écran » : il est fait d'engrenages qui tournent, jaillit vers l'écran, le brise (fissures en étoile, verre écrasé, éclats qui tombent) puis retombe ; bruitage `verre` ;
+  - la lumière intense doit arriver quand le perso fusionne : sa meilleure version le rejoint pile sur « PUTAIN » (28,47 s), le flash démarre au contact ;
+  - objets plus gros, plus détaillés, plus créatifs (style montre de luxe / billet gravé) : réveil à fenêtre squelette, éphéméride à spirale (jour de la semaine, mini-calendrier), cible à 7 anneaux + flèche sur « objectifs » (bruitage `fleche`), compteurs à rouleaux (efforts, 1H/2H, +70H, vues ; bruitage `engrenage`), timeline en rail à stations gravées, portes avec la lumière qui filtre, mur aux fissures en éclairs d'or, téléphone à vraie interface et notifications empilées ;
+  - personnage détaillé (sweat à capuche, baskets) avec des motifs gravés lumineux quand il devient doré ;
+  - typographie premium : sous-titres en JetBrains Mono (Regular `#EDE8DC` + mots clés ExtraBold en dégradé or), textes de la scène en Anton, ombres douces, plus de contours épais.
