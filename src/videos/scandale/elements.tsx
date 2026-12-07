@@ -15,7 +15,7 @@ export const OR_CHAUD = '#FFE3A3'; // le côté du jeton : chaud
 // ── Le fond en parallaxe : on recouvre la grille fixe du moteur par une grille qui bouge MOINS vite que le décor ──
 export type Onde = {t0: number; x: number; y: number; col?: string; force?: number; saute?: boolean};
 // vibre : la grille tremble en bloc (en pixels) ; une onde « saute » soulève les points au passage du front (ils sautent puis retombent)
-export const FondParallaxe: React.FC<{cam: CamState; k?: number; t?: number; ondes?: Onde[]; vibre?: number}> = ({cam, k = 0.35, t = 0, ondes = [], vibre = 0}) => {
+export const FondParallaxe: React.FC<{cam: CamState; k?: number; t?: number; ondes?: Onde[]; vibre?: number; pt?: string}> = ({cam, k = 0.35, t = 0, ondes = [], vibre = 0, pt = C.gold}) => {
   const z = cam.z;
   const sp = 45 * Math.pow(z, 0.35); // la grille se resserre moins que le décor quand on dézoome (elle est « loin »)
   const vx = vibre * Math.sin(t * 2 * Math.PI * 21), vy = vibre * Math.cos(t * 2 * Math.PI * 17);
@@ -31,8 +31,8 @@ export const FondParallaxe: React.FC<{cam: CamState; k?: number; t?: number; ond
   return (
     <g transform={`translate(${cam.x} ${cam.y}) scale(${1 / z}) rotate(${-cam.rot}) translate(-540 -960)`}>
       <defs>
-        <pattern id={id} width={sp} height={sp} patternUnits="userSpaceOnUse" patternTransform={`translate(${ox} ${oy})`}><circle cx={sp / 2} cy={sp / 2} r={2.3} fill={C.gold} opacity={0.2} /></pattern>
-        <pattern id={id4} width={sp * 4} height={sp * 4} patternUnits="userSpaceOnUse" patternTransform={`translate(${ox} ${oy})`}><circle cx={sp / 2} cy={sp / 2} r={3.1} fill={C.gold} opacity={0.34} /></pattern>
+        <pattern id={id} width={sp} height={sp} patternUnits="userSpaceOnUse" patternTransform={`translate(${ox} ${oy})`}><circle cx={sp / 2} cy={sp / 2} r={2.3} fill={pt} opacity={0.2} /></pattern>
+        <pattern id={id4} width={sp * 4} height={sp * 4} patternUnits="userSpaceOnUse" patternTransform={`translate(${ox} ${oy})`}><circle cx={sp / 2} cy={sp / 2} r={3.1} fill={pt} opacity={0.34} /></pattern>
         {sauts.length ? (
           <mask id={idm}>
             <rect x={-200} y={-200} width={1480} height={2320} fill="#FFFFFF" />
@@ -60,7 +60,7 @@ export const FondParallaxe: React.FC<{cam: CamState; k?: number; t?: number; ond
             const big = ((a % 4) + 4) % 4 === 0 && ((b % 4) + 4) % 4 === 0;
             const ex = d > 0 ? dx / d : 0, ey = d > 0 ? dy / d : 0;
             const amp = 26 * saut * (w.o.force ?? 1);
-            pts.push(<circle key={a + '_' + b} cx={px + ex * amp} cy={py + ey * amp - 10 * saut} r={(big ? 3.1 : 2.3) * (1 + 0.9 * saut)} fill={saut > 0.35 ? w.o.col ?? C.goldHi : C.gold} opacity={(big ? 0.34 : 0.2) + 0.75 * saut} />);
+            pts.push(<circle key={a + '_' + b} cx={px + ex * amp} cy={py + ey * amp - 10 * saut} r={(big ? 3.1 : 2.3) * (1 + 0.9 * saut)} fill={saut > 0.35 ? w.o.col ?? C.goldHi : pt} opacity={(big ? 0.34 : 0.2) + 0.75 * saut} />);
           }
         }
         return <g key={'s' + i}>{pts}</g>;

@@ -11,36 +11,55 @@ const RIM_COL = '#050505';
 const BLEU = '#A8DBFF'; // sueur, larmes
 
 // L'expression : chaque réglage va de 0 à 1 (on peut les mélanger)
-export type Expr = {surprise?: number; colere?: number; tristesse?: number; joie?: number; cri?: number; machoire?: number; regardBas?: number; sueur?: number; larmes?: number; t?: number; face?: number};
+//   (ajouts du 07/12 pour « réveille-toi » : ferme, miClos, etoiles, spirale, clin, coin, langue, dents, or, choc — tous à 0 par défaut)
+export type Expr = {
+  surprise?: number; colere?: number; tristesse?: number; joie?: number; cri?: number; machoire?: number; regardBas?: number; sueur?: number; larmes?: number; t?: number; face?: number;
+  ferme?: number; miClos?: number; etoiles?: number; spirale?: number; clin?: number; coin?: number; langue?: number; dents?: number; or?: number; choc?: number;
+  etoileCol?: string; traits?: number; rire?: number; // yeux-étoiles (blancs sur un visage doré), larmes de joie en traits, grand sourire ouvert (bouche en D)
+};
+const OR_VIF = '#FFD23F';
+const etoile4 = (x: number, y: number, r: number) => `M${x} ${y - r} L${x + r * 0.28} ${y - r * 0.28} L${x + r} ${y} L${x + r * 0.28} ${y + r * 0.28} L${x} ${y + r} L${x - r * 0.28} ${y + r * 0.28} L${x - r} ${y} L${x - r * 0.28} ${y - r * 0.28} Z`;
 
-// le visage, dessiné dans le repère de la tête (centre 4, −150 ; rayon 24), tourné vers la droite
-export const Visage: React.FC<Expr> = ({surprise = 0, colere = 0, tristesse = 0, joie = 0, cri = 0, machoire = 0, regardBas = 0, sueur = 0, larmes = 0, t = 0, face = 0}) => {
+// le visage, dessiné dans le repère de la tête (centre 4, −150 ; rayon 24), tourné vers la droite (face = 1 : de face)
+export const Visage: React.FC<Expr> = ({surprise = 0, colere = 0, tristesse = 0, joie = 0, cri = 0, machoire = 0, regardBas = 0, sueur = 0, larmes = 0, t = 0, face = 0,
+  ferme = 0, miClos = 0, etoiles = 0, spirale = 0, clin = 0, coin = 0, langue = 0, dents = 0, or = 0, choc = 0, etoileCol = OR_VIF, traits = 0, rire = 0}) => {
   const ink = '#050505';
   const yeux: [number, number][] = [[10, -154], [22, -153]];
   const grands = surprise > 0.5 || cri > 0.5;
   const dy = 3 * regardBas;
   // sourcils : relevés (surprise), froncés vers l'intérieur (colère), tombants à l'extérieur (tristesse)
-  const yS = -162.5 - 3.5 * surprise + 1.5 * colere;
+  const yS = -162.5 - 3.5 * surprise + 1.5 * colere + 1.5 * miClos;
   const pente = 22 * colere - 18 * tristesse;
   // bouche
   const ouv = Math.max(surprise * 0.6, cri, machoire);
+  const oeil = (x: number, y: number, i: number) => {
+    if (etoiles > 0.5) return <path d={etoile4(x, y + dy, 6.5)} fill={etoileCol} stroke={ink} strokeWidth={1.2} />;
+    if (spirale > 0.5) {
+      const pts: string[] = [];
+      for (let k = 0; k <= 26; k++) { const an = k * 0.62 + t * 9 * (i ? -1 : 1), r = 0.4 + k * 0.2; pts.push(`${x + Math.cos(an) * r} ${y + dy + Math.sin(an) * r}`); }
+      return <path d={'M' + pts.join(' L')} fill="none" stroke={ink} strokeWidth={1.4} strokeLinecap="round" />;
+    }
+    if (ferme > 0.5 || (clin > 0.5 && i === 1)) return <path d={`M${x - 3.5} ${y + dy} Q${x} ${y + dy + (joie > 0.3 || coin > 0.3 ? -3 : 3)} ${x + 3.5} ${y + dy}`} fill="none" stroke={ink} strokeWidth={2.2} strokeLinecap="round" />;
+    if (miClos > 0.3) return <g><ellipse cx={x} cy={y + 1.2 + dy} rx={2.9} ry={1.8} fill={ink} /><path d={`M${x - 4} ${y - 0.8 + dy} H${x + 4}`} stroke={ink} strokeWidth={2} strokeLinecap="round" /></g>;
+    if (grands) return <g><circle cx={x} cy={y + dy} r={5.6} fill="#FFFFFF" stroke={ink} strokeWidth={1.8} /><circle cx={x + 1.2} cy={y + 0.6 + dy} r={2.6} fill={ink} />{or > 0.3 ? <circle cx={x + 2.2} cy={y - 1.2 + dy} r={1.3} fill={OR_VIF} /> : null}</g>;
+    return <g><ellipse cx={x} cy={y + dy} rx={2.9} ry={lerp(4.2, 1.4, Math.max(colere * 0.6, joie * 0.7, tristesse * 0.35))} fill={or > 0.3 ? OR_VIF : ink} stroke={or > 0.3 ? ink : 'none'} strokeWidth={0.8} /></g>;
+  };
   return (
     <g transform={face > 0 ? `translate(${-12 * face} 0)` : undefined}>
       {yeux.map(([x, y], i) => (
         <g key={i}>
-          {grands ? (
-            <g>
-              <circle cx={x} cy={y + dy} r={5.6} fill="#FFFFFF" stroke={ink} strokeWidth={1.8} />
-              <circle cx={x + 1.2} cy={y + 0.6 + dy} r={2.6} fill={ink} />
-            </g>
-          ) : (
-            <ellipse cx={x} cy={y + dy} rx={2.9} ry={lerp(4.2, 1.4, Math.max(colere * 0.6, joie * 0.7, tristesse * 0.35))} fill={ink} />
-          )}
-          <path d={`M${x - 5} ${yS + (i ? -1 : 0) - Math.sin((pente * Math.PI) / 180) * 5 * (i ? -1 : 1)} L${x + 5} ${yS + (i ? -1 : 0) + Math.sin((pente * Math.PI) / 180) * 5 * (i ? -1 : 1)}`} stroke={ink} strokeWidth={2.4} strokeLinecap="round" />
+          {oeil(x, y, i)}
+          {etoiles > 0.5 || spirale > 0.5 ? null : <path d={`M${x - 5} ${yS + (i ? -1 : 0) - Math.sin((pente * Math.PI) / 180) * 5 * (i ? -1 : 1)} L${x + 5} ${yS + (i ? -1 : 0) + Math.sin((pente * Math.PI) / 180) * 5 * (i ? -1 : 1)}`} stroke={ink} strokeWidth={2.4} strokeLinecap="round" />}
         </g>
       ))}
-      {ouv > 0.15 ? (
+      {dents > 0.3 ? (
+        <g><rect x={9} y={-142} width={14} height={7} rx={2} fill="#FFFFFF" stroke={ink} strokeWidth={1.8} />{[13.5, 18].map((xx) => <path key={xx} d={`M${xx} -142 V-135`} stroke={ink} strokeWidth={1.2} />)}<path d="M9 -138.5 H23" stroke={ink} strokeWidth={1.1} /></g>
+      ) : rire > 0.3 ? (
+        <path d="M8.5 -143.5 Q16 -128 23.5 -143.5 Z" fill={ink} stroke={ink} strokeWidth={1.2} strokeLinejoin="round" />
+      ) : ouv > 0.15 ? (
         <ellipse cx={16} cy={-139 + 3 * machoire} rx={3.2 + 2.6 * Math.max(cri, machoire * 0.5)} ry={2.5 + 7 * ouv} fill={ink} />
+      ) : coin > 0.3 ? (
+        <path d="M11 -139.5 Q17 -138.5 22 -143" fill="none" stroke={ink} strokeWidth={2.4} strokeLinecap="round" />
       ) : joie > 0.3 ? (
         <path d="M10 -141 Q16 -135 22 -141" fill="none" stroke={ink} strokeWidth={2.4} strokeLinecap="round" />
       ) : tristesse > 0.3 ? (
@@ -48,6 +67,7 @@ export const Visage: React.FC<Expr> = ({surprise = 0, colere = 0, tristesse = 0,
       ) : (
         <path d={`M10 -139 H${21 - 3 * colere}`} stroke={ink} strokeWidth={2.4} strokeLinecap="round" />
       )}
+      {langue > 0.3 ? <path d="M20 -139 q4 1 4 5 q-3 3 -5 -1 Z" fill="#FF6CB8" stroke={ink} strokeWidth={1.2} /> : null}
       {/* la sueur : une goutte qui glisse derrière la tête */}
       {sueur > 0.01 ? (
         <path d={`M${-17} ${-164 + 10 * ((t * 1.2) % 1)} q-5 8 0 11 q5 -3 0 -11 Z`} fill={BLEU} stroke="#FFFFFF" strokeWidth={0.8} opacity={sueur} />
@@ -56,6 +76,17 @@ export const Visage: React.FC<Expr> = ({surprise = 0, colere = 0, tristesse = 0,
       {larmes > 0.01 ? [0, 1].map((k) => {
         const ph = (t * 0.9 + k * 0.5) % 1;
         return <path key={k} d={`M${22} ${-148 + 26 * ph} q-3 5 0 7 q3 -2 0 -7 Z`} fill={BLEU} opacity={larmes * (1 - ph)} />;
+      }) : null}
+      {/* les larmes de joie, en traits qui coulent des yeux */}
+      {traits > 0.01 ? yeux.map(([x, y], i) => [0, 1].map((k) => {
+        const ph = (t * 2.2 + k * 0.5 + i * 0.25) % 1;
+        return <path key={`${i}${k}`} d={`M${x + (i ? 3 : -3)} ${y + 5 + 14 * ph} q${i ? 2 : -2} 4 0 7`} fill="none" stroke="#4FC3D0" strokeWidth={2} strokeLinecap="round" opacity={traits * (1 - ph)} />;
+      })) : null}
+      {/* les traits de choc autour de la tête */}
+      {choc > 0.01 ? Array.from({length: 8}).map((_, k) => {
+        const an = -Math.PI * 0.95 + (k / 7) * Math.PI * 0.9 + 0.05 * Math.sin(t * 40 + k);
+        const r0 = 30 + 2 * Math.sin(t * 50 + k), r1 = r0 + 9 * choc;
+        return <path key={'c' + k} d={`M${4 + Math.cos(an) * r0} ${-150 + Math.sin(an) * r0} L${4 + Math.cos(an) * r1} ${-150 + Math.sin(an) * r1}`} stroke={ink === '#050505' ? '#F2F2F2' : ink} strokeWidth={2.6} strokeLinecap="round" />;
       }) : null}
     </g>
   );
@@ -72,7 +103,7 @@ const doigtsD = ([u, b]: [number, number], ouv: number) => {
   }).join(' ') + ` M${hx} ${hy} l${Math.sin(fo - 1.4 * ouv) * 7} ${Math.cos(fo - 1.4 * ouv) * 7}`;
 };
 
-export const Bonhomme: React.FC<{x: number; y: number; s: number; pose: PoseSet; fill?: string; op?: number; flip?: boolean; lean?: number; nod?: number; gold?: number; bob?: number; id?: string; expr?: Expr; doigts?: number; glow?: boolean}> = ({x, y, s, pose, fill = C.fg, op = 1, flip = false, lean = 0, nod = 0, gold = 0, bob = 0, id = 'b', expr, doigts = 0, glow = true}) => {
+export const Bonhomme: React.FC<{x: number; y: number; s: number; pose: PoseSet; fill?: string; op?: number; flip?: boolean; lean?: number; nod?: number; gold?: number; bob?: number; id?: string; expr?: Expr; doigts?: number; glow?: boolean; rim?: string; aura?: number}> = ({x, y, s, pose, fill = C.fg, op = 1, flip = false, lean = 0, nod = 0, gold = 0, bob = 0, id = 'b', expr, doigts = 0, glow = true, rim = RIM_COL, aura = 0}) => {
   if (op <= 0.01) return null;
   const nd = (pose.nod ?? 0) + nod;
   const back = (col: string, ex: number) => (
@@ -97,7 +128,8 @@ export const Bonhomme: React.FC<{x: number; y: number; s: number; pose: PoseSet;
     <g opacity={op}>
       <g transform={`translate(${x} ${y + bob}) scale(${flip ? -s : s} ${s}) rotate(${(pose.lean ?? 0) + lean} 0 -20)`}>
         {glow ? <g filter={`url(#glow${FID})`}>{back(col, 0)}{front(col, 0)}</g> : null}
-        {back(RIM_COL, RIM)}
+        {aura > 0.01 ? <g opacity={0.55 * aura}>{back('#FFD23F', 26)}{front('#FFD23F', 26)}</g> : null}
+        {back(rim, RIM)}
         {back(fill, 0)}
         {gold > 0.01 ? (
           <>
@@ -106,7 +138,7 @@ export const Bonhomme: React.FC<{x: number; y: number; s: number; pose: PoseSet;
           </>
         ) : null}
         {expr ? <g transform={`rotate(${nd} 0 -126)`}><Visage {...expr} /></g> : null}
-        {front(RIM_COL, RIM)}
+        {front(rim, RIM)}
         {front(fill, 0)}
         {gold > 0.01 ? <g clipPath={`url(#${cid})`}>{front(CG, 0)}</g> : null}
       </g>

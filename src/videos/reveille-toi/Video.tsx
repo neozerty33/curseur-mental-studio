@@ -1,48 +1,28 @@
 // ═══════════════════════════════════════════════════════════════════════════
-//  VIDÉO « reveille-toi » — le squelette de départ (créé par « npm run nouvelle »).
-//  Même plan que la vidéo d'exemple (src/videos/exemple/Video.tsx) : ANCRES → MONDE → CAMÉRA → SCÈNES → IMPACTS → VIDÉO.
-//  Demande à Claude de remplir chaque partie, mot par mot (prompts du module 5 du guide).
+//  VIDÉO « RÉVEILLE-TOI, 24 JOURS AVANT 2027 » (07/12/2026) — voix, script et brief de Fabian.
+//  Organisation : objets.tsx (les objets flat) · scenes.tsx (ancres, personnage, scènes, caméra, impacts) · Video.tsx.
+//  Pas de flashs ni de voiles du moteur (ce sont des dégradés) : les explosions de lumière sont dessinées en aplats dans scenes.tsx.
 // ═══════════════════════════════════════════════════════════════════════════
 import React from 'react';
-import {Cadre, Flash, Secousse} from '../../engine/Cadre';
-import {CamState, creerCamera, P, Seg} from '../../engine/camera';
-import {EASE_MOVE, EASE_WHIP, bosse} from '../../engine/maths';
-import {creerAncres, dureeVideo} from '../../engine/mots';
-import {Symbole} from '../../engine/Symbole';
-import {Voile} from '../../engine/Lumiere';
+import {AbsoluteFill, useCurrentFrame} from 'remotion';
+import {FPS} from '../../theme';
+import {Cadre} from '../../engine/Cadre';
+import {CamState} from '../../engine/camera';
+import {Hud} from '../../engine/Hud';
 import {BLOCS} from './mots';
+import {camera as cam0, DUREE, Scene, SECOUSSES, T_BOUCLE} from './scenes';
+export {DUREE};
 
-// ── 1. LES ANCRES : a(n° du bloc, 'mot') = le moment où ce mot est prononcé ──
-const a = creerAncres(BLOCS);
-export const DUREE = dureeVideo(BLOCS);
-const Q = {
-  DEBUT: a(0, 'remplace'),
+// la boucle : après le dernier flash doré, cut sec sur le réveil du début qui sonne (le temps rejoint 0 pile à la fin)
+const camera = (t: number): CamState => (t >= T_BOUCLE ? cam0(t - DUREE) : cam0(t));
+const scene = (t: number, cam: CamState) => (t >= T_BOUCLE ? Scene(t - DUREE, cam) : Scene(t, cam));
+
+export const Video_ReveilleToi: React.FC = () => {
+  const t = useCurrentFrame() / FPS;
+  return (
+    <AbsoluteFill>
+      <Cadre blocs={BLOCS} duree={DUREE} camera={camera} scene={scene} secousses={SECOUSSES} nom="reveille-toi" flou={0.25} />
+      <Hud t={t} serie="CURSEUR MENTAL" etiquette="24 JOURS" />
+    </AbsoluteFill>
+  );
 };
-
-// ── 2. LE MONDE : un décor par idée, posés côte à côte ──
-const Z1 = 0;
-
-// ── 3. LA CAMÉRA : un mouvement par idée, calé sur les mots ──
-const SEGS: Seg[] = [
-  {s: Q.DEBUT - 0.05, d: 0.14, e: EASE_WHIP, to: P(Z1, -760, 1.08), drift: 0},
-  {s: Q.DEBUT + 0.3, d: 0.5, e: EASE_MOVE, to: P(Z1, -760, 1.0), drift: 0.02},
-];
-const camera = creerCamera({x: Z1, y: -760, z: 1.0}, SEGS, DUREE);
-
-// ── 4. LES SCÈNES ──
-const Scene = (t: number, _cam: CamState) => (
-  <g>
-    <Symbole t={t} x={Z1} y={-760} taille={0.8} lum={1 + bosse(t, Q.DEBUT, 0.4, 0.3)} reflets={[[0.2, 0.6]]} />
-  </g>
-);
-
-// ── 5. LES IMPACTS ──
-const FLASHS: Flash[] = [];
-const VOILES: Voile[] = [];
-const SECOUSSES: Secousse[] = [];
-
-// ── 6. LA VIDÉO ──
-export const Video_ReveilleToi: React.FC = () => (
-  <Cadre blocs={BLOCS} duree={DUREE} camera={camera} scene={Scene} flashs={FLASHS} voiles={VOILES} secousses={SECOUSSES}
-    nom="reveille-toi" hud={{serie: 'MA SÉRIE', etiquette: 'REVEILLE TOI', bosses: []}} />
-);
