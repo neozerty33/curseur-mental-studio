@@ -231,7 +231,7 @@ export const Mur: React.FC<{x: number; y: number; w: number; h: number; ouvre: n
   const zig = (dx: number) => `M${dx} ${-h} ${Array.from({length: 9}).map((_, k) => `L${dx + (k % 2 ? 26 : -22) * (0.5 + 0.5 * rnd(k + 900))} ${-h + (h * (k + 1)) / 9}`).join(' ')}`;
   const moitie = (cote: number) => (
     <g transform={`translate(${cote * ouvre * w * 0.55} 0)`}>
-      <rect x={cote < 0 ? -w / 2 : 0} y={-h} width={w / 2} height={h} fill={COUL.grisF} stroke={COUL.blanc} strokeWidth={4} {...T} />
+      <rect x={cote < 0 ? -w / 2 : 0} y={-h} width={w / 2} height={h} fill="#363636" stroke={COUL.blanc} strokeWidth={4} {...T} />
       {Array.from({length: 7}).map((_, r) => (
         <g key={r}>
           <path d={`M${cote < 0 ? -w / 2 : 0} ${-h + (h * (r + 1)) / 8} h${w / 2}`} stroke={COUL.encre} strokeWidth={4} {...T} />

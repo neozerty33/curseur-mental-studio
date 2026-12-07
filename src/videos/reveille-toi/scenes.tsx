@@ -341,7 +341,7 @@ const S2: React.FC<{t: number}> = ({t}) => {
 };
 
 const S3: React.FC<{t: number}> = ({t}) => {
-  if (t < Q.TOI1 - 0.3 || t > T_S4 + 0.02) return null;
+  if (t < Q.TOI1 - 0.3 || t >= T_S4) return null;
   const cercle = eOut(prog(t, Q.TOI1 + 0.05, 0.6)) * (1 - prog(t, Q.DOUTE - 0.5, 0.15));
   const chemins = win(t, Q.DOUTE - 0.5, Q.MEME2 - 0.1, 0.15, 0.1);
   const pince = win(t, Q.TES - 0.1, Q.CHANGER - 0.2, 0.06, 0.06);
