@@ -388,4 +388,11 @@ Brief complet de Fabian (voix ElevenLabs, script, DA, 10 scènes, son, 8 consign
 - **Son** : `musique_fixe.txt` (départ sur le drop 1, drops sur les 3 « PUTAIN » et « MAINTENANT », coupure 0,4 s ; « Regarde » = demi-seconde de silence total, musique ET bruitages, puis relance), 18 bosses +2 dB sur les mots criés ; 342 bruitages (slams sur chaque mot crié et chaque JOUR X, ding de cristal montant do-mi-sol-do-mi sur les plateformes et les cadres, réveil au début et à la boucle, feux d'artifice, pop sur les bulles GO). Mix −13,9 LUFS / −1,5 dBTP, loudnorm linéaire une seule fois.
 - **Nouveaux outils** : bruitages `reveil` (vieux réveil mécanique, durée en 5e nombre), `feu`, `cristal1…5` ; consigne `silence @a @b` ; commentaires « // » acceptés en fin de ligne.
 - **Boucle** : après le clin d'œil et le dernier flash doré, cut sec sur le réveil du début qui sonne (le temps rejoint 0 pile à la fin).
+- **Retours de Fabian sur la 1re version (07/12/2026)** → `REGLES_VISUEL.md` :
+  - les flashs en aplats faisaient « cartoon cheap » : place à la recette de la capture des téléphones 10K€, avec halo radial (dégradé, seule exception au « zéro dégradé »), rayons et anneaux fins, particules, lueur des contours proches et luminosité ×1,3 au maximum ;
+  - le drop 1 reste dans la lumière jusqu'à 18,0 s ;
+  - le flash final est sur « tes RÉSULTATS », sur le téléphone, avec les vues qui passent de 0 à 1M, puis le clin d'œil dans la lumière qui décroît ;
+  - le fond devient des poussières sur 3 profondeurs (`src/components/poussiere.tsx`), éclairées en or près du personnage doré et des flashs ;
+  - l'or premium : `#D4AF37`, `#F3E2B3`, `#A67C2E`, jamais de jaune vif (thème modifié, donc toute la série) ;
+  - contrôle de chaque image : au moins 60 % de pixels sombres (luminance < 80) et aucune zone de jaune vif de plus de 8 %.
 - **Livrée le 07/12/2026** : `medias/reveille-toi/finale.mp4` (1080 × 1920, 60 i/s, 3 976 images, 66,3 s, −13,9 LUFS, crête −1,5 dBTP) ; version allégée sur le Drive.

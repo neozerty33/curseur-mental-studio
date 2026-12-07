@@ -1,14 +1,14 @@
 // ═══════════════════════════════════════════════════════════════════════════
 //  « RÉVEILLE-TOI » — les objets, en flat dessiné : aplats unis, contours nets de 4 px (épaisseur fixe à l'écran,
 //  quel que soit le zoom), zéro dégradé, zéro biseau, zéro ombre, zéro image réaliste.
-//  Couleurs : blanc (le héros), gris et teal (les autres), or (la réussite uniquement), rouge (l'interdit).
+//  Couleurs : blanc (le héros), gris et teal (les autres), or premium (la réussite uniquement), rouge (l'interdit).
 // ═══════════════════════════════════════════════════════════════════════════
 import React from 'react';
 import {clamp, eOut, lerp, prog, rnd} from '../../engine/maths';
 
 export const COUL = {
   noir: '#0B0B0B', encre: '#050505', blanc: '#F2F2F2', gris: '#8A8A8A', grisF: '#4A4A4A', teal: '#4FC3D0',
-  or: '#FFD23F', orC: '#FFE89A', rouge: '#E23B3B', rose: '#FF6CB8',
+  or: '#D4AF37', orC: '#F3E2B3', orF: '#A67C2E', rouge: '#E23B3B', rose: '#FF6CB8', // l'or premium : principal, champagne, profond
 };
 // le contour : 4 px à l'écran, toujours (vector-effect)
 export const T = {vectorEffect: 'non-scaling-stroke' as const, strokeLinejoin: 'round' as const, strokeLinecap: 'round' as const};
@@ -242,18 +242,6 @@ export const Mur: React.FC<{x: number; y: number; w: number; h: number; ouvre: n
   );
   return (
     <g transform={`translate(${x} ${y})`}>
-      {ouvre > 0.01 ? (
-        <g opacity={lumiere}>
-          <defs><clipPath id={`ouv${Math.round(w)}`}><rect x={-w * 0.55 * ouvre} y={-h} width={w * 1.1 * ouvre} height={h} /></clipPath></defs>
-          <g clipPath={`url(#ouv${Math.round(w)})`}>
-            <rect x={-w * 0.55 * ouvre} y={-h} width={w * 1.1 * ouvre} height={h} fill={COUL.or} />
-            {Array.from({length: 12}).map((_, k) => {
-              const a0 = (k / 12) * Math.PI * 2 + ouvre * 0.6, a1 = a0 + Math.PI / 12;
-              return <path key={k} d={`M0 ${-h / 2} L${Math.cos(a0) * 3000} ${-h / 2 + Math.sin(a0) * 3000} L${Math.cos(a1) * 3000} ${-h / 2 + Math.sin(a1) * 3000} Z`} fill={COUL.orC} />;
-            })}
-          </g>
-        </g>
-      ) : null}
       {moitie(-1)}
       {moitie(1)}
       {fissure > 0.01 && ouvre < 0.05 ? (
@@ -369,7 +357,7 @@ export const Vitesse: React.FC<{x: number; y: number; t: number; op?: number; se
 // ── un crayon (dans la bouche des « résolutions ») ──
 export const Crayon: React.FC<{x: number; y: number; s: number; rot?: number}> = ({x, y, s, rot = 0}) => (
   <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
-    <path d="M0 -6 H46 V6 H0 Z" fill="#E8C46A" stroke={COUL.encre} strokeWidth={2} {...T} />
+    <path d="M0 -6 H46 V6 H0 Z" fill="#C9A45C" stroke={COUL.encre} strokeWidth={2} {...T} />
     <path d="M46 -6 L60 0 L46 6 Z" fill={COUL.blanc} stroke={COUL.encre} strokeWidth={2} {...T} />
     <path d="M0 -6 H-8 V6 H0 Z" fill={COUL.rose} stroke={COUL.encre} strokeWidth={2} {...T} />
   </g>
@@ -544,7 +532,7 @@ export const Feuille: React.FC<{x: number; y: number; s: number; rot?: number}> 
 );
 
 // ── le post publié : ses 3 victoires (reflet doré, copie VALIDÉE, 1M vues) ──
-export const Post: React.FC<{x: number; y: number; s: number; t: number; likes: number}> = ({x, y, s, t, likes}) =>
+export const Post: React.FC<{x: number; y: number; s: number; t: number; likes: number; vues?: number; txtVues?: string}> = ({x, y, s, t, likes, vues = 1e6, txtVues = '1M'}) =>
   s > 0.01 ? (
     <g transform={`translate(${x} ${y}) scale(${s})`}>
       <rect x={-260} y={-420} width={520} height={840} rx={56} fill={COUL.noir} stroke={COUL.blanc} strokeWidth={4} {...T} />
@@ -554,7 +542,7 @@ export const Post: React.FC<{x: number; y: number; s: number; t: number; likes: 
       {/* 2. la copie VALIDÉE */}
       <g transform="translate(110 -210)"><rect x={-80} y={-100} width={160} height={200} rx={10} fill={COUL.blanc} stroke={COUL.encre} strokeWidth={4} {...T} /><g transform="rotate(-14)"><rect x={-74} y={-22} width={148} height={44} rx={6} fill="none" stroke={COUL.or} strokeWidth={6} {...T} /><text x={0} y={12} textAnchor="middle" fontFamily="JB" fontWeight={800} fontSize={28} fill={COUL.or}>VALIDÉE</text></g></g>
       {/* 3. le compteur de vues */}
-      <g transform="translate(0 80)"><rect x={-180} y={-60} width={360} height={120} rx={20} fill={COUL.noir} stroke={COUL.or} strokeWidth={4} {...T} /><path d="M-130 0 q30 -34 60 0 q-30 34 -60 0 Z" fill="none" stroke={COUL.or} strokeWidth={5} {...T} /><circle cx={-100} cy={0} r={9} fill={COUL.or} /><text x={50} y={24} textAnchor="middle" fontFamily="SG" fontWeight={700} fontSize={70} fill={COUL.or}>1M</text></g>
+      <g transform="translate(0 80)"><rect x={-180} y={-60} width={360} height={120} rx={20} fill={COUL.noir} stroke={COUL.or} strokeWidth={4} {...T} /><path d="M-130 0 q30 -34 60 0 q-30 34 -60 0 Z" fill="none" stroke={COUL.or} strokeWidth={5} {...T} /><circle cx={-100} cy={0} r={9} fill={COUL.or} /><text x={50} y={24} textAnchor="middle" fontFamily="SG" fontWeight={700} fontSize={70} fill={vues >= 1e6 ? COUL.or : COUL.blanc}>{txtVues}</text></g>
       {/* les likes */}
       <g transform="translate(0 330)"><path d="M-20 -14 a18 18 0 0 1 36 0 a18 18 0 0 1 36 0 q0 26 -36 50 q-36 -24 -36 -50 Z" transform="translate(-170 0)" fill={COUL.rose} stroke={COUL.encre} strokeWidth={3} {...T} /><text x={40} y={22} textAnchor="middle" fontFamily="SG" fontWeight={700} fontSize={62} fill={COUL.blanc}>{Math.round(likes).toLocaleString('fr-FR')}</text></g>
       {t < 0 ? null : null}

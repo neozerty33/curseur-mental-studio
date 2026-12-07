@@ -16,14 +16,15 @@ export const VO = 0.25;
 // Change ce seul mot, et toute la vidéo change de teinte (sous-titres, objets, lueurs, fond…).
 export const PALETTE: 'or' | 'emeraude' | 'cyan' | 'argent' = 'or';
 const PALETTES = {
-  or: {accent: '#E9C77B', clair: '#FFE3A3', plein: '#F4C350', sombre: '#B8892A', fonce: '#7A5A10', lumiere: '#FFF4D6'},
+  // l'or premium (Fabian, 07/12/2026) : chaud, légèrement champagne, jamais jaune vif — #D4AF37 principal, #F3E2B3 champagne, #A67C2E profond
+  or: {accent: '#D4AF37', clair: '#F3E2B3', plein: '#D4AF37', sombre: '#A67C2E', fonce: '#6B4F1D', lumiere: '#FFF4D6'},
   emeraude: {accent: '#6FD3A0', clair: '#B4F7D2', plein: '#3FCB86', sombre: '#1F8A57', fonce: '#0E4F31', lumiere: '#E6FFF1'},
   cyan: {accent: '#6FC2E8', clair: '#B3E8FF', plein: '#4DB5FF', sombre: '#1E6FA8', fonce: '#0B3D63', lumiere: '#E6F7FF'},
   argent: {accent: '#BFC6D0', clair: '#EEF2F7', plein: '#D7DCE3', sombre: '#8D949E', fonce: '#4B5058', lumiere: '#FFFFFF'},
 };
 const P = PALETTES[PALETTE];
 
-// transforme une couleur « #RRGGBB » en version transparente : teinte('#FFE3A3', 0.5)
+// transforme une couleur « #RRGGBB » en version transparente : teinte('#F3E2B3', 0.5)
 export const teinte = (hex: string, a: number) =>
   `rgba(${parseInt(hex.slice(1, 3), 16)},${parseInt(hex.slice(3, 5), 16)},${parseInt(hex.slice(5, 7), 16)},${a})`;
 
@@ -44,7 +45,7 @@ export const GOLD_DK = P.fonce;
 export const ROUGE = '#FF5A5A'; // danger, tampons, « non »
 export const GRIS = '#8A8A8A'; // ce qui est éteint, perdu
 export const VIOLET = '#9B5CFF'; // tempête, mystère
-export const SQUAD = ['#FFE3A3', '#57E389', '#4DB5FF', '#FF6CB8']; // toi (doré) + 3 amis
+export const SQUAD = ['#F3E2B3', '#57E389', '#4DB5FF', '#FF6CB8']; // toi (doré) + 3 amis
 
 // Les polices (fichiers dans public/fonts/)
 export const POLICE_MONO = 'JB'; // JetBrains Mono : sous-titres, HUD, étiquettes

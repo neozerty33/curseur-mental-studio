@@ -354,6 +354,22 @@ silence @29.34 @29.86
 37 resultats   coup           -1
 37 resultats   boom           -3
 37 resultats 0.02 jackpot     -8             // les likes explosent
+37 resultats 0.03 carillon    -9             // la lumière du téléphone
+37 resultats 0.06 etincelles  -10
+@63.89          blip           -19            // les vues : 0 → 1M
+@63.94          blip           -19            // les vues : 0 → 1M
+@63.99          blip           -19            // les vues : 0 → 1M
+@64.04          blip           -18            // les vues : 0 → 1M
+@64.09          blip           -18            // les vues : 0 → 1M
+@64.14          blip           -18            // les vues : 0 → 1M
+@64.19          blip           -17            // les vues : 0 → 1M
+@64.24          blip           -17            // les vues : 0 → 1M
+@64.29          blip           -17            // les vues : 0 → 1M
+@64.34          blip           -16            // les vues : 0 → 1M
+@64.39          blip           -16            // les vues : 0 → 1M
+@64.44          blip           -16            // les vues : 0 → 1M
+@64.49          blip           -15            // les vues : 0 → 1M
+@64.54          blip           -15            // les vues : 0 → 1M
 @63.89          pop            -12
 @63.97          pop            -12
 @64.05          pop            -12
@@ -361,8 +377,5 @@ silence @29.34 @29.86
 @64.21          pop            -12
 @64.29          pop            -12
 @64.60         blip           -6             // clin d'œil
-@64.95         impact_grave   +2             // le dernier flash doré
-@64.95         boom           -2
-@64.95         etincelles     -6
 @65.427        impact_grave   -2             // cut sec : le réveil du début (la boucle)
 @65.427        reveil         -3   0.84

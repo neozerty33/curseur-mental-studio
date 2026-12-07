@@ -36,9 +36,10 @@ Le détail et les mesures sont dans `docs/LISTE_decisions_et_assets.md`, section
    - Un objet = quelques formes de base bien proportionnées, des contours nets, des aplats.
    - Pas d'effets en trop. Exemple : la jauge = un tube-capsule + un bouchon + des graduations.
 2. **Lumière diffuse et douce** : un halo radial doux + de fins traits de lumière.
+   - Recette exacte du flash, fond « poussières en profondeur » et or premium (`#D4AF37`, jamais de jaune vif) : **`REGLES_VISUEL.md`** (référence : capture des téléphones 10K€).
    - Jamais de faisceaux en triangles nets. Les gros faisceaux éventuels sont flous et transparents.
 3. **Le jeton ne reste jamais à plat.** Il tourne sur lui-même en continu, lentement : un demi-tour toutes les 1,3 s (2,4 rad/s), et on voit sa tranche dorée.
-   - Son éclat est une teinte jaune posée SUR le jeton, jamais un disque autour.
+   - Son éclat est une teinte or champagne (`#F3E2B3`) posée SUR le jeton, jamais un disque autour.
 4. **Fond noir partout.** Un visuel de fond seulement quand Fabian le demande.
 
 **Méthode**

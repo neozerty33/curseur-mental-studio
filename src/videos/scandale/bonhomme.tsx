@@ -17,7 +17,7 @@ export type Expr = {
   ferme?: number; miClos?: number; etoiles?: number; spirale?: number; clin?: number; coin?: number; langue?: number; dents?: number; or?: number; choc?: number;
   etoileCol?: string; traits?: number; rire?: number; // yeux-étoiles (blancs sur un visage doré), larmes de joie en traits, grand sourire ouvert (bouche en D)
 };
-const OR_VIF = '#FFD23F';
+const OR_VIF = '#D4AF37'; // l'or premium (jamais de jaune vif)
 const etoile4 = (x: number, y: number, r: number) => `M${x} ${y - r} L${x + r * 0.28} ${y - r * 0.28} L${x + r} ${y} L${x + r * 0.28} ${y + r * 0.28} L${x} ${y + r} L${x - r * 0.28} ${y + r * 0.28} L${x - r} ${y} L${x - r * 0.28} ${y - r * 0.28} Z`;
 
 // le visage, dessiné dans le repère de la tête (centre 4, −150 ; rayon 24), tourné vers la droite (face = 1 : de face)
@@ -128,7 +128,7 @@ export const Bonhomme: React.FC<{x: number; y: number; s: number; pose: PoseSet;
     <g opacity={op}>
       <g transform={`translate(${x} ${y + bob}) scale(${flip ? -s : s} ${s}) rotate(${(pose.lean ?? 0) + lean} 0 -20)`}>
         {glow ? <g filter={`url(#glow${FID})`}>{back(col, 0)}{front(col, 0)}</g> : null}
-        {aura > 0.01 ? <g opacity={0.55 * aura}>{back('#FFD23F', 26)}{front('#FFD23F', 26)}</g> : null}
+        {aura > 0.01 ? <g opacity={0.55 * aura}>{back(OR_VIF, 26)}{front(OR_VIF, 26)}</g> : null}
         {back(rim, RIM)}
         {back(fill, 0)}
         {gold > 0.01 ? (

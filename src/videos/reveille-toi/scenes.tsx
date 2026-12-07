@@ -16,13 +16,14 @@ import {mixPose, PoseSet, PZ, runPose} from '../../components/personnages';
 import {FID, PS} from '../../components/_base';
 import {camCles, Cle, K, lin, net, Num, vise} from '../../components/cles';
 import {Bonhomme, Expr} from '../scandale/bonhomme';
-import {FondParallaxe, Onde} from '../scandale/elements';
+import {aLEcran, LumierePoints, Poussiere} from '../../components/poussiere';
 import {BLOCS} from './mots';
 import {
   Bloc, Bulle, Bulletin, CercleLumiere, ChampCommentaire, Coeur, Compteur, COUL, Crayon, CroixRouge, Dalle, EcranMontage, EPH, Ephemeride,
-  etoile4, Explosion, FeuArtifice, Feuille, Fusee, GrosChiffre, Haltere, IconePorte, Lit, LivreGeant, MainPince, Miroir, Mur, Objectif,
+  etoile4, FeuArtifice, Feuille, Fusee, GrosChiffre, Haltere, IconePorte, Lit, LivreGeant, MainPince, Miroir, Mur, Objectif,
   PageEph, Pancarte, Porte, Portail, Post, Questions, Reveil, T, Table, Telephone, Timeline, Ville, Vignette, Vitesse,
 } from './objets';
+import {DefsFlash, Eclat, flashEnCours, FlashR, Halo, urlLueur, urlLum, urlMasqueLueur} from './lumiere';
 
 // ═══ LES ANCRES (l'instant où chaque mot est dit, en secondes de vidéo) ═══
 const a = creerAncres(BLOCS);
@@ -65,7 +66,8 @@ export const Q = {
   AUTRES2: a(36, 'autres'), ECRIRONT: a(36, 'ecriront'), RESOLUTIONS: a(36, 'resolutions'),
   TOI4: a(37, 'toi'), PUBLIERAS: a(37, 'publieras'), RESULTATS: a(37, 'resultats'),
 };
-export const T_FINAL = Q.RESULTATS + 1.08; // le dernier flash doré (après son clin d'œil)
+export const T_CLIN = Q.RESULTATS + 0.58;  // le plan du clin d'œil (dans la lumière du téléphone)
+const T_S4 = Q.PUTAIN1 + 0.93;            // fin du plan de lumière du drop 1 (halo : 0,25 s de montée + 0,6 s tenue)
 export const T_BOUCLE = DUREE - 0.84;      // cut sec sur le réveil du début qui sonne : la vidéo boucle
 
 // ═══ LE DÉCOR : chaque scène a sa place ═══
@@ -202,9 +204,9 @@ const heros = (t: number): Etat => {
   }
   if (t < Q.TES - 0.05) return {x: O3 + 1800, y: 0, pose: PZ.stand, expr: {colere: 0.5, face: 1, t}};
   if (t < Q.CHANGER - 0.25) return {x: O3 + 1800, y: 0, pose: PZ.stand, op: 0};
-  if (t < Q.JESAIS - 0.12) { // la main sur le mur : ses yeux s'illuminent d'or, le sourire arrive
+  if (t < T_S4) { // la main sur le mur : ses yeux s'illuminent d'or, le sourire arrive ; le mur s'ouvre, il est dans la lumière
     const sourire = t > Q.CHANGER + 0.1;
-    return {x: O3 + 3490, y: 0, pose: P.touche, doigts: 1, expr: {or: 1, joie: sourire ? 1 : 0, surprise: sourire ? 0 : 0.6, t}, op: 1 - prog(t, Q.PUTAIN1 + 0.08, 0.15)};
+    return {x: O3 + 3490, y: 0, pose: t > Q.PUTAIN1 + 0.1 ? P.fier : P.touche, doigts: t > Q.PUTAIN1 + 0.1 ? 0 : 1, expr: {or: 1, joie: sourire ? 1 : 0, surprise: sourire ? 0 : 0.6, t}};
   }
   // ═ S4 : chaque effort te change ═
   if (t < Q.MAIS1 - 0.3) return {x: O4, y: 0, pose: P.regarde, expr: {surprise: 0.7, machoire: 0.4, t}};
@@ -282,8 +284,8 @@ const heros = (t: number): Etat => {
   if (t < Q.PREMIER - 0.24) return {x: F + 2600, y: 0, pose: P.tel, tient: 'tel', gold: 1, expr: {coin: 1, regardBas: 0.5, t}};
   if (t < Q.AUTRES2 - 0.37) return {x: F + 4250, y: 0, pose: P.leveTete, gold: 1, expr: {joie: 0.8, surprise: 0.3, t}};
   if (t < Q.TOI4 - 0.13) return {x: F + 11000, y: 0, pose: PZ.stand, op: 0};
-  if (t < T_FINAL - 0.5) return {x: F + 11000, y: 0, pose: P.telHaut, tient: 'tel', gold: 1, expr: {rire: 1, joie: 1, t}};
-  return {x: F + 11000, y: 0, pose: P.fier, gold: 1, expr: {face: 1, clin: 1, coin: 1, t}};
+  if (t < T_CLIN) return {x: F + 11000, y: 0, pose: P.telHaut, tient: 'tel', gold: 1, expr: {rire: 1, joie: 1, t}};
+  return {x: F + 11000, y: 0, pose: P.telHaut, tient: 'tel', gold: 1, expr: {face: 1, clin: t > T_CLIN + 0.12 ? 1 : 0, coin: 1, t}};
 };
 
 // ═══ LES SCÈNES ═══
@@ -339,7 +341,7 @@ const S2: React.FC<{t: number}> = ({t}) => {
 };
 
 const S3: React.FC<{t: number}> = ({t}) => {
-  if (t < Q.TOI1 - 0.3 || t > Q.JESAIS - 0.1) return null;
+  if (t < Q.TOI1 - 0.3 || t > T_S4 + 0.02) return null;
   const cercle = eOut(prog(t, Q.TOI1 + 0.05, 0.6)) * (1 - prog(t, Q.DOUTE - 0.5, 0.15));
   const chemins = win(t, Q.DOUTE - 0.5, Q.MEME2 - 0.1, 0.15, 0.1);
   const pince = win(t, Q.TES - 0.1, Q.CHANGER - 0.2, 0.06, 0.06);
@@ -412,7 +414,7 @@ const S4: React.FC<{t: number}> = ({t}) => {
       {t > Q.JUSQUA - 0.2 ? <rect x={PIED - 170} y={-1260} width={340} height={160} rx={12} fill={COUL.noir} stroke={COUL.or} strokeWidth={4} {...T} transform={`translate(${PIED} -1100) scale(${pop(t, Q.JUSQUA - 0.15, 0.3)}) translate(${-PIED} 1100)`} /> : null}
       {v.op > 0.01 ? <Bonhomme x={v.x} y={v.y} s={PS * v.s * Math.max(0.01, v.sc)} pose={v.marche ? marche(t) : P.fier} gold={1} id="version" glow={false} op={v.op} flip expr={{joie: 0.7, t}} /> : null}
       {/* la fusion : un anneau doré */}
-      {fusion > 0 && fusion < 1 ? <circle cx={O4 + 3060} cy={-1240} r={40 + 420 * eOut(fusion)} fill="none" stroke={COUL.or} strokeWidth={8} opacity={1 - fusion} {...T} /> : null}
+      {fusion > 0 && fusion < 1 ? <circle cx={O4 + 3060} cy={-1240} r={40 + 420 * eOut(fusion)} fill="none" stroke="#FFF4D6" strokeWidth={2} opacity={0.7 * (1 - fusion)} {...T} /> : null}
     </g>
   );
 };
@@ -424,7 +426,7 @@ const STL: React.FC<{t: number}> = ({t}) => {
   const n = (t0: number, t1: number) => pop(t, t0 - 0.03, 0.35) * (1 - prog(t, t1, 0.12));
   return (
     <g>
-      <Timeline x0={TL.x0} x1={TL.x1} y={TL.y} etapes={ETAPES} px={pxTL(t)} t={t} mats={1 - win(t, Q.JOUR24 + 0.4, Q.TOIMEME + 0.1, 0.1, 0.1)} />
+      <Timeline x0={TL.x0} x1={TL.x1} y={TL.y} etapes={ETAPES} px={pxTL(t)} t={t} mats={1 - win(t, Q.JOUR24 + 0.42, Q.TOIMEME + 0.1, 0.08, 0.1)} />
       <GrosChiffre x={J1} y={-1150} txt="1" taille={1000} s={n(Q.JOUR1, Q.JOUR1 + 0.5)} />
       <Reveil x={J7} y={-1050} s={2.6 * n(Q.JOUR7, Q.TU)} t={t} affiche="05:59" />
       <GrosChiffre x={J14} y={-1150} txt="14" taille={900} s={n(Q.JOUR14, Q.TON)} />
@@ -554,7 +556,7 @@ const S9: React.FC<{t: number}> = ({t}) => {
       })}
       {VIGN.map((v, k) => {
         const p = prog(t, v.tf + 0.2, 0.3);
-        return p > 0 && p < 1 ? <circle key={'r' + k} cx={HJ24} cy={-130} r={30 + 220 * eOut(p)} fill="none" stroke={COUL.or} strokeWidth={6} opacity={1 - p} {...T} /> : null;
+        return p > 0 && p < 1 ? <circle key={'r' + k} cx={HJ24} cy={-130} r={30 + 220 * eOut(p)} fill="none" stroke="#FFF4D6" strokeWidth={1.6} opacity={0.7 * (1 - p)} {...T} /> : null;
       })}
     </g>
   );
@@ -570,6 +572,7 @@ const FEUX = [
   {t0: Q.AN2027B + 0.8, x: F + 5250, y: -2150, col: COUL.or},
 ];
 const RESOL = [F + 7550, F + 8000, F + 8450];
+const vuesFinal = (t: number) => 1e6 * eOut(prog(t, Q.RESULTATS, 0.75)); // 0 → 1M sur « RÉSULTATS »
 const likes = (t: number) => (t < Q.PUBLIERAS ? 0 : 3000 * prog(t, Q.PUBLIERAS, 0.6) + 1237000 * eOut(prog(t, Q.RESULTATS - 0.05, 0.8)));
 const S10: React.FC<{t: number}> = ({t}) => {
   if (t < Q.ALORS - 0.1) return null;
@@ -610,12 +613,12 @@ const S10: React.FC<{t: number}> = ({t}) => {
       {t > Q.TOI4 - 0.3 ? (
         <g>
           <Dalle x0={F + 10300} x1={F + 12400} y={0} h={30} />
-          <Post x={POST.x} y={POST.y} s={pop(t, Q.TOI4 + 0.1, 0.4)} t={t} likes={likes(t)} />
+          <Post x={POST.x} y={POST.y} s={pop(t, Q.TOI4 + 0.1, 0.4)} t={t} likes={likes(t)} vues={vuesFinal(t)} txtVues={vuesTxt(vuesFinal(t))} />
           {Array.from({length: 14}).map((_, k) => {
             const p = prog(t, Q.RESULTATS + 0.04 * k, 0.9);
             if (p <= 0 || p >= 1) return null;
-            const an = -Math.PI / 2 + (rnd(k + 300) - 0.5) * 2.2;
-            return <Coeur key={k} x={POST.x - 170 + Math.cos(an) * 700 * eOut(p)} y={POST.y + 330 + Math.sin(an) * 900 * eOut(p)} s={1.2 + 0.8 * rnd(k + 9)} op={1 - p * p} />;
+            const cote = k % 2 ? 1 : -1, an = -Math.PI / 2 + cote * (0.75 + 0.5 * rnd(k + 300));
+            return <Coeur key={k} x={POST.x - 170 + Math.cos(an) * 720 * eOut(p)} y={POST.y + 330 + Math.sin(an) * 760 * eOut(p)} s={0.7 + 0.5 * rnd(k + 9)} op={1 - p * p} />;
           })}
         </g>
       ) : null}
@@ -630,7 +633,13 @@ const Devant: React.FC<{t: number; h: Etat}> = ({t, h}) => {
   if (h.tient && (h.op ?? 1) > 0.01) {
     const m = mainDe(h.pose.la), sx = h.flip ? -1 : 1;
     const x = h.x + sx * m.x, y = h.y + m.y;
-    tenu = h.tient === 'haltere' ? <Haltere x={x} y={y} s={0.6} /> : <Telephone x={x + sx * 8} y={y - 6} s={0.42} rot={sx * 10} lum={0} />;
+    const fin = t > Q.RESULTATS - 0.7;
+    tenu = h.tient === 'haltere' ? <Haltere x={x} y={y} s={0.6} /> : (
+      <g>
+        <Telephone x={x + sx * 8} y={y - 6} s={0.42} rot={sx * 10} lum={0} ecran={fin ? '#10141C' : undefined} />
+        {fin ? <text x={x + sx * 8} y={y - 1} textAnchor="middle" fontFamily="SG" fontWeight={700} fontSize={12} fill={COUL.or} transform={`rotate(${sx * 10} ${x + sx * 8} ${y - 6})`}>{vuesTxt(vuesFinal(t))}</text> : null}
+      </g>
+    );
   }
   const jete = prog(t, Q.FAIS - 0.12, 0.6);
   const mb = mainDe(P.telBas.la);
@@ -690,14 +699,18 @@ const Devant: React.FC<{t: number; h: Etat}> = ({t, h}) => {
 const Ecran: React.FC<{cam: CamState; children: React.ReactNode}> = ({cam, children}) => (
   <g transform={`translate(${cam.x} ${cam.y}) scale(${1 / cam.z}) rotate(${-cam.rot}) translate(-540 -960)`}>{children}</g>
 );
-const FLASHS_OR = [Q.PUTAIN1, Q.PUTAIN2, Q.PUTAIN3, T_FINAL];
-const flashOp = (t: number) => FLASHS_OR.reduce((m, t0) => {
-  const d = t - t0;
-  return d < 0 || d > 0.5 ? m : Math.max(m, d < 0.05 ? 0.85 : 0.85 * Math.exp(-(d - 0.05) * 9));
-}, 0);
+// ═══ LES FLASHS (recette de la capture des téléphones 10K€ : voir lumiere.tsx et REGLES_VISUEL.md) ═══
+// centre = le sujet (dans le décor) ; rayon = taille du halo à l'écran (250–750 px). Quand le plan change,
+// la lumière suit le sujet dans le plan suivant (elle finit de décroître sur lui).
+const mainTel = mainDe(P.telHaut.la);
+const FLASHS_R: FlashR[] = [
+  {t0: Q.PUTAIN1, centre: (t) => (t < T_S4 ? {x: O3 + 3600, y: -470} : {x: O4 + 5, y: -195}), rayon: (t) => (t < T_S4 ? 700 : 380)},
+  {t0: Q.PUTAIN2, centre: () => ({x: O4 + 3065, y: -1240}), rayon: () => 650},
+  {t0: Q.PUTAIN3, centre: (t) => (t < Q.JOUR24 - 0.23 ? {x: D14 + 4500, y: -170} : {x: heros(t).x, y: -170}), rayon: (t) => (t < Q.JOUR24 - 0.23 ? 650 : 420)},
+  {t0: Q.RESULTATS, centre: (t) => (t < T_CLIN ? {x: POST.x, y: POST.y} : {x: F + 11000 + mainTel.x + 8, y: mainTel.y - 6}), rayon: (t) => (t < T_CLIN ? 720 : 420)},
+];
 const GOS = [{x: 250, y: 640, q: 1}, {x: 790, y: 700, q: -1}, {x: 190, y: 920, q: 1}, {x: 810, y: 960, q: -1}, {x: 270, y: 1190, q: 1}, {x: 540, y: 560, q: 1}];
 const Surimpression: React.FC<{t: number}> = ({t}) => {
-  const fl = flashOp(t);
   const dx = 16 * Math.sin(t * 10), fs = pop(t, Q.COMMENTAIRE - 0.05, 0.3);
   return (
     <g>
@@ -715,8 +728,6 @@ const Surimpression: React.FC<{t: number}> = ({t}) => {
       ) : null}
       {/* « Regarde. » : coupure nette, écran noir une demi-seconde */}
       {t > Q.REGARDE - 0.02 && t < Q.REGARDE + 0.5 ? <rect x={-300} y={-300} width={1680} height={2520} fill="#000000" /> : null}
-      {/* les explosions de lumière (3 « PUTAIN » + le final) : un flash plein écran, en aplat */}
-      {fl > 0.01 ? <rect x={-300} y={-300} width={1680} height={2520} fill={COUL.or} opacity={fl} /> : null}
     </g>
   );
 };
@@ -730,11 +741,23 @@ const dessinerHeros = (h: Etat) => {
     </g>
   );
 };
+// les points du fond qui s'allument en or : près du personnage doré, de sa meilleure version, des flashs
+const lumieresPoussiere = (t: number, cam: CamState, h: Etat, fl: ReturnType<typeof flashEnCours>): LumierePoints[] => {
+  const L: LumierePoints[] = [];
+  const r = 230 + 110 * Math.min(cam.z, 3);
+  const g = (h.gold ?? 0) + 0.35 * (h.aura ?? 0);
+  if (g > 0.05 && (h.op ?? 1) > 0.05) L.push({...aLEcran(cam, h.x, h.y - 120 * (h.s ?? 1)), r, force: Math.min(1, 0.9 * g) * (h.op ?? 1)});
+  const v = version(t);
+  if (v.op > 0.01) L.push({...aLEcran(cam, v.x, v.y - 140 * v.s), r, force: 0.85 * v.op});
+  if (fl) L.push({...aLEcran(cam, fl.c.x, fl.c.y), r: fl.r * 1.15, force: fl.e});
+  return L;
+};
 export const Scene = (t: number, cam: CamState) => {
   const h = heros(t);
-  return (
-    <g>
-      <FondParallaxe cam={cam} t={t} ondes={ONDES} pt="#BDBDBD" />
+  const fl = flashEnCours(t, FLASHS_R);
+  const rM = fl ? fl.r / cam.z : 0;
+  const contenu = (cle: string) => (
+    <g key={cle}>
       <S1 t={t} />
       <S2 t={t} />
       <S3 t={t} />
@@ -747,11 +770,20 @@ export const Scene = (t: number, cam: CamState) => {
       <S10 t={t} />
       {dessinerHeros(h)}
       <Devant t={t} h={h} />
-      {/* les explosions de lumière : chacune s'arrête net sur la coupe qui la suit */}
-      {t < Q.JESAIS - 0.12 ? <Explosion x={O3 + 3600} y={-750} t={t} t0={Q.PUTAIN1} s={1.4} /> : null}
-      {t < Q.REGARDE - 0.06 ? <Explosion x={O4 + 3060} y={-1295} t={t} t0={Q.PUTAIN2} s={1.2} /> : null}
-      {t < Q.JOUR24 - 0.23 ? <Explosion x={D14 + 4500} y={-300} t={t} t0={Q.PUTAIN3} s={1.3} /> : null}
-      <Explosion x={F + 11005} y={-195} t={t} t0={T_FINAL} s={1.1} />
+    </g>
+  );
+  return (
+    <g filter={fl ? urlLum() : undefined}>
+      {fl ? <DefsFlash cam={cam} e={fl.e} cx={fl.c.x} cy={fl.c.y} rMonde={rM} /> : null}
+      <Poussiere cam={cam} t={t} lumieres={lumieresPoussiere(t, cam, h, fl)} />
+      {/* 1. le halo, derrière les objets */}
+      {fl ? <Halo cx={fl.c.x} cy={fl.c.y} rMonde={rM} e={fl.e} /> : null}
+      {/* 6. la lueur dorée sur les contours des objets proches de la lumière (les objets loin restent sombres) */}
+      {fl ? <g mask={urlMasqueLueur()} opacity={fl.e}><g filter={urlLueur()}>{contenu('lueur')}</g></g> : null}
+      {contenu('net')}
+      {fl ? <g mask={urlMasqueLueur()} opacity={0.28 * fl.e} style={{mixBlendMode: 'screen'}}><g filter={urlLueur()}>{contenu('lueur2')}</g></g> : null}
+      {/* 3–5. anneaux, rayons, particules */}
+      {fl ? <Eclat cx={fl.c.x} cy={fl.c.y} z={cam.z} e={fl.e} t={t} t0={fl.f.t0} /> : null}
       <Ecran cam={cam}><Surimpression t={t} /></Ecran>
     </g>
   );
@@ -835,11 +867,10 @@ const CLES: Cle[] = [
   K(Q.CHANGER - 0.14, vise(O3 + 3500, -600, 540, 1250, 0.75), -2, EASE_WHIP),
   K(Q.CHANGER + 0.08, tete(O3 + 3490, 0, 3.2, 1150), 0, EASE_WHIP),
   K(Q.PUTAIN1 - 0.14, tete(O3 + 3490, 0, 3.4, 1150), 0, lin),
-  K(Q.PUTAIN1 - 0.02, vise(O3 + 3600, -750, 540, 1000, 1.0), 2, EASE_WHIP),
-  K(Q.PUTAIN1 + 0.42, vise(O3 + 3600, -750, 540, 1000, 2.4), 0, EASE_MOVE),
-  K(Q.JESAIS - 0.13, vise(O3 + 3600, -750, 540, 1000, 2.6), 0, lin),
+  K(Q.PUTAIN1 - 0.02, vise(O3 + 3545, -420, 540, 1100, 1.2), 2, EASE_WHIP),
+  K(T_S4 - 0.01, vise(O3 + 3525, -370, 540, 1120, 1.6), 0, EASE_MOVE),
   // ═ S4 — « ça paraît loin » : son visage impressionné, puis zoom arrière : l'objectif doré, si loin ═
-  K(Q.JESAIS - 0.12, tete(O4, 0, 3.0, 1150), -2, net),
+  K(T_S4, tete(O4, 0, 3.0, 1150), -2, net),
   K(Q.LOIN - 0.42, tete(O4, 0, 3.25, 1150), 0, lin),
   K(Q.LOIN + 0.16, vise(O4, 0, 150, 1560, 0.4), 2, EASE_MOVE),
   K(Q.MAIS1 - 0.12, vise(O4, 0, 150, 1560, 0.41), 1, lin),
@@ -872,8 +903,8 @@ const CLES: Cle[] = [
   K(Q.TOI2 - 0.1, vise(O4 + 3040, -1300, 540, 1250, 1.25), 2, lin),
   K(Q.TOI2 + 0.06, tete(O4 + 3060, -1100, 3.5, 1150), 0, EASE_WHIP),
   K(Q.PUTAIN2 - 0.06, tete(O4 + 3060, -1100, 3.7, 1150), 0, lin),
-  K(Q.PUTAIN2 + 0.12, tete(O4 + 3060, -1100, 5.0, 1150), -3, EASE_WHIP),
-  K(Q.REGARDE - 0.07, tete(O4 + 3060, -1100, 5.4, 1150), 0, lin),
+  K(Q.PUTAIN2 + 0.12, tete(O4 + 3060, -1100, 4.0, 1150), -3, EASE_WHIP),
+  K(Q.REGARDE - 0.07, tete(O4 + 3060, -1100, 4.2, 1150), 0, lin),
   // ═ S5 — « Regarde. » : noir… puis il pointe la timeline ; zoom arrière : l'immense timeline à 4 étapes ═
   K(Q.REGARDE + 0.5, tete(TL.x0 - 150, -11, 1.7, 1150), 0, net),
   K(Q.JOUR1 + 0.02, vise(21675, -450, 540, 1150, 0.24), 0, EASE_MOVE),
@@ -1015,40 +1046,21 @@ const CLES: Cle[] = [
   // « toi, tu publieras tes RÉSULTATS ! » : il publie, grand sourire fier ; le post ; les likes explosent ; clin d'œil ; flash
   K(Q.TOI4 - 0.13, tete(F + 11000, 0, 2.6, 1150), 0, net),
   K(Q.PUBLIERAS - 0.22, tete(F + 11000, 0, 2.8, 1150), 0, lin),
-  K(Q.PUBLIERAS - 0.08, vise(POST.x, POST.y + 20, 540, 1080, 1.2), -2, EASE_WHIP),
-  K(Q.RESULTATS - 0.04, vise(POST.x, POST.y + 20, 540, 1080, 1.28), 0, lin),
-  K(Q.RESULTATS + 0.08, vise(POST.x, POST.y + 60, 540, 1080, 1.45), 2, EASE_WHIP),
-  K(T_FINAL - 0.52, vise(POST.x, POST.y + 60, 540, 1080, 1.52), 1, lin),
-  K(T_FINAL - 0.5, tete(F + 11000, 0, 3.0, 1150), 0, net),
-  K(T_FINAL - 0.02, tete(F + 11000, 0, 3.3, 1150), 0, lin),
-  K(T_FINAL + 0.2, tete(F + 11000, 0, 4.4, 1150), -3, EASE_WHIP),
-  K(DUREE + 1, tete(F + 11000, 0, 4.6, 1150), 0, lin),
+  K(Q.PUBLIERAS - 0.08, vise(POST.x, POST.y + 20, 540, 1150, 1.12), -2, EASE_WHIP),
+  K(Q.RESULTATS - 0.04, vise(POST.x, POST.y + 20, 540, 1150, 1.18), 0, lin),
+  K(Q.RESULTATS + 0.08, vise(POST.x, POST.y + 20, 540, 1150, 1.25), 2, EASE_WHIP),
+  K(T_CLIN - 0.01, vise(POST.x, POST.y + 20, 540, 1150, 1.3), 1, lin),
+  // le clin d'œil, téléphone en main, dans la lumière qui décroît ; puis cut sec sur le réveil (la boucle)
+  K(T_CLIN, vise(F + 11035, -185, 540, 1150, 2.4), 0, net),
+  K(DUREE + 1, vise(F + 11035, -185, 540, 1150, 2.9), 0, lin),
 ];
 export const camera = camCles(CLES);
 
 // ═══ LES IMPACTS ═══
-export const ONDES: Onde[] = [
-  {t0: Q.REVEILLE, x: O1 - 1400, y: -112, col: '#F2F2F2', force: 0.8},
-  {t0: Q.VINGT, x: O1 + 330, y: -760, col: '#F2F2F2', force: 1, saute: true},
-  {t0: Q.PAS1, x: O2, y: -170, col: '#E23B3B', force: 1, saute: true},
-  {t0: Q.PUTAIN1, x: O3 + 3600, y: -750, col: '#FFD23F', force: 1, saute: true},
-  {t0: Q.PUTAIN2, x: O4 + 3060, y: -1295, col: '#FFD23F', force: 1, saute: true},
-  {t0: Q.JOUR1, x: J1, y: 0, col: '#F2F2F2', force: 0.8, saute: true},
-  {t0: Q.FAIS, x: D1 - 300, y: -195, col: '#F2F2F2', force: 0.8},
-  {t0: Q.JOUR7, x: J7, y: 0, col: '#F2F2F2', force: 0.8, saute: true},
-  {t0: Q.JOUR14, x: J14, y: 0, col: '#F2F2F2', force: 0.8, saute: true},
-  {t0: Q.DECOLLENT, x: D14 + 3250, y: -430, col: '#F2F2F2', force: 0.8},
-  {t0: Q.PUTAIN3, x: D14 + 4500, y: -300, col: '#FFD23F', force: 1, saute: true},
-  {t0: Q.JOUR24, x: J24, y: 0, col: '#FFD23F', force: 0.8, saute: true},
-  {t0: Q.SCROLL, x: SCR, y: -200, col: '#F2F2F2', force: 0.8},
-  {t0: Q.MAINTENANT, x: F, y: -195, col: '#F2F2F2', force: 1, saute: true},
-  {t0: Q.RESULTATS, x: POST.x, y: POST.y, col: '#FFD23F', force: 0.9, saute: true},
-  {t0: T_FINAL, x: F + 11005, y: -195, col: '#FFD23F', force: 1, saute: true},
-];
 export const SECOUSSES: Secousse[] = [
   [0.02, 10], [Q.REVEILLE, 14], [Q.REVEILLE + 0.42, 8], [Q.VINGT, 12], [Q.EXACT, 10], [Q.PAS1, 14], [Q.TOI1, 10], [Q.BESOIN, 8],
   [Q.DUR, 10], [Q.BIEN, 8], [Q.CA, 8], [Q.PUTAIN1, 18], [Q.COMPTE, 8], [Q.CHANGE, 8], [Q.TOI2, 8], [Q.PUTAIN2, 18],
   [Q.JOUR1, 10], [Q.SPORT, 5], [Q.PROJET, 5], [Q.REVISION, 5], [Q.FAIS, 12], [Q.JOUR7, 10], [Q.REVEIL, 6], [Q.TOI3, 8],
   [Q.JOUR14, 10], [Q.DECOLLENT, 10], [Q.MARCHE, 10], [Q.PUTAIN3, 18], [Q.JOUR24, 10], [Q.SOIXANTE, 8], [Q.SCROLL, 12],
-  [Q.MAINTENANT, 16], [Q.GO, 6], [Q.AN2027B, 8], [Q.RESULTATS, 14], [T_FINAL, 16], [T_BOUCLE, 10],
+  [Q.MAINTENANT, 16], [Q.GO, 6], [Q.AN2027B, 8], [Q.RESULTATS, 14], [T_BOUCLE, 10],
 ];
