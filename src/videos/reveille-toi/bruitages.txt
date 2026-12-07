@@ -13,10 +13,13 @@
 0 reveilletoi 0.42 blip       -8
 1 plus -0.08   whoosh_elan    -14            // il bondit hors du lit
 1 plus 0.28    pas            -6
-1 vingtquatre  whoosh_fouet   -12            // l'immense 24
+1 vingtquatre  whoosh_fouet   -10            // le 24 jaillit vers l'écran…
+1 vingtquatre  verre          -2             // … et le brise
 1 vingtquatre  impact_grave   +2
 1 vingtquatre  coup           -2
 1 vingtquatre 0.04 boom       -7
+1 vingtquatre 0.02 engrenage  -15  0.5      // ses engrenages tournent
+1 vingtquatre 0.27 whoosh_court -17          // il retombe
 1 jours -0.12  whoosh_court   -14
 @2.325       tic            -17       // page 8
 @2.375       tic            -17       // page 9
@@ -122,11 +125,16 @@
 @19.865          whoosh_court   -20            // il saute
 @20.165          cristal3       -8             // plateforme 3 : elle s'allume
 @20.395          whoosh_court   -20            // il saute
-@20.695          cristal4       -8             // plateforme 4 : elle s'allume
+@20.695          cristal4       -15            // plateforme 4 : elle s'allume (hors champ)
+10 objectifs -0.1 whoosh_court -12           // la flèche fend l'air…
+10 objectifs   fleche         -3             // … et se plante en plein centre de la cible
+10 objectifs   impact_grave   -2
 @20.865          whoosh_court   -20            // il saute
 @21.165          cristal5       -8             // plateforme 5 : elle s'allume
 @21.335         blip           -10            // le compteur d'efforts
 @21.745         blip           -9
+@21.647         engrenage      -15  0.14     // le rouleau du compteur tourne
+@22.108         engrenage      -15  0.14
 11 compte      impact_grave   +2
 11 compte      coup           -2
 11 compte      tampon         -6
@@ -144,14 +152,15 @@
 13 meilleureversion carillon  -8             // la meilleure version de lui apparaît
 13 toi 0.04    whoosh_court   -16
 14 ce 0.02     whoosh_fouet   -15
-14 toi -0.06   ding           -8             // ils fusionnent
-14 toi         impact_grave   +2
-14 toi         coup           -2
-14 putain      montee         -8   0.35
-14 putain      impact_grave   +3             // DROP 2 : explosion dorée
+14 toi         impact_grave   +1
+14 toi         coup           -3
+14 putain      montee         -8   0.35      // ils se rapprochent…
+14 putain      ding           -6             // … et fusionnent : DROP 2, la lumière intense
+14 putain      impact_grave   +3
 14 putain      boom           -2
 14 putain      coup           -1
 14 putain 0.02 etincelles     -8
+14 putain 0.06 carillon       -11            // les motifs gravés se dessinent sur lui
 
 // ── S5 · « REGARDE. » — rien entre 29,36 et 29,86 s ──
 silence @29.085 @29.605
@@ -167,16 +176,19 @@ silence @29.085 @29.605
 @30.775          pas            -18
 @30.925          pas            -18
 17 sport -0.12 whoosh_fouet   -14
-17 sport       tampon         -6             // 1H
+17 sport       clic           -8             // le cadran 1H
+17 sport 0.0   engrenage      -16  0.3
 17 sport 0.06  coup           -10            // l'haltère
 18 une 0.04    whoosh_fouet   -14
-18 projet      tampon         -6             // 1H
+18 projet      clic           -8             // le cadran 1H
+18 projet 0.0  engrenage      -16  0.3
 @32.445          clic           -14            // le clavier
 @32.545          clic           -14            // le clavier
 @32.625          clic           -14            // le clavier
 @32.735          clic           -14            // le clavier
 19 deux -0.2   whoosh_fouet   -14
-19 revision    tampon         -6             // 2H
+19 revision    clic           -8             // le cadran 2H
+19 revision 0.0 engrenage     -16  0.3
 19 revision 0.08 whoosh_doux  -18            // la page du livre
 20 tas -0.35   whoosh_doux    -16
 20 tas -0.05   pop            -9             // le lit l'appelle : « Zzz »
@@ -222,6 +234,11 @@ silence @29.085 @29.605
 26 notes 0.12  coup           -10            // le 8 barré
 26 remontent   cristal4       -6             // 16 !
 27 vues -0.26  whoosh_court   -14
+@44.607         pop            -15            // notification
+@44.708         pop            -15            // notification
+@44.847         pop            -15            // notification
+@44.888         pop            -15            // notification
+@45.028         pop            -14            // notification
 @44.475          blip           -20       // les vues s'emballent
 @44.525          blip           -20       // les vues s'emballent
 @44.575          blip           -19       // les vues s'emballent
@@ -255,6 +272,7 @@ silence @29.085 @29.605
 29 jourvingtquatre impact_grave +2           // JOUR 24
 29 jourvingtquatre coup       -2
 29 jourvingtquatre tampon     -6
+29 jourvingtquatre 0.02 engrenage -16 0.45   // le 24 en engrenages revient, en or
 @48.245          pas            -18
 @48.425          pas            -18
 @48.605          pas            -18
@@ -275,6 +293,7 @@ silence @29.085 @29.605
 @50.095          tic            -15            // +70H
 @50.145          tic            -15            // +70H
 30 soixantedix 0.02 tampon    -6
+30 plus 0.0    engrenage      -15  0.7      // les rouleaux du cadran +70H
 @50.845        piece          -11            // une vignette fusionne en lui
 @50.920        piece          -11            // une vignette fusionne en lui
 @50.995        piece          -11            // une vignette fusionne en lui

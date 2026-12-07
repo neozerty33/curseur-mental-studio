@@ -3,8 +3,10 @@
 //  de l'année et devient doré. Chaque scène a sa place dans le décor ; la caméra (à clés) passe de l'une à l'autre.
 //  Règles du brief : composition qui change toutes les 1 à 1,5 s, caméra toujours en mouvement, gros plan sur
 //  le visage à chaque mot crié, un seul élément lumineux par scène, explosions de lumière seulement sur les
-//  3 « PUTAIN » et sur le final (en aplats : anneaux, rayons, étoiles, flash plein écran), rien sous l'interface
-//  TikTok (15 % en bas, 12 % à droite), zéro dégradé.
+//  3 « PUTAIN » et sur le final (recette du flash : REGLES_VISUEL.md), rien sous l'interface TikTok.
+//  v3 (07/12/2026) : objets gravés « montre de luxe » (objets.tsx), personnage détaillé aux motifs gravés lumineux,
+//  la fusion avec sa meilleure version pile sur « PUTAIN » (la lumière intense naît de la fusion), le « 24 » fait
+//  d'engrenages qui brise l'écran, la flèche qui se plante dans la cible sur « objectifs », compteurs à rouleaux.
 //  Ordre : ANCRES → DÉCOR → PERSONNAGE → SCÈNES → PREMIER PLAN → CAMÉRA → IMPACTS.
 // ═══════════════════════════════════════════════════════════════════════════
 import React from 'react';
@@ -19,10 +21,11 @@ import {Bonhomme, Expr} from '../scandale/bonhomme';
 import {aLEcran, LumierePoints, Poussiere} from '../../components/poussiere';
 import {BLOCS} from './mots';
 import {
-  Bloc, Bulle, Bulletin, CercleLumiere, ChampCommentaire, Coeur, Compteur, COUL, Crayon, CroixRouge, Dalle, EcranMontage, EPH, Ephemeride,
-  etoile4, FeuArtifice, Feuille, Fusee, GrosChiffre, Haltere, IconePorte, Lit, LivreGeant, MainPince, Miroir, Mur, Objectif,
-  PageEph, Pancarte, Porte, Portail, Post, Questions, Reveil, T, Table, Telephone, Timeline, Ville, Vignette, Vitesse,
+  Bloc, Brisure, Bulle, Bulletin, CercleLumiere, ChampCommentaire, Coeur, Compteur, COUL, Crayon, CroixRouge, Dalle, EcranMontage, Engrenages24, EPH, Ephemeride,
+  etoile4, FeuArtifice, Feuille, Fusee, GrosChiffre, Haltere, IconePorte, jourDecembre, Lit, LivreGeant, MainPince, Miroir, Mur, Objectif,
+  PageEph, Pancarte, Porte, Portail, Post, Questions, Reveil, Smartphone, T, Table, Telephone, Timeline, Ville, Vignette, Vitesse,
 } from './objets';
+import {DefsLuxe, Graduations, Guilloche, LUXE, NS, Reflet, TexteGrave, urlOmbreTexte, urlOr} from '../../components/luxe';
 import {DefsFlash, Eclat, flashEnCours, FlashR, Halo, urlLueur, urlLum, urlMasqueLueur} from './lumiere';
 
 // ═══ LES ANCRES (l'instant où chaque mot est dit, en secondes de vidéo) ═══
@@ -69,6 +72,9 @@ export const Q = {
 export const T_CLIN = Q.RESULTATS + 0.58;  // le plan du clin d'œil (dans la lumière du téléphone)
 const T_S4 = Q.PUTAIN1 + 0.93;            // fin du plan de lumière du drop 1 (halo : 0,25 s de montée + 0,6 s tenue)
 export const T_BOUCLE = DUREE - 0.84;      // cut sec sur le réveil du début qui sonne : la vidéo boucle
+const T_FUSION = Q.PUTAIN2;               // sa meilleure version le rejoint pile sur « PUTAIN » : la lumière intense naît de la fusion
+const T_IMPACT24 = Q.VINGT;               // le « 24 » (fait d'engrenages) frappe l'écran et le brise
+const PIED_REVEIL = 172;                  // du centre du réveil à ses pieds (en unités du réveil)
 
 // ═══ LE DÉCOR : chaque scène a sa place ═══
 const O1 = 0, O2 = 5000, O3 = 10000, O4 = 15000;
@@ -80,9 +86,10 @@ const ASSIS = 62 * PS;                      // décalage d'un personnage assis p
 const CPT = {x: O4 + 1820, y: -1520};       // le compteur d'efforts
 const PIED = O4 + 3500;                     // le piédestal de « la meilleure version de toi »
 const POST = {x: F + 11650, y: -700};       // le post des résultats
+const CIBLE = {x: O4 + 1700, y: -2200};     // la cible de « tes objectifs »
 
 // ═══ LE PERSONNAGE ═══
-type Etat = {x: number; y: number; pose: PoseSet; flip?: boolean; lean?: number; nod?: number; gold?: number; rim?: string; aura?: number; expr?: Expr; rot?: number; op?: number; s?: number; doigts?: number; bob?: number; tient?: 'haltere' | 'tel'};
+type Etat = {x: number; y: number; pose: PoseSet; flip?: boolean; lean?: number; nod?: number; gold?: number; rim?: string; aura?: number; expr?: Expr; rot?: number; op?: number; s?: number; doigts?: number; bob?: number; tient?: 'haltere' | 'tel'; motifs?: number; effort?: number};
 const P: Record<string, PoseSet> = {
   pointe: {la: [92, 2], ra: [14, 18], ll: [10, 2], rl: [-10, 2], lean: 6},
   pousse: {la: [84, 12], ra: [90, 16], ll: [34, 14], rl: [-34, 26], lean: 30},
@@ -142,10 +149,15 @@ const sautAt = (t: number, arc = true) => {
   }
   return {x: prev.x, y: prev.y, vol: 0, j: SAUTS.length};
 };
-// « la meilleure version de toi » : elle apparaît sur son piédestal, puis vient à sa rencontre
+// « la meilleure version de toi » : elle apparaît sur son piédestal, puis vient à sa rencontre (à vitesse régulière,
+// en accélérant un peu à la fin : ils ne se touchent que sur « PUTAIN »)
+const approche = (t: number) => {
+  const p = prog(t, Q.CESOIT + 0.03, T_FUSION - Q.CESOIT - 0.03);
+  return 0.5 * eInOut(p) + 0.5 * p * p;
+};
 const version = (t: number) => {
-  const v = eInOut(prog(t, Q.CESOIT + 0.03, Q.TOI2 - 0.09 - Q.CESOIT));
-  return {x: lerp(PIED, O4 + 3060, v), y: lerp(-1260, -1100, v), s: lerp(1.2, 1, v), sc: pop(t, Q.MEILLEURE - 0.1, 0.45), op: t < Q.TOI2 - 0.06 ? clamp(prog(t, Q.MEILLEURE - 0.1, 0.12)) : 0, marche: v > 0.01 && v < 0.99};
+  const v = approche(t);
+  return {x: lerp(PIED, O4 + 3060, v), y: lerp(-1260, -1100, v), s: lerp(1.2, 1, v), sc: pop(t, Q.MEILLEURE - 0.1, 0.45), op: t < T_FUSION ? clamp(prog(t, Q.MEILLEURE - 0.1, 0.12)) : 0, marche: v > 0.01 && v < 0.99};
 };
 // la timeline : jusqu'où elle est dorée
 const PX_TL: [number, number][] = [[Q.JOUR1 - 0.12, TL.x0], [Q.JOUR1 + 0.05, J1], [Q.JOUR7 - 0.15, J1], [Q.JOUR7 + 0.05, J7], [Q.JOUR14 - 0.18, J7], [Q.JOUR14 + 0.05, J14], [Q.JOUR24 - 0.25, J14 + 480], [Q.JOUR24 + 0.42, TL.x1]];
@@ -221,11 +233,12 @@ const heros = (t: number): Etat => {
     return {x, y: -1100, pose: x < O4 + 2645 ? marche(t) : P.fier, rim, aura, expr: {colere: 0.3, coin: x > O4 + 2220 ? 1 : 0, t}};
   }
   if (t < Q.CESOIT) return {x: O4 + 2650, y: -1100, pose: PZ.stand, rim: COUL.or, aura: 1, expr: {surprise: t > Q.MEILLEURE ? 1 : 0.3, machoire: t > Q.MEILLEURE ? 0.45 : 0, t}};
-  if (t < Q.TOI2 - 0.06) { // ils se rapprochent
-    const v = eInOut(prog(t, Q.CESOIT + 0.03, Q.TOI2 - 0.09 - Q.CESOIT));
+  if (t < T_FUSION) { // ils marchent l'un vers l'autre… et se rejoignent pile sur « PUTAIN »
+    const v = approche(t);
     return {x: lerp(O4 + 2650, O4 + 3060, v), y: -1100, pose: v < 0.98 ? marche(t) : PZ.stand, rim: COUL.or, aura: 1, expr: {joie: 0.6, surprise: 0.4, t}};
   }
-  if (t < Q.REGARDE - 0.06) return {x: O4 + 3060, y: -1100, pose: t > Q.PUTAIN2 - 0.12 ? P.victoire : P.fier, gold: 1, expr: {rire: 1, etoiles: 1, etoileCol: '#FFFFFF', face: 1, t}};
+  // la fusion : il devient entièrement doré, les motifs gravés lumineux se dessinent sur lui, la lumière explose
+  if (t < Q.REGARDE - 0.06) return {x: O4 + 3060, y: -1100, pose: mixPose(PZ.stand, P.victoire, eOut(prog(t, T_FUSION, 0.12))), gold: 1, motifs: eOut(prog(t, T_FUSION, 0.5)), expr: {rire: 1, etoiles: 1, etoileCol: '#FFFFFF', face: 1, t}};
   // ═ S5 : « Regarde. » ═
   if (t < Q.REGARDE + 0.5) return {x: TL.x0 - 150, y: 0, pose: PZ.stand, op: 0};
   if (t < Q.REGARDE + 0.72) return {x: TL.x0 - 150, y: -11, pose: P.pointe, doigts: 1, gold: 1, expr: {coin: 1, colere: 0.2, t}};
@@ -234,7 +247,7 @@ const heros = (t: number): Etat => {
   if (t < Q.SPORT - 0.12) return {x: lerp(D1 - 1350, D1 - 950, prog(t, Q.JOUR1 + 0.6, 0.4)), y: 0, pose: marche(t), expr: {t}};
   if (t < Q.UNE2 - 0.04) { // porte 1 : l'haltère, tremblant, grimaçant
     const c = 0.5 - 0.5 * Math.cos((t - Q.SPORT + 0.12) * 11);
-    return {x: D1 - 700 + tremble(t, 2.5), y: 0, pose: mixPose(P.curlBas, P.curlHaut, c), tient: 'haltere', expr: {dents: 1, colere: 0.7, sueur: 1, t}};
+    return {x: D1 - 700 + tremble(t, 2.5), y: 0, pose: mixPose(P.curlBas, P.curlHaut, c), tient: 'haltere', effort: c, expr: {dents: 1, colere: 0.7, sueur: 1, t}};
   }
   if (t < Q.DEUX - 0.3) return {x: D1 - 60, y: 0, pose: P.clavier, expr: {langue: 1, colere: 0.25, regardBas: 0.2, t}}; // porte 2 : le montage
   if (t < Q.TASPAS - 0.35) return {x: D1 + 520, y: 0, pose: P.lit, expr: {colere: 0.8, regardBas: 0.3, t}};             // porte 3 : le livre géant
@@ -289,18 +302,16 @@ const heros = (t: number): Etat => {
 };
 
 // ═══ LES SCÈNES ═══
-const PAGES_DEC: PageEph[] = Array.from({length: 25}).map((_, k) => ({n: `${7 + k}`, h: 'DÉCEMBRE', col: k === 24 ? COUL.rouge : undefined}));
+const PAGES_DEC: PageEph[] = Array.from({length: 25}).map((_, k) => ({n: `${7 + k}`, h: 'DÉCEMBRE', jour: jourDecembre(7 + k), annee: '2026', col: k === 24 ? COUL.rouge : undefined}));
 const S1: React.FC<{t: number}> = ({t}) => {
   if (t > Q.DECEMBRE + 0.2) return null;
   return (
     <g>
       {/* le réveil qui sonne violemment et saute sur la table */}
       <Table x={O1 - 1400} y={0} w={520} />
-      <Reveil x={O1 - 1400} y={-112} s={0.9} t={t} sonne={t < Q.PLUS - 0.1 ? 1 : 0} aiguilles={1.3} />
+      <Reveil x={O1 - 1400} y={-PIED_REVEIL * 0.9} s={0.9} t={t} sonne={t < Q.PLUS - 0.1 ? 1 : 0} heure={6} />
       {/* son lit */}
-      <Lit x={O1 + 20} y={0} s={1} couverture={0} />
-      {/* « VINGT-QUATRE » : l'immense 24 derrière lui */}
-      <GrosChiffre x={O1 + 330} y={-760} txt="24" taille={1250} s={pop(t, Q.VINGT - 0.04, 0.3) * (1 - prog(t, Q.JOURS1 - 0.1, 0.05))} />
+      <Lit x={O1 + 20} y={0} s={1} couverture={0} t={t} />
       {/* « jours avant 2027 » : l'éphéméride géante, les pages s'arrachent jusqu'au 31 */}
       {t > Q.JOURS1 - 0.3 ? <Ephemeride x={EPHX} y={0} s={1} t={t} pages={PAGES_DEC} t0={Q.JOURS1 - 0.05} dt={(Q.DECEMBRE - 0.35 - Q.JOURS1) / 24} /> : null}
     </g>
@@ -325,13 +336,13 @@ const S2: React.FC<{t: number}> = ({t}) => {
         const m = mainDe(P.tel.la);
         return (
           <g key={k} transform={couche > 0 ? `rotate(${-80 * couche} ${x} ${-10})` : undefined}>
-            <Bonhomme x={x} y={y} s={PS} pose={pose} fill={k % 4 === 1 ? COUL.teal : COUL.gris} id={`foule${k}`} glow={false} expr={{miClos: arrete ? 1 : 0.5, regardBas: arrete && f.geste === 2 ? 0.6 : 0, t}} />
+            <Bonhomme x={x} y={y} s={PS} pose={pose} fill={k % 4 === 1 ? COUL.teal : COUL.gris} id={`foule${k}`} glow={false} details expr={{miClos: arrete ? 1 : 0.5, regardBas: arrete && f.geste === 2 ? 0.6 : 0, t}} />
             {arrete && f.geste === 2 ? <Telephone x={x + m.x + 8} y={m.y - 6} s={0.42} rot={10} lum={0} /> : null}
           </g>
         );
       })}
       {/* la grosse croix rouge s'écrase sur eux */}
-      <CroixRouge x={O2} y={lerp(-1100, -170, tombe * tombe)} s={t > Q.PAS1 - 0.16 ? 1 + 0.25 * Math.sin(Math.PI * prog(t, Q.PAS1, 0.2)) : 0} />
+      <CroixRouge x={O2} y={lerp(-1100, -170, tombe * tombe)} s={t > Q.PAS1 - 0.16 ? 1 + 0.25 * Math.sin(Math.PI * prog(t, Q.PAS1, 0.2)) : 0} t={t} />
       {/* le petit tertre d'où il observe, la pancarte à deux directions, l'escalier qui monte */}
       <Dalle x0={O2 + 1520} x1={O2 + 1950} y={0} h={40} />
       <Pancarte x={O2 + 1800} y={0} s={1.6 * pop(t, Q.FAIRE - 0.25, 0.3)} t={t} choix={t > Q.FAIRE ? 1 : 0} />
@@ -368,14 +379,14 @@ const S3: React.FC<{t: number}> = ({t}) => {
         </g>
       ) : null}
       {/* « que c'est DUR » : l'énorme bloc */}
-      {t > Q.QUE_DUR - 0.3 && t < Q.ECOUTE + 0.2 ? <g><Dalle x0={O3 + 1500} x1={O3 + 2700} y={0} h={40} /><Bloc x={O3 + 2280} y={0} w={420} h={620} t={t} /></g> : null}
+      {t > Q.QUE_DUR - 0.3 && t < Q.ECOUTE + 0.2 ? <g><Dalle x0={O3 + 1500} x1={O3 + 2700} y={0} h={40} /><Bloc x={O3 + 2280} y={0} w={420} h={620} t={t} pousse={t > Q.QUE_DUR - 0.12 && t < Q.ECOUTE - 0.1 ? 1 : 0} /></g> : null}
       {/* « t'es à ÇA » : la main, le mince rayon doré entre les doigts */}
       <MainPince x={O3 + 2900} y={-1600} s={1.1 * pince} t={t} ecart={lerp(70, 16, eOut(prog(t, Q.CA - 0.12, 0.25)))} rayon={eOut(prog(t, Q.CA - 0.08, 0.2))} />
       {/* « de tout changer » : le mur immense, la petite fissure ; il s'ouvre */}
       {t > Q.CHANGER - 0.5 ? (
         <g>
           <Dalle x0={O3 + 2700} x1={O3 + 4500} y={0} h={40} />
-          <Mur x={O3 + 3600} y={0} w={1300} h={1500} ouvre={eInOut(prog(t, Q.PUTAIN1 - 0.1, 0.35))} fissure={eOut(prog(t, Q.CHANGER - 0.25, 0.25))} lumiere={eOut(prog(t, Q.CHANGER, 0.3))} />
+          <Mur x={O3 + 3600} y={0} w={1300} h={1500} ouvre={eInOut(prog(t, Q.PUTAIN1 - 0.1, 0.35))} fissure={eOut(prog(t, Q.CHANGER - 0.25, 0.25))} lumiere={eOut(prog(t, Q.CHANGER, 0.3))} t={t} />
         </g>
       ) : null}
     </g>
@@ -384,14 +395,15 @@ const S3: React.FC<{t: number}> = ({t}) => {
 
 const S4: React.FC<{t: number}> = ({t}) => {
   if (t < Q.JESAIS - 0.3 || t > Q.REGARDE + 0.1) return null;
-  const cpt = 5 + (t > Q.EFFORT2 - 0.03 ? 1 : 0) + (t > Q.COMPTE - 0.03 ? 1 : 0);
+  const cpt = 5 + eInOut(prog(t, Q.EFFORT2 - 0.13, 0.12)) + eInOut(prog(t, Q.COMPTE - 0.13, 0.12)); // les rouleaux tournent
   const v = version(t);
-  const fusion = prog(t, Q.TOI2 - 0.06, 0.35);
+  const fusion = prog(t, T_FUSION, 0.45);
+  const ped = pop(t, Q.JUSQUA - 0.15, 0.3);
   return (
     <g>
       <Dalle x0={O4 - 400} x1={O4 + 160} y={0} h={34} />
-      {/* l'objectif doré, immense, au loin */}
-      <Objectif x={O4 + 1700} y={-2200} s={2.0 * (1 - prog(t, SAUTS[4].t - 0.1, 0.25))} t={t} />
+      {/* la cible, immense, au loin : sur « objectifs », une flèche s'y plante en plein centre */}
+      <Objectif x={CIBLE.x} y={CIBLE.y} s={t < Q.CHAQUE2 - 0.14 ? 1 : 0} t={t} tFleche={Q.OBJECTIFS} />
       {/* les plateformes : elles apparaissent, puis s'allument quand il pose le pied dessus */}
       {SAUTS.map((p, k) => {
         const app = pop(t, p.t - 0.55, 0.3);
@@ -400,21 +412,33 @@ const S4: React.FC<{t: number}> = ({t}) => {
         const fin = k === SAUTS.length - 1;
         return (
           <g key={k} transform={`translate(${p.x} ${p.y}) scale(${app}) translate(${-p.x} ${-p.y})`}>
-            <Dalle x0={p.x - 110} x1={p.x + 110 + (fin ? 2500 : 0)} y={p.y} h={34} col={allumee ? COUL.or : COUL.noir} contour={allumee ? COUL.encre : COUL.blanc} />
+            <Dalle x0={p.x - 110} x1={p.x + 110 + (fin ? 2500 : 0)} y={p.y} h={34} allumee={allumee} t={t} />
           </g>
         );
       })}
       {/* le compteur d'efforts */}
-      <Compteur x={CPT.x} y={CPT.y} s={1.15 * pop(t, Q.CHAQUE2 - 0.25, 0.3) * (1 - prog(t, Q.CHAQUE3, 0.2))} txt={`${cpt}`} or={t > Q.COMPTE - 0.03} label="EFFORTS" />
+      <Compteur x={CPT.x} y={CPT.y} s={1.15 * pop(t, Q.CHAQUE2 - 0.25, 0.3) * (1 - prog(t, Q.CHAQUE3, 0.2))} valeur={cpt} or={t > Q.COMPTE - 0.03} label="EFFORTS" t={t} />
       {/* les 3 cadres : blanc, contour doré, aura dorée */}
-      <Portail x={O4 + 2000} y={-1100} w={300} h={440} col={COUL.blanc} s={pop(t, Q.CHAQUE3 - 0.35, 0.3)} />
-      <Portail x={O4 + 2200} y={-1100} w={300} h={440} col={COUL.or} s={pop(t, Q.CHAQUE3 - 0.25, 0.3)} />
-      <Portail x={O4 + 2400} y={-1100} w={300} h={440} col={COUL.or} s={pop(t, Q.CHAQUE3 - 0.15, 0.3)} />
-      {/* la meilleure version de lui : entièrement dorée, sur son piédestal, posture assurée, sourire calme */}
-      {t > Q.JUSQUA - 0.2 ? <rect x={PIED - 170} y={-1260} width={340} height={160} rx={12} fill={COUL.noir} stroke={COUL.or} strokeWidth={4} {...T} transform={`translate(${PIED} -1100) scale(${pop(t, Q.JUSQUA - 0.15, 0.3)}) translate(${-PIED} 1100)`} /> : null}
-      {v.op > 0.01 ? <Bonhomme x={v.x} y={v.y} s={PS * v.s * Math.max(0.01, v.sc)} pose={v.marche ? marche(t) : P.fier} gold={1} id="version" glow={false} op={v.op} flip expr={{joie: 0.7, t}} /> : null}
-      {/* la fusion : un anneau doré */}
-      {fusion > 0 && fusion < 1 ? <circle cx={O4 + 3060} cy={-1240} r={40 + 420 * eOut(fusion)} fill="none" stroke="#FFF4D6" strokeWidth={2} opacity={0.7 * (1 - fusion)} {...T} /> : null}
+      <Portail x={O4 + 2000} y={-1100} w={300} h={440} col={COUL.blanc} s={pop(t, Q.CHAQUE3 - 0.35, 0.3)} t={t} />
+      <Portail x={O4 + 2200} y={-1100} w={300} h={440} col={COUL.or} s={pop(t, Q.CHAQUE3 - 0.25, 0.3)} t={t} />
+      <Portail x={O4 + 2400} y={-1100} w={300} h={440} col={COUL.or} s={pop(t, Q.CHAQUE3 - 0.15, 0.3)} t={t} />
+      {/* la meilleure version de lui : entièrement dorée, sur son piédestal cannelé, posture assurée, sourire calme */}
+      {t > Q.JUSQUA - 0.2 && ped > 0.01 ? (
+        <g transform={`translate(${PIED} -1100) scale(${ped}) translate(${-PIED} 1100)`}>
+          <rect x={PIED - 190} y={-1290} width={380} height={30} rx={6} fill="#141414" stroke={LUXE.orC} strokeWidth={2} {...NS} />
+          <rect x={PIED - 160} y={-1260} width={320} height={130} fill="#111111" stroke={LUXE.orC} strokeWidth={1.6} {...NS} />
+          {Array.from({length: 11}).map((_, k) => <path key={k} d={`M${PIED - 140 + 28 * k} -1250 V-1140`} stroke="rgba(243,226,179,0.45)" strokeWidth={1.2} {...NS} />)}
+          <rect x={PIED - 200} y={-1130} width={400} height={30} rx={6} fill="#141414" stroke={LUXE.orC} strokeWidth={2} {...NS} />
+          <path d={`M${PIED - 180} -1278 H${PIED + 180} M${PIED - 190} -1116 H${PIED + 190}`} stroke="rgba(243,226,179,0.5)" strokeWidth={1} {...NS} />
+          <Reflet x={PIED - 160} y={-1260} w={320} h={130} t={t} periode={1.7} op={0.2} />
+        </g>
+      ) : null}
+      {v.op > 0.01 ? <Bonhomme x={v.x} y={v.y} s={PS * v.s * Math.max(0.01, v.sc)} pose={v.marche ? marche(t) : P.fier} gold={1} id="version" glow={false} op={v.op} flip details motifs={1} expr={{joie: 0.7, t}} /> : null}
+      {/* la fusion : des anneaux dorés qui s'élargissent depuis sa poitrine */}
+      {[0, 1].map((k) => {
+        const f2 = prog(t, T_FUSION + 0.08 * k, 0.45);
+        return f2 > 0 && f2 < 1 ? <circle key={k} cx={O4 + 3060} cy={-1240} r={40 + 460 * eOut(f2)} fill="none" stroke="#FFF4D6" strokeWidth={k ? 1.2 : 2} opacity={0.7 * (1 - f2)} {...T} /> : null;
+      })}
     </g>
   );
 };
@@ -427,10 +451,11 @@ const STL: React.FC<{t: number}> = ({t}) => {
   return (
     <g>
       <Timeline x0={TL.x0} x1={TL.x1} y={TL.y} etapes={ETAPES} px={pxTL(t)} t={t} mats={1 - win(t, Q.JOUR24 + 0.42, Q.TOIMEME + 0.1, 0.08, 0.1)} />
-      <GrosChiffre x={J1} y={-1150} txt="1" taille={1000} s={n(Q.JOUR1, Q.JOUR1 + 0.5)} />
-      <Reveil x={J7} y={-1050} s={2.6 * n(Q.JOUR7, Q.TU)} t={t} affiche="05:59" />
-      <GrosChiffre x={J14} y={-1150} txt="14" taille={900} s={n(Q.JOUR14, Q.TON)} />
-      <GrosChiffre x={J24} y={-980} txt="24" taille={700} col={COUL.or} s={n(Q.JOUR24, Q.PLUS2 - 0.12)} />
+      <GrosChiffre x={J1} y={-1150} txt="1" taille={1000} s={n(Q.JOUR1, Q.JOUR1 + 0.5)} guilloche t={t} />
+      <Reveil x={J7} y={-1050} s={2.6 * n(Q.JOUR7, Q.TU)} t={t} affiche="05:59" heure={5.98} />
+      <GrosChiffre x={J14} y={-1150} txt="14" taille={900} s={n(Q.JOUR14, Q.TON)} guilloche t={t} />
+      {/* « JOUR 24 » : le 24 du début revient, ses engrenages tournent, il est en or */}
+      <Engrenages24 x={J24} y={-980} taille={700} s={n(Q.JOUR24, Q.PLUS2 - 0.12)} t={t} />
     </g>
   );
 };
@@ -444,7 +469,7 @@ const S6: React.FC<{t: number; hx: number}> = ({t, hx}) => {
       <Dalle x0={D1 - 1800} x1={D1 + 1900} y={0} h={30} />
       {PORTES.map((px, k) => (
         <g key={k}>
-          <Porte x={px} y={0} w={340} h={600} ouverte={t > Q.FAIS + 0.12 ? 0.3 + 0.7 * clamp((hx - (px - 260)) / 200) : 0.3} />
+          <Porte x={px} y={0} w={340} h={600} ouverte={t > Q.FAIS + 0.12 ? 0.3 + 0.7 * clamp((hx - (px - 260)) / 200) : 0.3} t={t + k * 0.7} />
           <IconePorte x={px} y={-720} s={0.8} k={k} t={t} />
         </g>
       ))}
@@ -453,11 +478,11 @@ const S6: React.FC<{t: number; hx: number}> = ({t, hx}) => {
       <Table x={D1 + 110} y={-150} w={220} />
       <EcranMontage x={D1 + 120} y={-150} s={0.55} t={t} />
       {/* porte 3 : le livre géant */}
-      <LivreGeant x={D1 + 880} y={0} s={1.1} t={t} ouvert={1} />
-      {/* les heures */}
-      <GrosChiffre x={PORTES[0]} y={-390} txt="1H" taille={150} s={pop(t, Q.SPORT - 0.04, 0.3)} />
-      <GrosChiffre x={D1 - 60} y={-390} txt="1H" taille={150} s={pop(t, Q.PROJET - 0.04, 0.3)} />
-      <GrosChiffre x={D1 + 560} y={-390} txt="2H" taille={150} s={pop(t, Q.REVISION - 0.04, 0.3)} />
+      <LivreGeant x={D1 + 880} y={0} s={1.1} t={t} ouvert={1} feuillette={t > Q.REVISION - 0.1 && t < Q.TASPAS ? 1 : 0} />
+      {/* les heures : des cadrans de montre, le chiffre roule jusqu'à sa valeur */}
+      {[{x: PORTES[0], t0: Q.SPORT, v: 1, nom: 'SPORT'}, {x: D1 - 60, t0: Q.PROJET, v: 1, nom: 'PROJET'}, {x: D1 + 560, t0: Q.REVISION, v: 2, nom: 'RÉVISION'}].map((c) => (
+        <Compteur key={c.nom} x={c.x} y={-385} s={0.56 * pop(t, c.t0 - 0.04, 0.3)} valeur={c.v * eOut(prog(t, c.t0 - 0.02, 0.35))} chiffres={1} suffixe="H" label={c.nom} t={t} or={t > c.t0 + 0.3} />
+      ))}
       {/* la course à travers les portes */}
       {t > Q.FAIS + 0.12 ? <Vitesse x={hx} y={0} t={t} op={1} /> : null}
     </g>
@@ -470,17 +495,26 @@ const S7: React.FC<{t: number}> = ({t}) => {
   return (
     <g>
       <Dalle x0={D7 - 1300} x1={D7 + 900} y={0} h={30} />
-      <Lit x={D7 - 300} y={0} s={1} couverture={1} />
+      <Lit x={D7 - 300} y={0} s={1} couverture={1} t={t} />
       <Table x={D7 - 750} y={-150} w={200} />
-      <Reveil x={D7 - 750} y={-150 - 0.6 * 124} s={0.6} t={t} sonne={t > Q.REVEIL - 0.08 && t < Q.PERSONNE ? 1 : 0} affiche={t < Q.REVEIL - 0.08 ? '05:59' : '06:00'} />
-      <rect x={D7 + 380} y={-760} width={300} height={360} rx={10} fill={COUL.noir} stroke={COUL.blanc} strokeWidth={4} {...T} />
-      <path d={`M${D7 + 530} -760 V-400 M${D7 + 380} -580 H${D7 + 680}`} stroke={COUL.blanc} strokeWidth={4} {...T} />
+      <Reveil x={D7 - 750} y={-150 - 0.6 * PIED_REVEIL} s={0.6} t={t} sonne={t > Q.REVEIL - 0.08 && t < Q.PERSONNE ? 1 : 0} heure={t < Q.REVEIL - 0.08 ? 5.98 : 6} affiche={t < Q.REVEIL - 0.08 ? '05:59' : '06:00'} />
+      {/* la fenêtre de la chambre : cadre mouluré, croisillons, appui, la nuit dehors (étoiles qui scintillent) */}
+      <rect x={D7 + 362} y={-778} width={336} height={396} rx={12} fill="#141210" stroke={LUXE.creme} strokeWidth={2} {...NS} />
+      <rect x={D7 + 380} y={-760} width={300} height={360} rx={6} fill="#05070C" stroke="rgba(237,232,220,0.5)" strokeWidth={1.2} {...NS} />
+      {Array.from({length: 9}).map((_, k) => <path key={k} d={etoile4(D7 + 400 + rnd(k * 5 + 1) * 260, -740 + rnd(k * 3 + 2) * 320, 4 + 3 * rnd(k))} fill={LUXE.creme} opacity={0.3 + 0.5 * Math.max(0, Math.sin(t * 2.5 + k * 1.7))} />)}
+      <path d={`M${D7 + 530} -760 V-400 M${D7 + 380} -580 H${D7 + 680}`} stroke={LUXE.creme} strokeWidth={2.4} {...NS} />
+      <rect x={D7 + 350} y={-382} width={360} height={18} rx={4} fill="#141210" stroke={LUXE.creme} strokeWidth={1.6} {...NS} />
       <Ville x={D7 + 4000} y={0} s={1} allume={t > Q.TOI3 - 0.02 ? 1 : 0} t={t} />
     </g>
   );
 };
 
 // S8 — jour 14 : le miroir, le bulletin, le téléphone-fusée, les 3 résultats
+const NOTIFS_VUES = [
+  {t: Q.VUES - 0.12, txt: '+1 200 VUES', ico: 'vue' as const}, {t: Q.VUES + 0.12, txt: '+8 400 VUES', ico: 'vue' as const},
+  {t: Q.DECOLLENT - 0.34, txt: '+340 ABONNÉS', ico: 'abo' as const}, {t: Q.DECOLLENT - 0.16, txt: '+120K VUES', ico: 'vue' as const},
+  {t: Q.DECOLLENT - 0.02, txt: '+12K J\'AIME', ico: 'coeur' as const},
+].sort((a, b) => a.t - b.t);
 const vuesTxt = (n: number) => (n >= 1e6 ? '1M' : n >= 1e4 ? `${Math.round(n / 1000)}K` : n >= 1000 ? `${(n / 1000).toFixed(1)}K` : `${Math.round(n)}`);
 const S8: React.FC<{t: number}> = ({t}) => {
   if (t < Q.TON - 0.3 || t > Q.JOUR24 - 0.1) return null;
@@ -492,23 +526,13 @@ const S8: React.FC<{t: number}> = ({t}) => {
       <Dalle x0={D14 - 1100} x1={D14 + 5400} y={0} h={30} />
       {/* le miroir : son reflet est plus grand, plus droit, au contour doré */}
       <path d={`M${D14 - 130} 0 L${D14} -50 L${D14 + 130} 0`} fill="none" stroke={COUL.blanc} strokeWidth={4} {...T} />
-      <Miroir x={D14} y={-40} w={420} h={660} id={`miroir${FID}`}>
-        <Bonhomme x={D14 + 40} y={-52} s={PS * 1.12} pose={P.fier} flip id="reflet" glow={false} rim={COUL.or} gold={0.5} expr={{coin: 1, t}} />
+      <Miroir x={D14} y={-40} w={420} h={660} id={`miroir${FID}`} t={t}>
+        <Bonhomme x={D14 + 40} y={-52} s={PS * 1.12} pose={P.fier} flip id="reflet" glow={false} rim={COUL.or} gold={0.5} details motifs={1} expr={{coin: 1, t}} />
       </Miroir>
       {/* le bulletin : le 8 barré devient 16, la courbe monte */}
-      <Bulletin x={D14 + 1650} y={-560} s={1.1} p={prog(t, Q.NOTES - 0.12, Q.REMONTENT + 0.45 - Q.NOTES + 0.12)} />
-      {/* le téléphone : les vues grimpent… */}
-      {telS > 0.01 ? (
-        <g>
-          <Telephone x={D14 + 3250} y={-430} s={3.0 * telS} lum={0} ecran="#10141C" />
-          <g transform={`translate(${D14 + 3250} -430) scale(${3.0 * telS})`}>
-            <path d="M-14 -22 Q0 -34 14 -22 Q0 -10 -14 -22 Z" fill="none" stroke={COUL.blanc} strokeWidth={2} {...T} />
-            <circle cx={0} cy={-22} r={4} fill={COUL.blanc} />
-            <text x={0} y={14} textAnchor="middle" fontFamily="SG" fontWeight={700} fontSize={19} fill={vues >= 1e6 ? COUL.or : COUL.blanc}>{vuesTxt(vues)}</text>
-            <path d="M-10 34 L0 24 L10 34" fill="none" stroke={COUL.or} strokeWidth={3} {...T} />
-          </g>
-        </g>
-      ) : null}
+      <Bulletin x={D14 + 1650} y={-560} s={1.1} p={prog(t, Q.NOTES - 0.12, Q.REMONTENT + 0.45 - Q.NOTES + 0.12)} t={t} />
+      {/* le téléphone : le compteur de vues roule, les notifications poppent et s'empilent… */}
+      <Smartphone x={D14 + 3250} y={-430} s={1.05 * telS} t={t} mode="vues" vues={vues} likes={vues * 0.12} notifs={NOTIFS_VUES} />
       {/* … et il devient une fusée qui décolle */}
       {t > Q.DECOLLENT + 0.04 && t < Q.ETLA ? (
         <g>
@@ -527,11 +551,20 @@ const S8: React.FC<{t: number}> = ({t}) => {
         return (
           <g key={k} transform={`translate(${D14 + 4500 + Math.cos(an) * 430} ${-200 + Math.sin(an) * 100}) scale(${sc})`}>
             {k === 0 ? (
-              <g><ellipse rx={62} ry={92} fill={COUL.noir} stroke={COUL.blanc} strokeWidth={4} {...T} /><circle cy={-34} r={20} fill={COUL.or} stroke={COUL.encre} strokeWidth={3} {...T} /><rect x={-18} y={-12} width={36} height={66} rx={18} fill={COUL.or} stroke={COUL.encre} strokeWidth={3} {...T} /></g>
+              <g>
+                <ellipse rx={62} ry={92} fill="#121212" stroke={LUXE.orC} strokeWidth={2} {...NS} />
+                <ellipse rx={54} ry={84} fill="none" stroke="rgba(243,226,179,0.45)" strokeWidth={1} {...NS} />
+                <circle cy={-34} r={20} fill={urlOr()} stroke="#5A4418" strokeWidth={1} {...NS} />
+                <rect x={-18} y={-12} width={36} height={66} rx={18} fill={urlOr()} stroke="#5A4418" strokeWidth={1} {...NS} />
+              </g>
             ) : k === 1 ? (
-              <g><rect x={-62} y={-80} width={124} height={160} rx={10} fill={COUL.blanc} stroke={COUL.encre} strokeWidth={4} {...T} /><text x={0} y={26} textAnchor="middle" fontFamily="SG" fontWeight={700} fontSize={70} fill={COUL.or} stroke={COUL.encre} strokeWidth={3} paintOrder="stroke" {...T}>16</text></g>
+              <g>
+                <rect x={-62} y={-80} width={124} height={160} rx={10} fill="#E4DDCD" stroke="#1A1714" strokeWidth={1.5} {...NS} />
+                {[0, 1, 2].map((j) => <path key={j} d={`M-44 ${-56 + 16 * j} H40`} stroke="rgba(60,50,40,0.4)" strokeWidth={1} {...NS} />)}
+                <TexteGrave x={0} y={50} txt="16" taille={78} or />
+              </g>
             ) : (
-              <g><Fusee x={0} y={-10} s={0.62} t={t} feu={1} /><text x={0} y={100} textAnchor="middle" fontFamily="SG" fontWeight={700} fontSize={54} fill={COUL.or}>1M</text></g>
+              <g><Fusee x={0} y={-10} s={0.62} t={t} feu={1} /><TexteGrave x={0} y={112} txt="1M" taille={60} or /></g>
             )}
           </g>
         );
@@ -543,10 +576,10 @@ const S8: React.FC<{t: number}> = ({t}) => {
 // S9 — jour 24 : +70H, les vignettes qui fusionnent en lui
 const S9: React.FC<{t: number}> = ({t}) => {
   if (t < Q.JOUR24 - 0.3 || t > Q.PENDANT) return null;
-  const n = Math.round(70 * eOut(prog(t, Q.PLUS2, Q.SOIXANTE + 0.3 - Q.PLUS2)));
+  const n = 70 * eOut(prog(t, Q.PLUS2, Q.SOIXANTE + 0.3 - Q.PLUS2));
   return (
     <g>
-      <GrosChiffre x={HJ24} y={-1150} txt={`+${n}H`} taille={420} col={COUL.or} s={pop(t, Q.PLUS2 - 0.04, 0.3) * (1 - prog(t, Q.ETRE - 0.1, 0.1))} />
+      <Compteur x={HJ24} y={-1150} s={2.3 * pop(t, Q.PLUS2 - 0.04, 0.3) * (1 - prog(t, Q.INVESTIES - 0.02, 0.14))} valeur={n} prefixe="+" suffixe="H" label="HEURES" or t={t} taille={64} />
       {VIGN.map((v, k) => {
         const app = pop(t, Q.PLUS2 + 0.15 + 0.05 * k, 0.3);
         const f = eInOut(prog(t, v.tf, 0.2));
@@ -563,7 +596,7 @@ const S9: React.FC<{t: number}> = ({t}) => {
 };
 
 // S10 — le final : le calendrier du 1er janvier et les feux, les « résolutions », le post des résultats
-const PAGES_NOUVEL: PageEph[] = [{n: '29', h: 'DÉCEMBRE'}, {n: '30', h: 'DÉCEMBRE'}, {n: '31', h: 'DÉCEMBRE', col: COUL.rouge}, {n: '01.01', n2: '2027', h: 'JANVIER'}];
+const PAGES_NOUVEL: PageEph[] = [{n: '29', h: 'DÉCEMBRE', jour: 'MARDI'}, {n: '30', h: 'DÉCEMBRE', jour: 'MERCREDI'}, {n: '31', h: 'DÉCEMBRE', jour: 'JEUDI', col: COUL.rouge}, {n: '01.01', n2: '2027', h: 'JANVIER', jour: 'VENDREDI', annee: '2027'}];
 const FEUX = [
   {t0: Q.PREMIER - 0.05, x: F + 4300, y: -1500, col: COUL.blanc}, {t0: Q.PREMIER + 0.15, x: F + 5600, y: -1750, col: COUL.teal},
   {t0: Q.JANVIER, x: F + 4700, y: -1900, col: COUL.or}, {t0: Q.JANVIER + 0.2, x: F + 5350, y: -1450, col: COUL.rose},
@@ -597,12 +630,12 @@ const S10: React.FC<{t: number}> = ({t}) => {
               <rect x={x - 70} y={-80} width={90} height={80} rx={8} fill={COUL.noir} stroke={COUL.blanc} strokeWidth={4} {...T} />
               <Table x={x + 170} y={-150} w={220} />
               <Feuille x={x + 175} y={-150 - 0.42 * 140} s={0.42} rot={-6 + 4 * k} />
-              <Bonhomme x={x} y={0} s={PS} pose={P.ecrit} fill={k === 1 ? COUL.teal : COUL.gris} id={`resol${k}`} glow={false} expr={{miClos: 0.5, tristesse: 0.5, regardBas: 0.3, t}} />
+              <Bonhomme x={x} y={0} s={PS} pose={P.ecrit} fill={k === 1 ? COUL.teal : COUL.gris} id={`resol${k}`} glow={false} details expr={{miClos: 0.5, tristesse: 0.5, regardBas: 0.3, t}} />
               <Crayon x={x + 24} y={-181} s={1.1} rot={14} />
             </g>
           ))}
           {/* la pile de feuilles qui grossit */}
-          {Array.from({length: pile}).map((_, j) => <rect key={j} x={F + 8850 - 110 + 14 * Math.sin(j * 2.3)} y={-14 - 13 * j} width={220} height={13} rx={3} fill={COUL.blanc} stroke={COUL.encre} strokeWidth={3} {...T} />)}
+          {Array.from({length: pile}).map((_, j) => <rect key={j} x={F + 8850 - 110 + 14 * Math.sin(j * 2.3)} y={-14 - 13 * j} width={220} height={13} rx={3} fill="#E4DDCD" stroke="#1A1714" strokeWidth={1.4} {...NS} />)}
           {[0, 1, 2].map((k) => {
             const p = prog(t, Q.ECRIRONT + 0.25 * k, 0.5);
             return p > 0 && p < 1 ? <Feuille key={k} x={F + 8850 + 160 * Math.sin(k * 2 + p * 4)} y={lerp(-1100, -60 - 13 * pile, p)} s={0.45} rot={200 * p + 40 * k} /> : null;
@@ -634,10 +667,10 @@ const Devant: React.FC<{t: number; h: Etat}> = ({t, h}) => {
     const m = mainDe(h.pose.la), sx = h.flip ? -1 : 1;
     const x = h.x + sx * m.x, y = h.y + m.y;
     const fin = t > Q.RESULTATS - 0.7;
-    tenu = h.tient === 'haltere' ? <Haltere x={x} y={y} s={0.6} /> : (
+    tenu = h.tient === 'haltere' ? <Haltere x={x} y={y} s={0.6} effort={h.effort ?? 0} t={t} /> : (
       <g>
-        <Telephone x={x + sx * 8} y={y - 6} s={0.42} rot={sx * 10} lum={0} ecran={fin ? '#10141C' : undefined} />
-        {fin ? <text x={x + sx * 8} y={y - 1} textAnchor="middle" fontFamily="SG" fontWeight={700} fontSize={12} fill={COUL.or} transform={`rotate(${sx * 10} ${x + sx * 8} ${y - 6})`}>{vuesTxt(vuesFinal(t))}</text> : null}
+        <Telephone x={x + sx * 8} y={y - 6} s={0.42} rot={sx * 10} lum={fin ? 0 : 1} t={t} />
+        {fin ? <g transform={`rotate(${sx * 10} ${x + sx * 8} ${y - 6})`}><TexteGrave x={x + sx * 8} y={y} txt={vuesTxt(vuesFinal(t))} taille={13} or /></g> : null}
       </g>
     );
   }
@@ -649,14 +682,15 @@ const Devant: React.FC<{t: number; h: Etat}> = ({t, h}) => {
       {/* il dort : la couverture par-dessus lui, les « Z » */}
       {t < Q.PLUS - 0.08 ? (
         <g>
-          <path d={`M${O1 - 100} -70 L${O1 - 90} -112 Q${O1 + 60} -146 ${O1 + 246} -108 L${O1 + 250} -70 Z`} fill={COUL.teal} stroke={COUL.encre} strokeWidth={4} {...T} />
-          {t < Q.REVEILLE + 0.42 ? [0, 1, 2].map((k) => <text key={k} x={O1 - 150 + 40 * k + 10 * Math.sin(t * 3 + k)} y={-200 - 40 * k - 10 * ((t * 1.5 + k * 0.3) % 1)} fontFamily="SG" fontWeight={700} fontSize={34 + 10 * k} fill={COUL.blanc} stroke={COUL.encre} strokeWidth={3} paintOrder="stroke">Z</text>) : null}
+          <path d={`M${O1 - 100} -70 L${O1 - 90} -112 Q${O1 + 60} ${-146 + 3 * Math.sin(t * 1.6)} ${O1 + 246} -108 L${O1 + 250} -70 Z`} fill="#2C6E76" stroke="#0E2E32" strokeWidth={1.5} {...NS} />
+          {Array.from({length: 9}).map((_, k) => <path key={k} d={`M${O1 - 80 + 36 * k} -76 l22 -34`} stroke="#9FD6DC" strokeWidth={0.9} strokeDasharray="5 4" opacity={0.5} {...NS} />)}
+          {t < Q.REVEILLE + 0.42 ? [0, 1, 2].map((k) => <text key={k} x={O1 - 150 + 40 * k + 10 * Math.sin(t * 3 + k)} y={-200 - 40 * k - 10 * ((t * 1.5 + k * 0.3) % 1)} fontFamily="Anton" fontSize={38 + 12 * k} fill={LUXE.creme} filter={urlOmbreTexte()}>Z</text>) : null}
         </g>
       ) : null}
       {/* jour 1 : le lit au premier plan qui l'appelle (« Zzz »), le téléphone jeté */}
       {t > Q.TASPAS - 0.4 && t < Q.MAIS2 ? (
         <g>
-          <Lit x={D1 - 1100} y={120} s={1.7} couverture={1} />
+          <Lit x={D1 - 1100} y={120} s={1.7} couverture={1} t={t} />
           <Bulle x={D1 - 940} y={-520} s={1.4 * pop(t, Q.TASPAS - 0.1, 0.35)} txt="Zzz" w={210} queue={-1} />
         </g>
       ) : null}
@@ -684,8 +718,8 @@ const Devant: React.FC<{t: number; h: Etat}> = ({t, h}) => {
             const m = mainDe(la);
             return (
               <g key={k}>
-                <Bonhomme x={SCR + dx} y={0} s={PS} pose={{...P.telAssis, la}} fill={k === 2 ? COUL.teal : COUL.gris} id={`scroll${k}`} glow={false} expr={{spirale: 1, t: t + k}} />
-                <Telephone x={SCR + dx + m.x + 8} y={m.y - 6} s={0.42} rot={10} lum={1} />
+                <Bonhomme x={SCR + dx} y={0} s={PS} pose={{...P.telAssis, la}} fill={k === 2 ? COUL.teal : COUL.gris} id={`scroll${k}`} glow={false} details expr={{spirale: 1, t: t + k}} />
+                <Telephone x={SCR + dx + m.x + 8} y={m.y - 6} s={0.42} rot={10} lum={1} t={t + k} />
               </g>
             );
           })}
@@ -705,23 +739,41 @@ const Ecran: React.FC<{cam: CamState; children: React.ReactNode}> = ({cam, child
 const mainTel = mainDe(P.telHaut.la);
 const FLASHS_R: FlashR[] = [
   {t0: Q.PUTAIN1, centre: (t) => (t < T_S4 ? {x: O3 + 3600, y: -470} : {x: O4 + 5, y: -195}), rayon: (t) => (t < T_S4 ? 700 : 380)},
-  {t0: Q.PUTAIN2, centre: () => ({x: O4 + 3065, y: -1240}), rayon: () => 650},
+  {t0: T_FUSION, centre: () => ({x: O4 + 3065, y: -1240}), rayon: () => 750}, // la fusion : la lumière la plus intense
   {t0: Q.PUTAIN3, centre: (t) => (t < Q.JOUR24 - 0.23 ? {x: D14 + 4500, y: -170} : {x: heros(t).x, y: -170}), rayon: (t) => (t < Q.JOUR24 - 0.23 ? 650 : 420)},
   {t0: Q.RESULTATS, centre: (t) => (t < T_CLIN ? {x: POST.x, y: POST.y} : {x: F + 11000 + mainTel.x + 8, y: mainTel.y - 6}), rayon: (t) => (t < T_CLIN ? 720 : 420)},
 ];
 const GOS = [{x: 250, y: 640, q: 1}, {x: 790, y: 700, q: -1}, {x: 190, y: 920, q: 1}, {x: 810, y: 960, q: -1}, {x: 270, y: 1190, q: 1}, {x: 540, y: 560, q: 1}];
+const BRIS = {x: 590, y: 900}; // le point d'impact du 24 sur la vitre (à l'écran)
 const Surimpression: React.FC<{t: number}> = ({t}) => {
   const dx = 16 * Math.sin(t * 10), fs = pop(t, Q.COMMENTAIRE - 0.05, 0.3);
   return (
     <g>
+      {/* « VINGT-QUATRE » : le 24, fait d'engrenages qui tournent, jaillit du fond, frappe l'écran et le brise, puis retombe */}
+      {t > T_IMPACT24 - 0.17 && t < Q.JOURS1 - 0.12 ? (() => {
+        const a = t - T_IMPACT24;
+        const vol = clamp((a + 0.17) / 0.17);
+        const s = a < 0 ? 0.1 + 0.9 * Math.pow(vol, 2.4) : 1 - 0.06 * Math.sin(Math.PI * clamp(a / 0.12));
+        const chute = Math.max(0, a - 0.25);
+        return (
+          <g>
+            <g transform={`translate(0 ${6000 * chute * chute}) rotate(${(a < 0 ? -12 * (1 - vol) : 0) + 40 * chute} 540 930)`}>
+              <Engrenages24 x={540} y={930} taille={900} s={s} t={t} vitesse={1.8} />
+            </g>
+            <Brisure cx={BRIS.x} cy={BRIS.y} t={t} t0={T_IMPACT24} fin={Q.JOURS1 - 0.12} />
+          </g>
+        );
+      })() : null}
       {/* « écris en commentaire GO » : le champ, les bulles GO partout, la flèche vers l'icône commentaire de TikTok */}
       {t > Q.ECRIS - 0.04 && t < Q.PREMIER - 0.24 ? (
         <g>
-          <ChampCommentaire x={540} y={1470} s={1.15 * pop(t, Q.ECRIS, 0.3)} t={t} t0={Q.GO - 0.06} />
+          <ChampCommentaire x={540} y={1400} s={1.15 * pop(t, Q.ECRIS, 0.3)} t={t} t0={Q.GO - 0.06} />
           {GOS.map((g, k) => <Bulle key={k} x={g.x} y={g.y} s={1.25 * pop(t, Q.GO + 0.04 + 0.04 * k, 0.3)} txt="GO" w={170} col={COUL.or} queue={g.q} />)}
           {fs > 0.01 ? (
-            <g transform={`translate(${815 + dx} 1290) scale(${fs})`}>
-              <path d="M-115 -14 H40 V-38 L112 0 L40 38 V14 H-115 Z" fill={COUL.blanc} stroke={COUL.encre} strokeWidth={4} {...T} />
+            <g transform={`translate(${815 + dx} 1290) scale(${fs})`} filter={urlOmbreTexte()}>
+              <path d="M-115 -14 H40 V-38 L112 0 L40 38 V14 H-115 Z" fill="#141414" stroke={LUXE.orC} strokeWidth={2} {...NS} />
+              <path d="M-105 -6 H48 V-24 L96 0 L48 24 V6 H-105 Z" fill="none" stroke="rgba(243,226,179,0.5)" strokeWidth={1} {...NS} />
+              <Reflet x={-115} y={-38} w={227} h={76} t={t} periode={0.9} op={0.4} />
             </g>
           ) : null}
         </g>
@@ -737,7 +789,8 @@ const dessinerHeros = (h: Etat) => {
   if ((h.op ?? 1) <= 0.01) return null;
   return (
     <g transform={`translate(${h.x} ${h.y}) rotate(${h.rot ?? 0})`}>
-      <Bonhomme x={0} y={0} s={PS * (h.s ?? 1)} pose={h.pose} flip={h.flip} lean={h.lean} nod={h.nod} gold={h.gold} bob={h.bob} id="heros" expr={h.expr} doigts={h.doigts ?? 0} glow={false} rim={h.rim} aura={h.aura} op={h.op ?? 1} />
+      <Bonhomme x={0} y={0} s={PS * (h.s ?? 1)} pose={h.pose} flip={h.flip} lean={h.lean} nod={h.nod} gold={h.gold} bob={h.bob} id="heros" expr={h.expr} doigts={h.doigts ?? 0} glow={false} rim={h.rim} aura={h.aura} op={h.op ?? 1}
+        details motifs={h.motifs ?? ((h.gold ?? 0) > 0.01 ? 1 : 0)} />
     </g>
   );
 };
@@ -774,6 +827,7 @@ export const Scene = (t: number, cam: CamState) => {
   );
   return (
     <g filter={fl ? urlLum() : undefined}>
+      <DefsLuxe />
       {fl ? <DefsFlash cam={cam} e={fl.e} cx={fl.c.x} cy={fl.c.y} rMonde={rM} /> : null}
       <Poussiere cam={cam} t={t} lumieres={lumieresPoussiere(t, cam, h, fl)} />
       {/* 1. le halo, derrière les objets */}
@@ -806,9 +860,9 @@ const CLES: Cle[] = [
   K(Q.PLUS - 0.09, vise(O1 + 120, -150, 540, 1250, 1.45), -2, net),
   K(Q.PLUS + 0.3, vise(O1 + 300, -170, 540, 1250, 1.6), 0, EASE_MOVE),
   K(Q.VINGT - 0.04, vise(O1 + 330, -175, 540, 1250, 1.75), 0, lin),
-  // « VINGT-QUATRE » : l'immense 24 derrière lui, il devient minuscule
-  K(Q.VINGT + 0.16, vise(O1 + 330, -560, 540, 1180, 0.62), 2, EASE_WHIP),
-  K(Q.JOURS1 - 0.13, vise(O1 + 330, -560, 540, 1180, 0.68), 1, lin),
+  // « VINGT-QUATRE » : le 24 jaillit vers nous et brise l'écran ; derrière la vitre fêlée, son visage paniqué
+  K(Q.VINGT + 0.1, tete(O1 + 330, 0, 2.6, 1260), 2, EASE_WHIP),
+  K(Q.JOURS1 - 0.13, tete(O1 + 330, 0, 2.9, 1260), 1, lin),
   // « jours avant 2027 » : il court sur l'éphéméride, travelling latéral
   K(Q.JOURS1 - 0.12, suit((t) => hx(t) + 60, -500, 0.95), -2, net),
   K(Q.AN2027 - 0.04, suit((t) => hx(t) + 60, -500, 1.0), 0, lin),
@@ -878,7 +932,12 @@ const CLES: Cle[] = [
   K(Q.MAIS1 + 0.12, suit((t) => sautAt(t, false).x + 150, (t) => sautAt(t, false).y - 280, 1.25), -2, EASE_WHIP),
   K(Q.RAPPROCHE - 0.05, suit((t) => sautAt(t, false).x + 150, (t) => sautAt(t, false).y - 280, 1.3), 1, lin),
   K(Q.RAPPROCHE + 0.1, suit((t) => sautAt(t, false).x + 60, (t) => sautAt(t, false).y - 230, 1.7), 4, EASE_WHIP),
-  K(SAUTS[4].t - 0.05, suit((t) => sautAt(t, false).x + 60, (t) => sautAt(t, false).y - 240, 1.75), 2, lin),
+  K(Q.OBJECTIFS - 0.2, suit((t) => sautAt(t, false).x + 60, (t) => sautAt(t, false).y - 240, 1.75), 2, lin),
+  // « de tes OBJECTIFS » : la cible, énorme ; la flèche s'y plante en plein centre, onde de choc
+  K(Q.OBJECTIFS - 0.08, vise(CIBLE.x, CIBLE.y, 540, 1000, 0.62), -2, EASE_WHIP),
+  K(Q.OBJECTIFS + 0.02, vise(CIBLE.x, CIBLE.y, 540, 1000, 0.64), 0, lin),
+  K(Q.OBJECTIFS + 0.12, vise(CIBLE.x, CIBLE.y, 540, 1000, 0.74), 2, EASE_WHIP),
+  K(Q.CHAQUE2 - 0.15, vise(CIBLE.x, CIBLE.y, 540, 1000, 0.79), 0, lin),
   // « chaque effort COMPTE » : le compteur, puis son visage concentré
   K(Q.CHAQUE2 - 0.14, vise(CPT.x, CPT.y, 540, 1000, 1.9), 2, EASE_WHIP),
   K(Q.COMPTE - 0.04, vise(CPT.x, CPT.y, 540, 1000, 2.05), 0, lin),
@@ -898,13 +957,14 @@ const CLES: Cle[] = [
   K(Q.DETOI - 0.06, vise(PIED, -1270, 540, 1500, 2.05), -5, lin),
   K(Q.DETOI + 0.06, tete(O4 + 2650, -1100, 3.3, 1150), 2, EASE_WHIP),
   K(Q.CESOIT - 0.12, tete(O4 + 2650, -1100, 3.6, 1150), 1, lin),
-  // « ce soit juste TOI PUTAIN ! » : ils fusionnent ; grand sourire, étoiles dans les yeux ; explosion dorée, zoom avant
+  // « ce soit juste TOI PUTAIN ! » : ils marchent l'un vers l'autre ; ils fusionnent pile sur « PUTAIN » : la lumière
+  // intense naît de la fusion, il devient doré, les motifs gravés se dessinent sur lui, étoiles dans les yeux ; zoom avant
   K(Q.CESOIT + 0.02, vise(O4 + 3000, -1300, 540, 1250, 1.05), -2, EASE_WHIP),
   K(Q.TOI2 - 0.1, vise(O4 + 3040, -1300, 540, 1250, 1.25), 2, lin),
-  K(Q.TOI2 + 0.06, tete(O4 + 3060, -1100, 3.5, 1150), 0, EASE_WHIP),
-  K(Q.PUTAIN2 - 0.06, tete(O4 + 3060, -1100, 3.7, 1150), 0, lin),
-  K(Q.PUTAIN2 + 0.12, tete(O4 + 3060, -1100, 4.0, 1150), -3, EASE_WHIP),
-  K(Q.REGARDE - 0.07, tete(O4 + 3060, -1100, 4.2, 1150), 0, lin),
+  K(Q.TOI2 + 0.06, vise(O4 + 3060, -1215, 540, 1150, 2.3), 0, EASE_WHIP),
+  K(T_FUSION - 0.04, vise(O4 + 3060, -1215, 540, 1150, 2.45), 0, lin),
+  K(T_FUSION + 0.1, tete(O4 + 3060, -1100, 3.4, 1150), -3, EASE_WHIP),
+  K(Q.REGARDE - 0.07, tete(O4 + 3060, -1100, 3.9, 1150), 0, lin),
   // ═ S5 — « Regarde. » : noir… puis il pointe la timeline ; zoom arrière : l'immense timeline à 4 étapes ═
   K(Q.REGARDE + 0.5, tete(TL.x0 - 150, -11, 1.7, 1150), 0, net),
   K(Q.JOUR1 + 0.02, vise(21675, -450, 540, 1150, 0.24), 0, EASE_MOVE),
@@ -914,16 +974,16 @@ const CLES: Cle[] = [
   // ═ S6 — jour 1 : les 3 portes ═
   K(Q.JOUR1 + 0.6, vise(D1 - 250, -380, 540, 1150, 0.55), 2, net),
   K(Q.SPORT - 0.14, vise(D1 - 400, -380, 540, 1150, 0.6), 0, lin),
-  K(Q.SPORT - 0.02, vise(D1 - 700, -250, 540, 1150, 1.7), -2, EASE_WHIP),
-  K(Q.SPORT + 0.3, vise(D1 - 700, -250, 540, 1150, 1.8), 0, lin),
+  K(Q.SPORT - 0.02, vise(D1 - 700, -290, 540, 1120, 1.36), -2, EASE_WHIP),
+  K(Q.SPORT + 0.3, vise(D1 - 700, -290, 540, 1120, 1.44), 0, lin),
   K(Q.SPORT + 0.42, tete(D1 - 700, 0, 2.4, 1150), 2, EASE_WHIP),
   K(Q.UNE2 - 0.06, tete(D1 - 700, 0, 2.5, 1150), 1, lin),
-  K(Q.UNE2 + 0.08, vise(D1, -250, 540, 1150, 1.7), -1, EASE_WHIP),
-  K(Q.PROJET - 0.04, vise(D1, -250, 540, 1150, 1.85), 1, lin),
+  K(Q.UNE2 + 0.08, vise(D1, -290, 540, 1120, 1.36), -1, EASE_WHIP),
+  K(Q.PROJET - 0.04, vise(D1, -290, 540, 1120, 1.46), 1, lin),
   K(Q.PROJET + 0.08, tete(D1 - 60, 0, 2.45, 1150), -1, EASE_WHIP),
   K(Q.DEUX - 0.33, tete(D1 - 60, 0, 2.55, 1150), 0, lin),
-  K(Q.DEUX - 0.2, vise(D1 + 680, -280, 540, 1150, 1.4), 2, EASE_WHIP),
-  K(Q.REVISION - 0.04, vise(D1 + 680, -280, 540, 1150, 1.55), 0, lin),
+  K(Q.DEUX - 0.2, vise(D1 + 650, -290, 540, 1120, 1.3), 2, EASE_WHIP),
+  K(Q.REVISION - 0.04, vise(D1 + 650, -290, 540, 1120, 1.42), 0, lin),
   K(Q.REVISION + 0.08, tete(D1 + 530, 0, 2.45, 1150), -2, EASE_WHIP),
   K(Q.TASPAS - 0.37, tete(D1 + 530, 0, 2.5, 1150), -1, lin),
   // « t'as pas envie… » : assis, téléphone en main ; le lit l'appelle au premier plan
@@ -1058,8 +1118,8 @@ export const camera = camCles(CLES);
 
 // ═══ LES IMPACTS ═══
 export const SECOUSSES: Secousse[] = [
-  [0.02, 10], [Q.REVEILLE, 14], [Q.REVEILLE + 0.42, 8], [Q.VINGT, 12], [Q.EXACT, 10], [Q.PAS1, 14], [Q.TOI1, 10], [Q.BESOIN, 8],
-  [Q.DUR, 10], [Q.BIEN, 8], [Q.CA, 8], [Q.PUTAIN1, 18], [Q.COMPTE, 8], [Q.CHANGE, 8], [Q.TOI2, 8], [Q.PUTAIN2, 18],
+  [0.02, 10], [Q.REVEILLE, 14], [Q.REVEILLE + 0.42, 8], [T_IMPACT24, 22], [Q.EXACT, 10], [Q.PAS1, 14], [Q.TOI1, 10], [Q.BESOIN, 8],
+  [Q.DUR, 10], [Q.BIEN, 8], [Q.CA, 8], [Q.PUTAIN1, 18], [Q.OBJECTIFS, 10], [Q.COMPTE, 8], [Q.CHANGE, 8], [T_FUSION, 20],
   [Q.JOUR1, 10], [Q.SPORT, 5], [Q.PROJET, 5], [Q.REVISION, 5], [Q.FAIS, 12], [Q.JOUR7, 10], [Q.REVEIL, 6], [Q.TOI3, 8],
   [Q.JOUR14, 10], [Q.DECOLLENT, 10], [Q.MARCHE, 10], [Q.PUTAIN3, 18], [Q.JOUR24, 10], [Q.SOIXANTE, 8], [Q.SCROLL, 12],
   [Q.MAINTENANT, 16], [Q.GO, 6], [Q.AN2027B, 8], [Q.RESULTATS, 14], [T_BOUCLE, 10],

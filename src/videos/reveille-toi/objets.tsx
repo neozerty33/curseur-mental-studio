@@ -89,14 +89,14 @@ export const Reveil: React.FC<{x: number; y: number; s: number; t: number; sonne
         const rr = R - 54 + onde;
         return <text key={'n' + i} x={Math.cos(a) * rr} y={Math.sin(a) * rr + (i % 3 ? 8 : 11)} textAnchor="middle" fontFamily={ANTON} fontSize={i % 3 ? 22 : 31} fill={LUXE.creme} filter={urlOmbreTexte()}>{i === 0 ? 12 : i}</text>;
       })}
-      <text x={0} y={30} textAnchor="middle" fontFamily={ANTON} fontSize={11} letterSpacing="0.32em" fill={LUXE.orC} opacity={0.75}>CURSEUR MENTAL</text>
+      <text x={0} y={22} textAnchor="middle" fontFamily={ANTON} fontSize={10} letterSpacing="0.3em" fill={LUXE.orC} opacity={0.75}>CURSEUR MENTAL</text>
       {/* la fenêtre squelette : ses engrenages tournent, et s'emballent quand il sonne */}
-      <defs><clipPath id={fen}><circle cx={0} cy={R * 0.44} r={31} /></clipPath></defs>
-      <circle cx={0} cy={R * 0.44} r={34} fill="#050505" stroke={LUXE.or} strokeWidth={1.6} {...NS} />
+      <defs><clipPath id={fen}><circle cx={0} cy={R * 0.5} r={28} /></clipPath></defs>
+      <circle cx={0} cy={R * 0.5} r={31} fill="#050505" stroke={LUXE.or} strokeWidth={1.6} {...NS} />
       <g clipPath={`url(#${fen})`}>
-        <Engrenage x={-12} y={R * 0.44 - 6} r={20} dents={12} rot={t * (50 + 520 * sonne)} rayons={4} />
-        <Engrenage x={16} y={R * 0.44 + 13} r={14} dents={9} rot={-t * (72 + 740 * sonne)} rayons={3} teinte="acier" />
-        <Engrenage x={15} y={R * 0.44 - 22} r={10} dents={8} rot={-t * (100 + 1040 * sonne)} rayons={3} />
+        <Engrenage x={-11} y={R * 0.5 - 5} r={18} dents={12} rot={t * (50 + 520 * sonne)} rayons={4} />
+        <Engrenage x={15} y={R * 0.5 + 12} r={13} dents={9} rot={-t * (72 + 740 * sonne)} rayons={3} teinte="acier" />
+        <Engrenage x={14} y={R * 0.5 - 19} r={9} dents={8} rot={-t * (100 + 1040 * sonne)} rayons={3} />
       </g>
       {affiche ? (
         <g>
@@ -185,16 +185,20 @@ export const Engrenages24: React.FC<{x: number; y: number; taille: number; s: nu
   if (s <= 0.01) return null;
   const cid = cle('e24');
   const ty = taille * 0.36;
-  const R = taille * 0.06, dx = R * 1.86, dy = R * 1.62;
+  const R = taille * 0.085, dx = R * 1.9, dy = R * 1.66;
   const W = taille * 1.05, H = taille * 0.8;
   const roues: React.ReactNode[] = [];
+  const pignons: React.ReactNode[] = [];
   let k = 0;
   for (let j = 0; j * dy < H + dy; j++) {
     for (let i = 0; i * dx < W + dx; i++) {
       const cx = -W / 2 + i * dx + (j % 2 ? dx / 2 : 0), cy = -H / 2 + j * dy;
-      const r = R * (0.82 + 0.3 * rnd(k * 1.3 + 7));
+      const r = R * (0.86 + 0.24 * rnd(k * 1.3 + 7));
       const sens = (i + j) % 2 ? 1 : -1;
-      roues.push(<Engrenage key={k} x={cx} y={cy} r={r} dents={Math.round(r / (taille * 0.0095))} rot={sens * vitesse * t * (240 / (r / R)) + 13 * k} rayons={4} teinte={k % 5 === 0 ? 'acier' : 'or'} />);
+      const q = rnd(k * 2.7 + 3);
+      roues.push(<Engrenage key={k} x={cx} y={cy} r={r} dents={Math.round(r / (taille * 0.011))} rot={sens * vitesse * t * (200 / (r / R)) + 13 * k} rayons={5} teinte={q < 0.2 ? 'acier' : q < 0.38 ? 'sombre' : 'or'} />);
+      // un petit pignon dans le creux, qui tourne vite en sens inverse
+      pignons.push(<Engrenage key={'p' + k} x={cx + dx / 2} y={cy + dy * 0.55} r={R * 0.42} dents={9} rot={-sens * vitesse * t * 520 + 7 * k} rayons={3} teinte={q < 0.5 ? 'acier' : 'or'} />);
       k++;
     }
   }
@@ -202,64 +206,80 @@ export const Engrenages24: React.FC<{x: number; y: number; taille: number; s: nu
     <g transform={`translate(${x} ${y}) scale(${s})`}>
       <defs><clipPath id={cid}><text x={0} y={ty} textAnchor="middle" fontFamily={ANTON} fontSize={taille}>{txt}</text></clipPath></defs>
       <text x={0} y={ty} textAnchor="middle" fontFamily={ANTON} fontSize={taille} fill="#16110A" filter={urlOmbreTexte()}>{txt}</text>
-      <g clipPath={`url(#${cid})`}>{roues}</g>
+      <g clipPath={`url(#${cid})`}>{pignons}{roues}</g>
       <text x={0} y={ty} textAnchor="middle" fontFamily={ANTON} fontSize={taille} fill="none" stroke={LUXE.orC} strokeWidth={2.6} {...NS}>{txt}</text>
       <text x={0} y={ty - 3} textAnchor="middle" fontFamily={ANTON} fontSize={taille} fill="none" stroke="#FFF7E2" strokeWidth={0.8} opacity={0.6} {...NS}>{txt}</text>
     </g>
   );
 };
 
-// ═══ L'ÉCRAN QUI SE BRISE ═══ (en coordonnées d'écran) : fissures en étoile depuis le point d'impact, anneaux de
-//     fêlures, et quelques éclats de verre qui tombent en tournoyant en laissant un trou noir.
+// ═══ L'ÉCRAN QUI SE BRISE ═══ (en coordonnées d'écran) : au point d'impact, le verre est écrasé (étoile blanche, petits
+//     anneaux, éclats serrés) ; de grandes fissures en étoile partent jusqu'aux bords (épaisses près de l'impact, fines
+//     au bout), se ramifient, et des anneaux de fêlures les relient ; quelques éclats tombent en tournoyant.
 export const Brisure: React.FC<{cx: number; cy: number; t: number; t0: number; fin: number}> = ({cx, cy, t, t0, fin}) => {
   const a = t - t0;
   if (a < 0 || t > fin) return null;
-  const p = eOut(clamp(a / 0.09));
-  const N = 13;
-  const angles = Array.from({length: N}).map((_, k) => (k / N) * Math.PI * 2 + (rnd(k + 1) - 0.5) * 0.36);
+  const p = eOut(clamp(a / 0.08));
+  const N = 14;
+  const angles = Array.from({length: N}).map((_, k) => (k / N) * Math.PI * 2 + (rnd(k + 1) - 0.5) * 0.34);
   const fissure = (k: number) => {
-    const L = 520 + 900 * rnd(k + 31);
+    const L = 600 + 1000 * rnd(k + 31);
     const pts: [number, number][] = [[cx, cy]];
     let an = angles[k], r = 0;
-    for (let i = 0; i < 8; i++) {
-      r += L / 8; an += (rnd(k * 17 + i) - 0.5) * 0.22;
+    for (let i = 0; i < 9; i++) {
+      r += L / 9; an += (rnd(k * 17 + i) - 0.5) * 0.2;
       pts.push([cx + Math.cos(an) * r, cy + Math.sin(an) * r]);
     }
     return pts;
   };
   const fiss = angles.map((_, k) => fissure(k));
   const vers = (pts: [number, number][]) => 'M' + pts.map(([u, v]) => `${u.toFixed(1)} ${v.toFixed(1)}`).join(' L');
-  const anneaux = [70, 150, 270].map((rr, ri) => angles.map((an, k) => {
+  const anneau = (rr: number, ri: number) => angles.map((an, k) => {
     const an2 = angles[(k + 1) % N] + (k === N - 1 ? Math.PI * 2 : 0);
-    const r1 = rr * (0.85 + 0.3 * rnd(ri * 50 + k)), r2 = rr * (0.85 + 0.3 * rnd(ri * 50 + k + 1)), m = (an + an2) / 2;
-    return `M${cx + Math.cos(an) * r1} ${cy + Math.sin(an) * r1} L${cx + Math.cos(m) * rr * (0.95 + 0.2 * rnd(ri + k * 3))} ${cy + Math.sin(m) * rr * (0.95 + 0.2 * rnd(ri + k * 3))} L${cx + Math.cos(an2) * r2} ${cy + Math.sin(an2) * r2}`;
-  }).join(' '));
-  const eclats = [1, 4, 7, 10, 12].map((k, i) => {
+    const r1 = rr * (0.85 + 0.3 * rnd(ri * 50 + k)), r2 = rr * (0.85 + 0.3 * rnd(ri * 50 + k + 1)), m = (an + an2) / 2, rm = rr * (0.95 + 0.2 * rnd(ri + k * 3));
+    return `M${cx + Math.cos(an) * r1} ${cy + Math.sin(an) * r1} L${cx + Math.cos(m) * rm} ${cy + Math.sin(m) * rm} L${cx + Math.cos(an2) * r2} ${cy + Math.sin(an2) * r2}`;
+  }).join(' ');
+  const BLANC = '#F7F5EF';
+  const eclats = [1, 5, 9, 12].map((k, i) => {
     const an = angles[k], an2 = angles[(k + 1) % N] + (k === N - 1 ? Math.PI * 2 : 0);
-    const r0 = 70, r1 = 150 + 30 * rnd(k);
+    const r0 = 95, r1 = 150 + 30 * rnd(k);
     const poly = [[r0, an], [r1, an], [r1, an2], [r0, an2]].map(([r, aa]) => [cx + Math.cos(aa) * r, cy + Math.sin(aa) * r]);
-    const tc = 0.08 + 0.05 * i, b = Math.max(0, a - tc);
+    const tc = 0.1 + 0.06 * i, b = Math.max(0, a - tc);
     const gx = poly.reduce((s2, q) => s2 + q[0], 0) / 4, gy = poly.reduce((s2, q) => s2 + q[1], 0) / 4;
     return {poly, b, gx, gy, i};
   });
+  const poly = (e: {poly: number[][]}) => 'M' + e.poly.map((q) => q.join(' ')).join(' L') + 'Z';
   return (
     <g>
-      {a < 0.07 ? <circle cx={cx} cy={cy} r={160 + 900 * a} fill="#FFFFFF" opacity={0.28 * (1 - a / 0.07)} /> : null}
-      {eclats.map((e) => (e.b > 0 ? <path key={'h' + e.i} d={'M' + e.poly.map((q) => q.join(' ')).join(' L') + 'Z'} fill="#000000" opacity={0.85} /> : null))}
-      <g opacity={0.92}>
-        {fiss.map((pts, k) => <path key={'o' + k} d={vers(pts)} fill="none" stroke="#000000" strokeWidth={3} opacity={0.5} pathLength={100} strokeDasharray={`${100 * p} 100`} transform="translate(1.5 1.5)" />)}
-        {fiss.map((pts, k) => <path key={'f' + k} d={vers(pts)} fill="none" stroke="#F4F1EA" strokeWidth={k % 3 ? 1.6 : 2.4} pathLength={100} strokeDasharray={`${100 * p} 100`} />)}
-        {fiss.map((pts, k) => [2, 4, 6].map((i) => {
-          if (rnd(k * 9 + i) < 0.4) return null;
-          const [u, v] = pts[i], br = angles[k] + (rnd(k + i * 5) > 0.5 ? 1 : -1) * (0.45 + 0.4 * rnd(k * 3 + i)), L = 90 + 200 * rnd(k * 7 + i);
-          return <path key={`b${k}_${i}`} d={`M${u} ${v} L${u + Math.cos(br) * L * 0.5} ${v + Math.sin(br) * L * 0.5 + 6} L${u + Math.cos(br) * L} ${v + Math.sin(br) * L}`} fill="none" stroke="#F4F1EA" strokeWidth={1.1} opacity={p > 0.6 ? 0.8 : 0} />;
-        }))}
-        {anneaux.map((d, i) => <path key={'a' + i} d={d} fill="none" stroke="#F4F1EA" strokeWidth={1.3} opacity={p > 0.4 ? 0.85 : 0} />)}
-      </g>
+      {/* le flash blanc de l'impact */}
+      {a < 0.08 ? <circle cx={cx} cy={cy} r={120 + 1100 * a} fill="#FFFFFF" opacity={0.32 * (1 - a / 0.08)} /> : null}
+      {/* les trous laissés par les éclats tombés (l'écran est mort à cet endroit) */}
+      {eclats.map((e) => (e.b > 0 ? <path key={'h' + e.i} d={poly(e)} fill="#000000" opacity={0.9} /> : null))}
+      {/* l'ombre des fissures, puis les fissures : épaisses près de l'impact, fines au bout */}
+      {fiss.map((pts, k) => <path key={'o' + k} d={vers(pts)} fill="none" stroke="#000000" strokeWidth={4} opacity={0.55} pathLength={100} strokeDasharray={`${100 * p} 100`} transform="translate(2 2)" />)}
+      {fiss.map((pts, k) => <path key={'f' + k} d={vers(pts)} fill="none" stroke={BLANC} strokeWidth={k % 3 ? 1.6 : 2.2} pathLength={100} strokeDasharray={`${100 * p} 100`} />)}
+      {fiss.map((pts, k) => <path key={'g' + k} d={vers(pts.slice(0, 4))} fill="none" stroke={BLANC} strokeWidth={4.2} opacity={p} />)}
+      {/* les ramifications */}
+      {p > 0.5 ? fiss.map((pts, k) => [2, 4, 6, 7].map((i) => {
+        if (rnd(k * 9 + i) < 0.35) return null;
+        const [u, v] = pts[i], br = angles[k] + (rnd(k + i * 5) > 0.5 ? 1 : -1) * (0.45 + 0.4 * rnd(k * 3 + i)), L = 80 + 220 * rnd(k * 7 + i);
+        return <path key={`b${k}_${i}`} d={`M${u} ${v} L${u + Math.cos(br) * L * 0.5} ${v + Math.sin(br) * L * 0.5 + 6} L${u + Math.cos(br) * L} ${v + Math.sin(br) * L}`} fill="none" stroke={BLANC} strokeWidth={1.2} opacity={0.85} />;
+      })) : null}
+      {/* les anneaux de fêlures */}
+      {[150, 300, 520].map((rr, i) => <path key={'a' + i} d={anneau(rr, i)} fill="none" stroke={BLANC} strokeWidth={i ? 1.2 : 1.8} opacity={p > 0.3 ? 0.85 - 0.15 * i : 0} />)}
+      {/* le cœur de l'impact : le verre écrasé (petits anneaux serrés, éclats courts, étoile blanche) */}
+      {[18, 34, 56, 80].map((rr, i) => <path key={'c' + i} d={anneau(rr, i + 7)} fill="none" stroke={BLANC} strokeWidth={1.4} opacity={0.9 * p} />)}
+      {Array.from({length: 26}).map((_, k) => {
+        const an = (k / 26) * Math.PI * 2 + rnd(k + 70), L = (30 + 70 * rnd(k + 90)) * p;
+        return <path key={'e' + k} d={`M${cx + Math.cos(an) * 8} ${cy + Math.sin(an) * 8} L${cx + Math.cos(an) * L} ${cy + Math.sin(an) * L}`} stroke={BLANC} strokeWidth={1.3} opacity={0.9} />;
+      })}
+      <circle cx={cx} cy={cy} r={16} fill="#FFFFFF" opacity={0.85} />
+      <path d={etoile4(cx, cy, 46 * p)} fill="#FFFFFF" opacity={0.75} />
+      {/* les éclats : d'abord en place (un reflet clair), puis ils tombent en tournoyant */}
       {eclats.map((e) => {
-        if (e.b <= 0) return <path key={'e' + e.i} d={'M' + e.poly.map((q) => q.join(' ')).join(' L') + 'Z'} fill="rgba(255,255,255,0.06)" stroke="#F4F1EA" strokeWidth={1.4} />;
-        const dy = 1700 * e.b * e.b, rot = (e.i % 2 ? 1 : -1) * 260 * e.b;
-        return <path key={'e' + e.i} transform={`translate(0 ${dy}) rotate(${rot} ${e.gx} ${e.gy})`} d={'M' + e.poly.map((q) => q.join(' ')).join(' L') + 'Z'} fill="rgba(240,240,240,0.10)" stroke="#F4F1EA" strokeWidth={1.6} opacity={Math.max(0, 1 - e.b * 1.6)} />;
+        if (e.b <= 0) return <path key={'s' + e.i} d={poly(e)} fill="rgba(255,255,255,0.08)" stroke={BLANC} strokeWidth={1.4} />;
+        const dy = 2000 * e.b * e.b, rot = (e.i % 2 ? 1 : -1) * 300 * e.b;
+        return <path key={'s' + e.i} transform={`translate(0 ${dy}) rotate(${rot} ${e.gx} ${e.gy})`} d={poly(e)} fill="rgba(240,240,240,0.14)" stroke={BLANC} strokeWidth={1.8} opacity={Math.max(0, 1 - e.b * 1.4)} />;
       })}
     </g>
   );
@@ -619,10 +639,17 @@ export const Objectif: React.FC<{x: number; y: number; s: number; t: number; tFl
               return p > 0 && p < 1 ? <circle key={k} r={R * (0.1 + 1.2 * eOut(p))} fill="none" stroke="#FFF4D6" strokeWidth={k ? 1.2 : 2} opacity={0.7 * (1 - p)} {...NS} /> : null;
             }) : null}
             <g transform={`rotate(${-38 + vibr}) translate(${dist} 0)`}>
-              <path d={`M${R * 0.02} 0 L${R * 1.05} 0`} stroke={urlAcier()} strokeWidth={14} strokeLinecap="round" />
-              <path d={`M${R * 0.02} -3 L${R * 1.05} -3`} stroke="#FFFFFF" strokeWidth={2} opacity={0.6} />
-              {[0, 1, 2].map((k) => <path key={k} d={`M${R * (0.86 + 0.06 * k)} 0 l${R * 0.12} ${-R * 0.11} M${R * (0.86 + 0.06 * k)} 0 l${R * 0.12} ${R * 0.11}`} stroke={k === 1 ? LUXE.orC : '#C04A3A'} strokeWidth={5} strokeLinecap="round" />)}
-              {Array.from({length: 8}).map((_, k) => <path key={'b' + k} d={`M${R * (0.88 + 0.022 * k)} ${-R * 0.02} l${R * 0.03} ${-R * 0.05}`} stroke="#2A0E0A" strokeWidth={1} {...NS} />)}
+              <path d={`M${R * 0.02} 0 L${R * 1.08} 0`} stroke="#3A3D42" strokeWidth={22} strokeLinecap="round" />
+              <path d={`M${R * 0.02} 0 L${R * 1.08} 0`} stroke="#C9CCD0" strokeWidth={15} strokeLinecap="round" />
+              <path d={`M${R * 0.04} -4 L${R * 1.06} -4`} stroke="#FFFFFF" strokeWidth={3} opacity={0.7} />
+              {Array.from({length: 6}).map((_, k) => <path key={'g' + k} d={`M${R * (0.12 + 0.03 * k)} -7 v14`} stroke="#55595E" strokeWidth={1.2} {...NS} />)}
+              {/* l'empennage : deux plumes (or et rouge sombre), avec leurs barbes gravées */}
+              {[-1, 1].map((d) => (
+                <g key={d}>
+                  <path d={`M${R * 0.84} ${d * 6} L${R * 0.9} ${d * R * 0.13} L${R * 1.1} ${d * R * 0.13} L${R * 1.06} ${d * 6} Z`} fill={d < 0 ? urlOr() : '#8E2A2A'} stroke="#1A1A1A" strokeWidth={1.2} {...NS} />
+                  {Array.from({length: 7}).map((_, k) => <path key={k} d={`M${R * (0.88 + 0.03 * k)} ${d * 8} l${R * 0.025} ${d * R * 0.1}`} stroke={d < 0 ? '#6B4F1D' : '#4A1010'} strokeWidth={1} {...NS} />)}
+                </g>
+              ))}
             </g>
           </g>
         );
@@ -632,7 +659,7 @@ export const Objectif: React.FC<{x: number; y: number; s: number; t: number; tFl
 };
 
 // ═══ LE COMPTEUR D'EFFORTS ═══ cadran de montre : lunette graduée, étiquette gravée, chiffres à rouleaux, aiguille qui tourne
-export const Compteur: React.FC<{x: number; y: number; s: number; txt?: string; valeur?: number; or?: boolean; label?: string; t?: number}> = ({x, y, s, txt, valeur, or = false, label, t = 0}) => {
+export const Compteur: React.FC<{x: number; y: number; s: number; txt?: string; valeur?: number; or?: boolean; label?: string; t?: number; chiffres?: number; prefixe?: string; suffixe?: string; taille?: number}> = ({x, y, s, txt, valeur, or = false, label, t = 0, chiffres = 2, prefixe = '', suffixe = '', taille = 70}) => {
   if (s <= 0.01) return null;
   const v = valeur ?? Number(txt ?? 0);
   const R = 150;
@@ -643,7 +670,7 @@ export const Compteur: React.FC<{x: number; y: number; s: number; txt?: string; 
       <Guilloche x={0} y={0} r={R - 30} lobes={14} traits={10} col={LUXE.orC} op={0.14} rot={-t * 4} />
       <Graduations x={0} y={0} r={R - 18} n={60} long={13} court={5} chaque={5} col={or ? LUXE.orC : LUXE.creme} op={0.9} />
       {label ? <text x={0} y={-R * 0.42} textAnchor="middle" fontFamily={ANTON} fontSize={24} letterSpacing="0.3em" fill={or ? LUXE.orC : 'rgba(237,232,220,0.7)'}>{label}</text> : null}
-      <Rouleaux x={0} y={14} valeur={v} chiffres={2} taille={70} t={t} col={or ? LUXE.orC : LUXE.creme} />
+      <Rouleaux x={0} y={14} valeur={v} chiffres={chiffres} taille={taille} t={t} col={or ? LUXE.orC : LUXE.creme} prefixe={prefixe} suffixe={suffixe} />
       <g transform={`rotate(${t * 90})`}><path d={`M0 0 L0 ${-R + 26}`} stroke={LUXE.or} strokeWidth={1.6} {...NS} /><circle r={5} fill={LUXE.or} /></g>
     </g>
   );

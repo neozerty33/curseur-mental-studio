@@ -19,7 +19,8 @@
 #  Les sons : tous les fichiers du dossier sons/ (CC0, BigSoundBank), plus des sons fabriqués ici :
 #   boom, montee, blip, ping, ding, erreur, tic, battement, grondement (monte et finit sur le mot), craquement, pas,
 #   sonnerie (téléphone), disque (disque rayé), carillon (vision céleste), reveil (vieux réveil mécanique ; 5e nombre = durée),
-#   feu (feu d'artifice), cristal1 … cristal5 (ding de cristal, de plus en plus aigu)
+#   feu (feu d'artifice), cristal1 … cristal5 (ding de cristal, de plus en plus aigu),
+#   verre (un écran qui se brise), fleche (une flèche qui se plante, la hampe qui vibre), engrenage (cliquetis ; 5e nombre = durée)
 #  Raccourcis : « pop » (choisit pop_1…pop_4 à tour de rôle), « piece » (piece_1 / piece_2), « whoosh » (= whoosh_fouet).
 #  Calage automatique : les whoosh tombent avec leur « souffle » le plus fort SUR le mot ;
 #  « aspiration » et « montee » se TERMINENT sur le mot ; tous les autres COMMENCENT sur le mot.
@@ -154,6 +155,37 @@ def synth(nom_son, duree=None):
         t = _t(1.2)
         x = (np.sin(2 * np.pi * f0 * t) + 0.4 * np.sin(2 * np.pi * f0 * 2.0 * t) * np.exp(-t / 0.15) + 0.2 * np.sin(2 * np.pi * f0 * 3.01 * t) * np.exp(-t / 0.08)) * np.exp(-t / 0.45) * _env(len(t), 0.002)
         return (0.5 * x).astype(np.float32)
+    if nom_son == 'verre':  # l'écran qui se brise : un claquement sec, un choc sourd, puis une pluie d'éclats de verre aigus
+        d = 1.1
+        x = np.zeros(int(d * SR), np.float32)
+        c = rng.standard_normal(int(0.02 * SR)).astype(np.float32) * np.exp(-np.arange(int(0.02 * SR)) / SR / 0.004)
+        x[:len(c)] += 1.0 * c
+        x += np.pad(_note(110, 45, 0.35, dec=0.07), (0, len(x) - int(0.35 * SR))) * 0.6
+        for k in range(70):  # les éclats : des « tink » aigus, très serrés au début, puis qui retombent
+            i = int((0.004 + 0.95 * (rng.random() ** 2.2)) * SR)
+            f0 = 2600 + 6400 * rng.random(); t = _t(0.06)
+            b = (np.sin(2 * np.pi * f0 * t) + 0.4 * np.sin(2 * np.pi * f0 * 1.71 * t)) * np.exp(-t / (0.008 + 0.02 * rng.random()))
+            L = min(len(b), len(x) - i)
+            x[i:i + L] += (0.18 + 0.3 * rng.random()) * b[:L].astype(np.float32) * (1 - i / len(x)) ** 0.5
+        return (x / (np.abs(x).max() + 1e-9) * 0.9).astype(np.float32)
+    if nom_son == 'fleche':  # la flèche qui se plante : un « tchak » de bois, puis la hampe qui vibre (zing)
+        d = 0.6
+        x = np.zeros(int(d * SR), np.float32)
+        c = rng.standard_normal(int(0.008 * SR)).astype(np.float32) * np.exp(-np.arange(int(0.008 * SR)) / SR / 0.0015)
+        x[:len(c)] += 0.9 * c
+        x += np.pad(_note(230, 95, 0.12, dec=0.025), (0, len(x) - int(0.12 * SR))) * 0.8
+        t = _t(d); v = np.sin(2 * np.pi * 310 * t) * (0.5 + 0.5 * np.sin(2 * np.pi * 38 * t)) * np.exp(-t / 0.16) * _env(len(t), 0.01)
+        x += 0.35 * v.astype(np.float32)
+        return (x / (np.abs(x).max() + 1e-9) * 0.85).astype(np.float32)
+    if nom_son == 'engrenage':  # des engrenages qui tournent : un cliquetis métallique régulier (5e nombre = durée)
+        d = duree or 0.6
+        x = np.zeros(int((d + 0.05) * SR), np.float32)
+        for k in range(int(d * 22)):
+            i = int(k / 22 * SR); t = _t(0.025)
+            f0 = 4200 if k % 3 else 3100
+            b = np.sin(2 * np.pi * f0 * t) * np.exp(-t / 0.004) + 0.5 * rng.standard_normal(len(t)) * np.exp(-t / 0.0015)
+            x[i:i + len(b)] += 0.4 * b.astype(np.float32)
+        return (x / (np.abs(x).max() + 1e-9) * 0.7).astype(np.float32)
     if nom_son == 'pas':  # un pas de course (petit choc sourd)
         x = _note(150, 70, 0.07, dec=0.018) * 0.8
         b = rng.standard_normal(int(0.02 * SR)).astype(np.float32) * np.exp(-np.arange(int(0.02 * SR)) / SR / 0.004) * 0.25
@@ -162,7 +194,7 @@ def synth(nom_son, duree=None):
     return None
 
 SYNTH = ['boom', 'montee', 'blip', 'ping', 'ding', 'erreur', 'tic', 'battement', 'grondement', 'craquement', 'pas', 'sonnerie', 'disque', 'carillon',
-         'reveil', 'feu', 'cristal', 'cristal1', 'cristal2', 'cristal3', 'cristal4', 'cristal5']
+         'reveil', 'feu', 'cristal', 'cristal1', 'cristal2', 'cristal3', 'cristal4', 'cristal5', 'verre', 'fleche', 'engrenage']
 FICHIERS = {os.path.splitext(os.path.basename(f))[0]: f for f in glob.glob(os.path.join(RACINE, 'sons', '*.wav'))}
 _cache, _tour = {}, {'pop': 0, 'piece': 0}
 

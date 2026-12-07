@@ -5,7 +5,7 @@
 // ═══════════════════════════════════════════════════════════════════════════
 import React from 'react';
 import {C, CG, FID, clamp, lerp} from '../../components/_base';
-import {armD, legD, PoseSet, RIM} from '../../components/personnages';
+import {armD, legD, legPts, PoseSet, RIM} from '../../components/personnages';
 
 const RIM_COL = '#050505';
 const BLEU = '#A8DBFF'; // sueur, larmes
@@ -103,14 +103,93 @@ const doigtsD = ([u, b]: [number, number], ouv: number) => {
   }).join(' ') + ` M${hx} ${hy} l${Math.sin(fo - 1.4 * ouv) * 7} ${Math.cos(fo - 1.4 * ouv) * 7}`;
 };
 
-export const Bonhomme: React.FC<{x: number; y: number; s: number; pose: PoseSet; fill?: string; op?: number; flip?: boolean; lean?: number; nod?: number; gold?: number; bob?: number; id?: string; expr?: Expr; doigts?: number; glow?: boolean; rim?: string; aura?: number}> = ({x, y, s, pose, fill = C.fg, op = 1, flip = false, lean = 0, nod = 0, gold = 0, bob = 0, id = 'b', expr, doigts = 0, glow = true, rim = RIM_COL, aura = 0}) => {
+// ── v3 « réveille-toi » (07/12/2026) : des DÉTAILS de sweat à capuche (encolure, cordons, poche kangourou, ourlet,
+//    poignets, baskets) et des MOTIFS GRAVÉS LUMINEUX qui se dessinent sur lui quand il devient doré.
+//    Les deux sont optionnels (désactivés par défaut) : « scandale » reste identique.
+const pied = (l: [number, number]) => {
+  const p = legPts(l[0], l[1]);
+  return {...p, b: l[0] - l[1]};
+};
+const poignet = ([u, b]: [number, number], k = 20) => {
+  const up = (u * Math.PI) / 180, fo = ((u + b) * Math.PI) / 180;
+  const ex = Math.sin(up) * 28, ey = -112 + Math.cos(up) * 28;
+  return {x: ex + Math.sin(fo) * k, y: ey + Math.cos(fo) * k, fo};
+};
+const Chaussure: React.FC<{l: [number, number]; col: string; ex: number}> = ({l, col, ex}) => {
+  const f = pied(l), a = (f.b * Math.PI) / 180;
+  // la basket : vers l'avant (perpendiculaire au bas de la jambe), un peu sous la cheville
+  const cx = f.fx + Math.cos(a) * 6 + Math.sin(a) * 5, cy = f.fy - Math.sin(a) * 6 + Math.cos(a) * 5;
+  return <ellipse cx={cx} cy={cy} rx={14 + ex / 2} ry={8 + ex / 2} transform={`rotate(${-f.b} ${cx} ${cy})`} fill={col} />;
+};
+const TRAIT_DETAIL = 'rgba(15,12,8,0.42)';
+const Details: React.FC<{pose: PoseSet; nd: number}> = ({pose, nd}) => {
+  const sem = (l: [number, number]) => {
+    const f = pied(l), a = (f.b * Math.PI) / 180;
+    const cx = f.fx + Math.cos(a) * 6 + Math.sin(a) * 5, cy = f.fy - Math.sin(a) * 6 + Math.cos(a) * 5;
+    return <path d={`M${cx - 13} ${cy + 3} H${cx + 13} M${cx + 4} ${cy - 6} q6 1 9 6`} transform={`rotate(${-f.b} ${cx} ${cy})`} fill="none" stroke={TRAIT_DETAIL} strokeWidth={1.1} strokeLinecap="round" />;
+  };
+  const w = poignet(pose.ra);
+  return (
+    <g fill="none" stroke={TRAIT_DETAIL} strokeWidth={1.1} strokeLinecap="round" strokeLinejoin="round">
+      {sem(pose.rl)}{sem(pose.ll)}
+      <path d={`M${w.x - Math.cos(w.fo) * 7.5} ${w.y + Math.sin(w.fo) * 7.5} L${w.x + Math.cos(w.fo) * 7.5} ${w.y - Math.sin(w.fo) * 7.5}`} />
+      {/* l'encolure de la capuche, les cordons et leurs embouts */}
+      <g transform={`rotate(${nd * 0.3} 0 -126)`}>
+        <path d="M-16 -121 Q3 -109 23 -121" />
+        <path d="M-12 -118 Q3 -104 19 -118" opacity={0.6} />
+        <path d="M-1 -112 l-1.5 15 M8 -112 l1.5 15" />
+        <circle cx={-2.5} cy={-96} r={1.4} fill={TRAIT_DETAIL} stroke="none" />
+        <circle cx={9.5} cy={-96} r={1.4} fill={TRAIT_DETAIL} stroke="none" />
+      </g>
+      {/* la poche kangourou, l'ourlet bord-côte, une couture d'épaule */}
+      <path d="M-14 -72 L-10 -89 H16 L20 -72" />
+      <path d="M-16.5 -63 Q2 -60 18.5 -63" />
+      <path d="M-15 -60 Q2 -57 16 -60" opacity={0.6} />
+      <path d="M-20 -104 Q-12 -110 -4 -108" opacity={0.7} />
+    </g>
+  );
+};
+const LUM = '#FFF4D6';
+const Motifs: React.FC<{pose: PoseSet; nd: number; m: number; t: number}> = ({pose, nd, m, t}) => {
+  const pulse = 0.78 + 0.22 * Math.sin(t * 5);
+  const trace = {pathLength: 100, strokeDasharray: `${100 * m} 100`};
+  const ligne = (d: string, k: string, larg = 0.7) => (
+    <g key={k}>
+      <path d={d} fill="none" stroke={LUM} strokeWidth={larg * 3.4} strokeLinecap="round" opacity={0.22} {...trace} />
+      <path d={d} fill="none" stroke={LUM} strokeWidth={larg} strokeLinecap="round" opacity={0.95} {...trace} />
+    </g>
+  );
+  const membres = [legD(pose.rl), armD(pose.ra), legD(pose.ll), armD(pose.la)];
+  const joints = [legPts(pose.ll[0], pose.ll[1]), legPts(pose.rl[0], pose.rl[1])].map((p) => ({x: p.kx, y: p.ky}))
+    .concat([pose.la, pose.ra].map(([u]) => ({x: Math.sin((u * Math.PI) / 180) * 28, y: -112 + Math.cos((u * Math.PI) / 180) * 28})));
+  return (
+    <g opacity={pulse}>
+      {/* les membres : une ligne de points gravés le long de chaque membre, une étoile à chaque articulation */}
+      {membres.map((d, k) => <path key={'m' + k} d={d} fill="none" stroke={LUM} strokeWidth={1.3} strokeLinecap="round" strokeDasharray="0.1 5.5" opacity={0.9 * m} />)}
+      {joints.map((j, k) => <path key={'j' + k} d={etoile4(j.x, j.y, 3.4 * m)} fill={LUM} opacity={0.9} />)}
+      {/* le torse : un filet gravé qui suit son contour, des chevrons, la rosace sur le cœur */}
+      {ligne('M-16 -112 Q-17 -120 -8 -121 M10 -121 Q17 -120 17 -112 L17 -76 Q17 -60 0 -59 Q-16 -60 -16 -76 Z', 'c', 0.6)}
+      {ligne('M-12 -86 L2 -77 L16 -86 M-12 -79 L2 -70 L16 -79', 'v', 0.55)}
+      <circle cx={3} cy={-101} r={8.5 * m} fill="none" stroke={LUM} strokeWidth={0.5} opacity={0.9} />
+      <path d={etoile4(3, -101, 6.5 * m)} fill={LUM} opacity={0.95} />
+      {/* la tête : des arcs gravés (comme des cheveux burinés) */}
+      <g transform={`rotate(${nd} 0 -126)`}>
+        {ligne('M-16 -158 Q-8 -172 8 -173 M-19 -149 Q-15 -166 -2 -174', 'h', 0.55)}
+      </g>
+    </g>
+  );
+};
+
+export const Bonhomme: React.FC<{x: number; y: number; s: number; pose: PoseSet; fill?: string; op?: number; flip?: boolean; lean?: number; nod?: number; gold?: number; bob?: number; id?: string; expr?: Expr; doigts?: number; glow?: boolean; rim?: string; aura?: number; details?: boolean; motifs?: number}> = ({x, y, s, pose, fill = C.fg, op = 1, flip = false, lean = 0, nod = 0, gold = 0, bob = 0, id = 'b', expr, doigts = 0, glow = true, rim = RIM_COL, aura = 0, details = false, motifs = 0}) => {
   if (op <= 0.01) return null;
   const nd = (pose.nod ?? 0) + nod;
   const back = (col: string, ex: number) => (
     <>
       <path d={legD(pose.rl)} fill="none" stroke={col} strokeWidth={19 + ex} strokeLinecap="round" strokeLinejoin="round" opacity={ex ? 1 : 0.78} />
+      {details ? <Chaussure l={pose.rl} col={col} ex={ex} /> : null}
       <path d={armD(pose.ra)} fill="none" stroke={col} strokeWidth={15 + ex} strokeLinecap="round" strokeLinejoin="round" opacity={ex ? 1 : 0.78} />
       <path d={legD(pose.ll)} fill="none" stroke={col} strokeWidth={19 + ex} strokeLinecap="round" strokeLinejoin="round" />
+      {details ? <Chaussure l={pose.ll} col={col} ex={ex} /> : null}
       <rect x={-21 - ex / 2} y={-124 - ex / 2} width={42 + ex} height={70 + ex} rx={21 + ex / 2} fill={col} />
       <g transform={`rotate(${nd} 0 -126)`}><circle cx={4} cy={-150} r={24 + ex / 2} fill={col} /></g>
     </>
@@ -137,10 +216,17 @@ export const Bonhomme: React.FC<{x: number; y: number; s: number; pose: PoseSet;
             <g clipPath={`url(#${cid})`}>{back(CG, 0)}</g>
           </>
         ) : null}
+        {details ? <Details pose={pose} nd={nd} /> : null}
+        {motifs > 0.01 && gold > 0.01 ? <g clipPath={`url(#${cid})`}><Motifs pose={pose} nd={nd} m={clamp(motifs)} t={expr?.t ?? 0} /></g> : null}
         {expr ? <g transform={`rotate(${nd} 0 -126)`}><Visage {...expr} /></g> : null}
         {front(rim, RIM)}
         {front(fill, 0)}
         {gold > 0.01 ? <g clipPath={`url(#${cid})`}>{front(CG, 0)}</g> : null}
+        {details ? (() => {
+          const w = poignet(pose.la);
+          return <path d={`M${w.x - Math.cos(w.fo) * 7.5} ${w.y + Math.sin(w.fo) * 7.5} L${w.x + Math.cos(w.fo) * 7.5} ${w.y - Math.sin(w.fo) * 7.5}`} stroke={TRAIT_DETAIL} strokeWidth={1.1} strokeLinecap="round" />;
+        })() : null}
+        {motifs > 0.01 && gold > 0.01 ? <g clipPath={`url(#${cid})`} opacity={0.9 * clamp(motifs)}><path d={armD(pose.la)} fill="none" stroke={LUM} strokeWidth={1.3} strokeLinecap="round" strokeDasharray="0.1 5.5" /></g> : null}
       </g>
     </g>
   );
