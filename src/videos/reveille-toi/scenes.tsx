@@ -389,7 +389,7 @@ const S4: React.FC<{t: number}> = ({t}) => {
     <g>
       <Dalle x0={O4 - 400} x1={O4 + 160} y={0} h={34} />
       {/* l'objectif doré, immense, au loin */}
-      <Objectif x={O4 + 1700} y={-2200} s={2.0 * (1 - prog(t, Q.CHAQUE3, 0.3))} t={t} />
+      <Objectif x={O4 + 1700} y={-2200} s={2.0 * (1 - prog(t, SAUTS[4].t - 0.1, 0.25))} t={t} />
       {/* les plateformes : elles apparaissent, puis s'allument quand il pose le pied dessus */}
       {SAUTS.map((p, k) => {
         const app = pop(t, p.t - 0.55, 0.3);
