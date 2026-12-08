@@ -10,7 +10,7 @@
 | Élément | Fichier | Remarque |
 |---|---|---|
 | Voix validée | `medias/doomsday-1/voix_source.mp3` (79,6 s) | Gardée telle quelle (pas de resserrage), sauf la pause après « La salle est noire. » portée à 0,5 s. |
-| Musique | **manquante** (`musique.mp3` pas reçu) | À demander à Fabian. |
+| Musique | `medias/doomsday-1/musique.mp3` | « ttk jeton » (Synthtopia Pt. 28), « comme d'hab » (Fabian, 08/12). Plan dans `src/videos/doomsday-1/musique_fixe.txt`. |
 | Jeton vert | `public/doomsday/jeton_vert.png` | Tiré de l'image envoyée (emblème vert sur fond noir) ; le noir est rendu transparent. |
 | Jeton doré | `public/jeton.png` | L'ancien jeton de la série, pour le flashback. |
 | Affiches | `public/doomsday/affiches/*.jpg` | 16 affiches : Doomsday + les 15 titres, recadrées en 2:3. |
@@ -47,3 +47,22 @@ Livré pour validation :
 
 - `medias/doomsday-1/hook_test_DA_cinema_v2.mp4` : 5 s, 1080×1920, 60 i/s, H.264 à 18,7 Mb/s, voix et bruitages, sans musique.
 - `medias/doomsday-1/planche_6couleurs_test_DA_cinema.jpg` : une image par couleur de faisceau, à 3,00, 16,80, 31,50, 39,60, 52,60 et 68,45 s.
+
+## Retours de Fabian après le hook et la planche (08/12/2026)
+
+- **Musique** : « ttk jeton » comme d'habitude, mixée par `npm run mix-fixe -- doomsday-1`.
+  - Niveau fixe, environ 6 dB sous la voix (médiane 6,1 dB).
+  - Drops sur DOOMSDAY (avec l'intro douce avant), ENDGAME, REVIENNENT et EXPLOSE, chacun précédé d'une coupure de 0,3 à 0,4 s.
+  - Passage calme sur « Alors imagine », puis 0,5 s de silence total sur « La salle est noire », puis la partie douce qui monte jusqu'au drop d'EXPLOSE.
+  - Bosses de +2 dB sur les mots criés. Mix final à −13,9 LUFS, crête à −1,1 dBTP.
+- **Sous-titres** : « laisse le > au début des sous-titres et le _ à la fin ».
+  - Le « > » ouvre chaque bloc et le « _ » clignote après le dernier mot dit.
+  - Ils gardent le style des sous-titres habituels : JetBrains Mono, « > » or atténué, « _ » or. Le reste suit la typo du test.
+
+Corrections appliquées avant le rendu complet (les points « à améliorer » de la planche) :
+
+- **Étranglement** : ton perso se lève derrière le pote, et seul son bras passe devant, sous le menton.
+- **Faisceau** : plus étroit, bords plus légers (moins de brume), cœur plus marqué.
+- **Barre de progression** : de vrais blocs de verre, avec dégradé, reflet courbe, bord intérieur et éclat, un peu plus grands.
+- **Phrases ironiques en serif** : un peu plus grandes.
+- **Caméra** : deux dézooms qui révèlent le mur, sur « Et quinze titres » et sur « Il reste dix titres ».

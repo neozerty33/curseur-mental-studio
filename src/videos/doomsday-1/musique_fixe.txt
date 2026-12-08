@@ -1,0 +1,35 @@
+// LA MUSIQUE À NIVEAU FIXE — lue par « npm run mix-fixe -- doomsday-1 »
+// Musique : « ttk jeton » (Synthtopia Pt. 28), comme d'habitude (Fabian, 08/12/2026).
+// Repères du morceau : intro douce 1,3 → 5,0 s ; drop 1 à 5,138 s ; partie énergique 5,1 → 42 s ;
+// partie douce 44,5 → 47,9 s ; drop 2 à 47,953 s ; partie énergique 47,9 → 85,7 s.
+// Brief : musique constante et bien audible, sans ducking ; drops sur DOOMSDAY, ENDGAME, REVIENNENT, EXPLOSE ;
+// une demi-seconde de silence sur « La salle est noire » ; loudnorm −14 LUFS / −1 dBTP.
+morceau = medias/doomsday-1/musique.mp3
+niveau = -6                       // 6 dB sous la voix, du début à la fin
+reference = 5.124 42.0
+
+// HOOK : l'intro douce pendant que le jeton doré brille et se fissure…
+depart @0 1.3
+// … DROP 1 « Avengers DOOMSDAY ! » : le jeton doré explose, le vert surgit
+drop 0 doomsday 5.138 coupure 0.30
+// DROP 2 « Infinity War et ENDGAME ! » (les deux affiches arrivent sur l'écran)
+drop 7 endgame 47.953 coupure 0.40
+// DROP 3 « ils REVIENNENT ! »
+drop 14 reviennent 5.138 coupure 0.40
+// LA VISUALISATION : « Alors imagine. » le passage calme (l'intro douce)…
+calme 28 alors 1.3
+// … « La salle est noire. » une demi-seconde de silence total, puis la partie douce qui monte (« Le logo apparaît… il tremble… il brille… »)
+drop 30 le 44.66 coupure 0.50
+// DROP 4 « il EXPLOSE ! » : le drop maximal
+drop 32 explose 47.953 coupure 0.30
+
+// les mots criés : +2 dB pile sur l'impact (les drops font déjà l'accent sur DOOMSDAY, ENDGAME, REVIENNENT, EXPLOSE)
+bosse 0 meilleure
+bosse 12 moitie
+bosse 21 surtout
+bosse 22 tout
+bosse 25 jones
+bosse 26 epique
+bosse 27 plus
+bosse 34 partie
+bosse 34 une

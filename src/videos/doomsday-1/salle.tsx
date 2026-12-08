@@ -99,7 +99,7 @@ export const Rayon: React.FC<{f: Faisceau; t: number}> = ({f, t}) => {
   const ax = f.cible.x - SOURCE.x, ay = f.cible.y - SOURCE.y, L = Math.hypot(ax, ay);
   const ux = ax / L, uy = ay / L, nx = -uy, ny = ux;
   const cone = (larg: number, ext = 1.12) => {
-    const a0 = 30 * larg, a1 = 520 * larg;
+    const a0 = 30 * larg, a1 = 440 * larg;
     const fx = SOURCE.x + ax * ext, fy = SOURCE.y + ay * ext;
     return `M${SOURCE.x + nx * a0} ${SOURCE.y + ny * a0} L${fx + nx * a1 * ext} ${fy + ny * a1 * ext} L${fx - nx * a1 * ext} ${fy - ny * a1 * ext} L${SOURCE.x - nx * a0} ${SOURCE.y - ny * a0} Z`;
   };
@@ -115,7 +115,8 @@ export const Rayon: React.FC<{f: Faisceau; t: number}> = ({f, t}) => {
         </linearGradient>
         <clipPath id={cid}><path d={cone(0.8)} /></clipPath>
       </defs>
-      {[1, 0.78, 0.56, 0.36, 0.2].map((w, k) => <path key={k} d={cone(w)} fill={`url(#${gid})`} opacity={(0.035 + 0.022 * k) * f.force} />)}
+      {/* 6 couches : bords très légers (moins de brume), cœur plus marqué (un vrai rai de projecteur) */}
+      {[[1, 0.018], [0.72, 0.035], [0.5, 0.06], [0.32, 0.09], [0.18, 0.12], [0.08, 0.16]].map(([w, o], k) => <path key={k} d={cone(w)} fill={`url(#${gid})`} opacity={o * f.force} />)}
       {/* les poussières dans le faisceau : elles dérivent lentement et scintillent */}
       <g clipPath={`url(#${cid})`}>
         {Array.from({length: 90}).map((_, k) => {
@@ -364,16 +365,27 @@ export const Porte: React.FC<{ouvre: number; t: number; children?: React.ReactNo
 export const BarreProgression: React.FC<{t: number; debuts: number[]; couleurs: RGB[]}> = ({t, debuts, couleurs}) => (
   <g>
     {debuts.map((t0, k) => {
-      const y = 560 + (7 - k) * 46;
+      const y = 556 + (7 - k) * 49;
       const on = t >= t0;
       const flash = on ? Math.exp(-(t - t0) * 6) : 0;
       const c = couleurs[k];
+      const gid = `verre${k}${FID}`;
       return (
-        <g key={k} transform={`translate(40 ${y}) scale(${1 + 0.25 * flash})`}>
-          {on ? <rect x={-10} y={-10} width={58} height={56} rx={12} fill={rgb(c, 0.25 + 0.4 * flash)} /> : null}
-          <rect x={0} y={0} width={38} height={36} rx={8} fill={on ? rgb(c, 0.62) : 'rgba(255,255,255,0.05)'} stroke={on ? rgb(clair(c, 0.5), 0.95) : 'rgba(255,255,255,0.22)'} strokeWidth={2} />
-          <path d="M7 7 H26" stroke="#FFFFFF" strokeWidth={2.4} strokeLinecap="round" opacity={on ? 0.75 : 0.25} />
-          <path d="M7 13 H14" stroke="#FFFFFF" strokeWidth={2} strokeLinecap="round" opacity={on ? 0.5 : 0.15} />
+        <g key={k} transform={`translate(34 ${y}) translate(21 20) scale(${1 + 0.25 * flash}) translate(-21 -20)`}>
+          <defs>
+            <linearGradient id={gid} x1="0" y1="0" x2="0.35" y2="1">
+              <stop offset="0" stopColor={on ? rgb(clair(c, 0.4)) : '#FFFFFF'} stopOpacity={on ? 0.85 : 0.14} />
+              <stop offset="0.55" stopColor={on ? rgb(c) : '#FFFFFF'} stopOpacity={on ? 0.6 : 0.05} />
+              <stop offset="1" stopColor={on ? rgb(melange(c, [0, 0, 0], 0.3)) : '#FFFFFF'} stopOpacity={on ? 0.75 : 0.08} />
+            </linearGradient>
+          </defs>
+          {/* le halo de la couleur quand le bloc est allumé */}
+          {on ? <rect x={-9} y={-9} width={60} height={58} rx={15} fill={rgb(c, 0.16 + 0.4 * flash)} /> : null}
+          <rect x={0} y={0} width={42} height={40} rx={9} fill={`url(#${gid})`} stroke={on ? rgb(clair(c, 0.55), 0.95) : 'rgba(255,255,255,0.3)'} strokeWidth={2} />
+          {/* le reflet courbe du verre, le bord intérieur et un petit éclat */}
+          <path d="M6 7 Q21 2 36 7 L36 13 Q21 8.5 6 13 Z" fill="#FFFFFF" opacity={on ? 0.5 : 0.2} />
+          <rect x={3} y={3} width={36} height={34} rx={7} fill="none" stroke="#FFFFFF" strokeWidth={1} opacity={on ? 0.3 : 0.12} />
+          <circle cx={33} cy={31} r={2.2} fill="#FFFFFF" opacity={on ? 0.65 : 0.2} />
         </g>
       );
     })}

@@ -209,9 +209,30 @@ const Claque: React.FC<{x: number; y: number; a: number}> = ({x, y, a}) => (
   </g>
 );
 
+// le bras de l'étranglement, dessiné PAR-DESSUS le pote : de l'épaule de ton perso, il passe sous le menton du pote
+const BrasEtrangle: React.FC<{t: number; f: Faisceau}> = ({t, f}) => {
+  const a = clamp((t - (Q.TU25 + 0.26)) / 0.1);
+  if (a <= 0) return null;
+  const r = (ETR.rot * Math.PI) / 180;
+  const sx = XP.moi + ETR.dx + 190 * Math.sin(r), sy = RANG_Y + ETR.dy - 190 * Math.cos(r); // l'épaule
+  const cx = XP.pote, cy = RANG_Y - 250 + 52; // juste sous le menton du pote
+  const serre = 3 * Math.sin(t * 26); // il serre (petite secousse)
+  const d = `M${sx} ${sy} C${sx + 18} ${cy + 44 + serre} ${cx + 10} ${cy + 46 + serre} ${cx + 44} ${cy + 8}`;
+  const rim = f.force > 0.05 ? rgb(melange(f.col, [0, 0, 0], 0.35), 1) : '#050505';
+  return (
+    <g opacity={a}>
+      <path d={d} fill="none" stroke={rim} strokeWidth={36} strokeLinecap="round" />
+      <path d={d} fill="none" stroke={SQUAD.menthe} strokeWidth={26} strokeLinecap="round" />
+      <circle cx={cx + 46} cy={cy + 6} r={15} fill={SQUAD.menthe} stroke={rim} strokeWidth={5} />
+    </g>
+  );
+};
+
 // ═══ LES PERSONNAGES (le rang des spectateurs) ═══
 const XP = {bleu: -390, moi: -130, pote: 130, rose: 390};
 const vers = (pose: PoseSet, l: [number, number]): PoseSet => ({...pose, la: l});
+// l'étranglement « à la Jon Jones » : ton perso se lève derrière le pote (position finale), son bras passe devant, autour du cou
+const ETR = {dx: 175, dy: -30, rot: 8};
 const etatMoi = (t: number): EtatSpectateur => {
   if (t >= Q.RATTRAPER - 0.12 && t < Q.RESTE) return {face: {surprise: 1, machoire: 0.7, t}};
   if (t >= Q.FILM12 - 0.12 && t < Q.ETAPE2 - 0.06) return {face: {surprise: 0.5, tristesse: 0.6, t}, pose: vers(PZ.sitIdle, [168, 32 + 14 * Math.sin(t * 16)])};
@@ -221,7 +242,7 @@ const etatMoi = (t: number): EtatSpectateur => {
   if (t >= Q.ET24 - 0.05 && t < Q.TU25 - 0.02) return {face: {colere: 0.7, t}};
   if (t >= Q.TU25 - 0.02 && t < Q.FRANCHEMENT - 0.08) {
     const s = eOut(prog(t, Q.TU25 - 0.02, 0.3));
-    return {face: {colere: 1, dents: 1, t}, pose: vers(PZ.sitIdle, [92, 88]), dx: lerp(0, 205, s), dy: lerp(0, 34, s) - 110 * Math.sin(Math.PI * prog(t, Q.TU25 - 0.02, 0.3)), sansFauteuil: false};
+    return {face: {colere: 1, dents: 1, t}, pose: vers(PZ.sitIdle, [92, 88]), dx: lerp(0, ETR.dx, s), dy: lerp(0, ETR.dy, s) - 110 * Math.sin(Math.PI * prog(t, Q.TU25 - 0.02, 0.3)), rot: lerp(0, ETR.rot, s), sansFauteuil: false};
   }
   if (t >= Q.FRANCHEMENT - 0.08 && t < Q.JEN - 0.03) return {face: {etoiles: 1, joie: 1, rire: 0.7, t}};
   if (t >= Q.JEN - 0.03 && t < Q.ALORS - 0.05) return {face: {joie: 0.6, dents: 1, colere: 0.2, t}, dy: -16 * Math.abs(Math.sin(t * 15)), pose: vers(PZ.sitIdle, [40 + 50 * Math.abs(Math.sin(t * 15)), 60])};
@@ -267,11 +288,11 @@ const Rang: React.FC<{t: number; f: Faisceau}> = ({t, f}) => {
   return (
     <g>
       <Spectateur x={XP.bleu} y={RANG_Y} col={SQUAD.bleu} f={f} e={etatAutre(t, 0)} id="bleu" />
-      {etrangle ? null : persoMoi}
+      {persoMoi}
       <Spectateur x={XP.pote} y={RANG_Y} col={SQUAD.corail} f={f} e={etatPote(t)} id="pote" />
       <Spectateur x={XP.rose} y={RANG_Y} col={SQUAD.rose} f={f} e={etatAutre(t, 1)} id="rose" />
-      {/* l'étranglement « à la Jon Jones » (cartoon) : il passe derrière le pote, le bras autour du cou */}
-      {etrangle ? persoMoi : null}
+      {/* l'étranglement « à la Jon Jones » (cartoon) : il est derrière le pote ; seul son bras passe devant, sous le menton */}
+      {etrangle ? <BrasEtrangle t={t} f={f} /> : null}
       {t >= Q.JONES + 0.08 && t < Q.FRANCHEMENT + 0.4 ? <Etiquette x={XP.pote + 30} y={RANG_Y - 400} w={210} h={84} txt="BLOQUÉ" t={t} t0={Q.JONES + 0.08} rot={-8} graine={29} couleurTxt="#B0161C" /> : null}
       {/* « tu vas rien comprendre » : les points d'interrogation tournent au-dessus de lui */}
       {t >= Q.ENVOIE + 0.38 && t < Q.ENVOIE + 0.8 ? <Claque x={0} y={RANG_Y - 257} a={prog(t, Q.ENVOIE + 0.38, 0.42)} /> : null}
@@ -396,13 +417,13 @@ export const PLANS: [number, Cadrage, Cadrage][] = [
   [Q.IL1 - 0.03, ECR(1.0, 0, 10), ECR(1.06, 0, 10)],
   [Q.SEIZE - 0.05, ETQ(LB.dec.x, LB.dec.y, 1.7), ETQ(LB.dec.x + 25, LB.dec.y, 1.85)],
   [Q.IL2 - 0.03, ETQ(LB.j8.x, LB.j8.y, 1.75), ETQ(LB.j8.x - 20, LB.j8.y, 1.9)],
-  [Q.ET3 - 0.03, LARGE(0.5, 0), LARGE(0.53, 0)],
+  [Q.ET3 - 0.03, ECR(0.92), LARGE(0.5)], // dézoom qui révèle les 15 affiches qui descendent
   [Q.RATTRAPER - 0.06, RANGP(1.0), RANGP(1.08)],
   [Q.RESTE - 0.03, P(-480, -430, 0.8), P(-620, -420, 0.86)], // travelling le long du mur d'affiches
   [8.83, P(-1000, -320, 1.15), P(-1120, -290, 1.25)], // « jusqu'à » : on s'approche du coin, l'étiquette retournée
   [Q.POUR5 - 0.03, ETQ(ERR.x, ERR.y, 2.1), ETQ(ERR.x, ERR.y, 2.3)],
   [Q.NONANTE - 0.05, ECR(1.0), ECR(1.08)],
-  [Q.COMMETTRE - 0.05, ECR(1.25, 0, 150), ECR(1.35, 0, 150)],
+  [Q.COMMETTRE - 0.05, ECR(1.25, 0, 100), ECR(1.35, 0, 100)],
   // ÉTAPE 1 (rouge)
   [Q.ETAPE1 - 0.06, LARGE(0.6), LARGE(0.63)],
   [Q.UN - 0.04, ECR(1.0, -60, 140), ECR(1.08, -60, 140)], // « ÉTAPE 1 » à l'écran + l'étiquette qui se plaque dessous,
@@ -475,7 +496,7 @@ export const PLANS: [number, Cadrage, Cadrage][] = [
   // FIN (vert)
   [Q.ET34 - 0.04, ECR(1.0), ECR(1.06)],
   [Q.PARTIE - 0.06, ECR(1.25), ECR(1.32)],
-  [Q.IL35 - 0.06, LARGE(0.5), LARGE(0.53)],
+  [Q.IL35 - 0.06, ECR(1.0), LARGE(0.5)], // dézoom qui révèle le mur : les 10 titres restants, voilés
   [Q.ABONNE - 0.04, LARGE(0.6), LARGE(0.63)],
   [76.91, P(-720, -840, 1.15, 980), P(-680, -840, 1.25, 980)], // « la suite » : les affiches voilées
   [Q.ENVOIE - 0.04, VIS(0, 1.95), VIS(0, 2.05)], // la tape dans la main
