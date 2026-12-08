@@ -5,7 +5,7 @@
 // Brief : musique constante et bien audible, sans ducking ; drops sur DOOMSDAY, ENDGAME, REVIENNENT, EXPLOSE ;
 // une demi-seconde de silence sur « La salle est noire » ; loudnorm −14 LUFS / −1 dBTP.
 morceau = medias/doomsday-1/musique.mp3
-niveau = -6                       // 6 dB sous la voix, du début à la fin
+niveau = -6                       // 6 dB sous la voix, du début à la fin (−7 : la crête de voix à 62,75 s empêche le loudnorm linéaire)
 reference = 5.124 42.0
 
 // HOOK : l'intro douce pendant que le jeton doré brille et se fissure…
