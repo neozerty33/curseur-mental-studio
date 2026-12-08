@@ -20,7 +20,9 @@
 #   boom, montee, blip, ping, ding, erreur, tic, battement, grondement (monte et finit sur le mot), craquement, pas,
 #   sonnerie (téléphone), disque (disque rayé), carillon (vision céleste), reveil (vieux réveil mécanique ; 5e nombre = durée),
 #   feu (feu d'artifice), cristal1 … cristal5 (ding de cristal, de plus en plus aigu),
-#   verre (un écran qui se brise), fleche (une flèche qui se plante, la hampe qui vibre), engrenage (cliquetis ; 5e nombre = durée)
+#   verre (un écran qui se brise), fleche (une flèche qui se plante, la hampe qui vibre), engrenage (cliquetis ; 5e nombre = durée),
+#   scotch (un bout de scotch arraché puis plaqué), pince (une pince à linge qui claque), brouhaha (salle de cinéma ; 5e nombre = durée),
+#   avalanche (chips, canettes, chocs mous), porte (une porte qui grince)
 #  Raccourcis : « pop » (choisit pop_1…pop_4 à tour de rôle), « piece » (piece_1 / piece_2), « whoosh » (= whoosh_fouet).
 #  Calage automatique : les whoosh tombent avec leur « souffle » le plus fort SUR le mot ;
 #  « aspiration » et « montee » se TERMINENT sur le mot ; tous les autres COMMENCENT sur le mot.
@@ -186,6 +188,63 @@ def synth(nom_son, duree=None):
             b = np.sin(2 * np.pi * f0 * t) * np.exp(-t / 0.004) + 0.5 * rng.standard_normal(len(t)) * np.exp(-t / 0.0015)
             x[i:i + len(b)] += 0.4 * b.astype(np.float32)
         return (x / (np.abs(x).max() + 1e-9) * 0.7).astype(np.float32)
+    if nom_son == 'scotch':  # un bout de scotch qu'on arrache puis qu'on plaque : un « crrrt » sec, puis un petit choc mat
+        d = 0.32
+        x = np.zeros(int(d * SR), np.float32)
+        t = _t(0.2); n = rng.standard_normal(len(t)).astype(np.float32)
+        n = n - np.convolve(n, np.ones(5) / 5, 'same')                        # bruit aigu
+        f = np.geomspace(90, 230, len(t)); grain = (np.sin(2 * np.pi * np.cumsum(f) / SR) > 0.3).astype(np.float32)
+        rip = n * (0.35 + 0.65 * grain) * np.exp(-t / 0.09) * _env(len(t), 0.004)
+        x[:len(rip)] += 0.8 * rip
+        th = _note(170, 90, 0.06, dec=0.012) * 0.7; i = int(0.2 * SR); x[i:i + len(th)] += th
+        c = rng.standard_normal(int(0.006 * SR)).astype(np.float32) * 0.5; x[i:i + len(c)] += c
+        return (x / (np.abs(x).max() + 1e-9) * 0.85).astype(np.float32)
+    if nom_son == 'pince':  # une pince à linge qui claque (deux clics de bois et un petit ressort)
+        x = np.zeros(int(0.18 * SR), np.float32)
+        for k, (d0, f0) in enumerate(((0.0, 1900.0), (0.016, 2500.0))):
+            t = _t(0.05); b = np.sin(2 * np.pi * f0 * t) * np.exp(-t / 0.006) + 0.6 * rng.standard_normal(len(t)) * np.exp(-t / 0.002)
+            i = int(d0 * SR); x[i:i + len(b)] += (0.6 - 0.2 * k) * b.astype(np.float32)
+        t = _t(0.12); r = np.sin(2 * np.pi * 3100 * t) * np.exp(-t / 0.03) * 0.12; x[int(0.02 * SR):int(0.02 * SR) + len(r)] += r.astype(np.float32)
+        return (x / (np.abs(x).max() + 1e-9) * 0.8).astype(np.float32)
+    if nom_son == 'brouhaha':  # le brouhaha d'une salle de cinéma : des voix lointaines, indistinctes (5e nombre = durée)
+        d = duree or 3.0
+        t = _t(d); x = np.zeros(len(t), np.float32)
+        for v in range(14):
+            n = rng.standard_normal(len(t)).astype(np.float32)
+            lo = np.convolve(n, np.ones(int(SR / (300 + 250 * rng.random()))) / 1.0, 'same')
+            hi = np.convolve(n, np.ones(int(SR / (1400 + 900 * rng.random()))) / 1.0, 'same')
+            bande = hi - lo                                                     # une bande de « voix » (formants)
+            rate = 3.5 + 3 * rng.random(); ph = 6.28 * rng.random()
+            syll = (0.5 + 0.5 * np.sin(2 * np.pi * rate * t + ph + 2 * np.sin(2 * np.pi * 0.7 * t + v))) ** 3
+            x += (bande / (np.abs(bande).max() + 1e-9) * syll * (0.5 + 0.5 * rng.random())).astype(np.float32)
+        fade = np.minimum(1, np.minimum(t / 0.3, (d - t) / 0.8)).astype(np.float32)
+        return (x * fade / (np.abs(x).max() + 1e-9) * 0.7).astype(np.float32)
+    if nom_son == 'avalanche':  # une avalanche de bouffe : paquets de chips qui crépitent, canettes qui tintent, chocs sourds
+        d = 1.6
+        x = np.zeros(int(d * SR), np.float32)
+        for k in range(46):
+            i = int((0.02 + 1.2 * (rng.random() ** 0.8)) * SR)
+            genre = k % 3
+            if genre == 0:   # chips : un crépitement
+                L = int(0.09 * SR); b = rng.standard_normal(L) * (rng.random(L) > 0.85) * np.exp(-np.arange(L) / SR / 0.03)
+            elif genre == 1: # canette : un tintement métallique
+                f0 = 900 + 1300 * rng.random(); tt = _t(0.14); b = (np.sin(2 * np.pi * f0 * tt) + 0.5 * np.sin(2 * np.pi * f0 * 2.7 * tt)) * np.exp(-tt / 0.04)
+            else:            # pizza : un choc mou
+                b = _note(160 + 80 * rng.random(), 70, 0.08, dec=0.02)
+            L = min(len(b), len(x) - i)
+            x[i:i + L] += (0.25 + 0.4 * rng.random()) * np.asarray(b[:L], np.float32)
+        return (x / (np.abs(x).max() + 1e-9) * 0.85).astype(np.float32)
+    if nom_son == 'porte':  # une porte qui grince en s'ouvrant (frottement : petites impulsions qui excitent une résonance)
+        d = 0.9
+        x = np.zeros(int(d * SR), np.float32)
+        tt = 0.0
+        while tt < d - 0.02:
+            rate = 28 + 22 * np.sin(2 * np.pi * 0.9 * tt) + 6 * rng.random()
+            t = _t(0.03); b = (np.sin(2 * np.pi * 720 * t) + 0.6 * np.sin(2 * np.pi * 1450 * t) + 0.3 * np.sin(2 * np.pi * 2300 * t)) * np.exp(-t / 0.007)
+            i = int(tt * SR); L = min(len(b), len(x) - i); x[i:i + L] += 0.5 * b[:L].astype(np.float32)
+            tt += 1 / rate
+        x *= np.minimum(1, np.minimum(np.arange(len(x)) / SR / 0.08, (d - np.arange(len(x)) / SR) / 0.15)).astype(np.float32)
+        return (x / (np.abs(x).max() + 1e-9) * 0.75).astype(np.float32)
     if nom_son == 'pas':  # un pas de course (petit choc sourd)
         x = _note(150, 70, 0.07, dec=0.018) * 0.8
         b = rng.standard_normal(int(0.02 * SR)).astype(np.float32) * np.exp(-np.arange(int(0.02 * SR)) / SR / 0.004) * 0.25
@@ -194,7 +253,8 @@ def synth(nom_son, duree=None):
     return None
 
 SYNTH = ['boom', 'montee', 'blip', 'ping', 'ding', 'erreur', 'tic', 'battement', 'grondement', 'craquement', 'pas', 'sonnerie', 'disque', 'carillon',
-         'reveil', 'feu', 'cristal', 'cristal1', 'cristal2', 'cristal3', 'cristal4', 'cristal5', 'verre', 'fleche', 'engrenage']
+         'reveil', 'feu', 'cristal', 'cristal1', 'cristal2', 'cristal3', 'cristal4', 'cristal5', 'verre', 'fleche', 'engrenage',
+         'scotch', 'pince', 'brouhaha', 'avalanche', 'porte']
 FICHIERS = {os.path.splitext(os.path.basename(f))[0]: f for f in glob.glob(os.path.join(RACINE, 'sons', '*.wav'))}
 _cache, _tour = {}, {'pop': 0, 'piece': 0}
 

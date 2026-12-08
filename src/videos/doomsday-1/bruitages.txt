@@ -1,0 +1,149 @@
+// LES BRUITAGES de « Doomsday 1/3 » (TEST DA cinéma) — une ligne = un son (mode d'emploi en haut de atelier/bruitages.py)
+// bloc  mot  [décalage]  son  volume  [durée]       ou       @secondes  son  volume
+// Brief : scotch ou pince à chaque affiche et étiquette ; « whoosh » de lumière à chaque changement de couleur ;
+// léger brouhaha de salle au début ; slams sur les drops (Doomsday, ENDGAME, REVIENNENT, EXPLOSE) ; « ding » de verre
+// à chaque bloc de la barre de progression ; silence d'une demi-seconde sur « La salle est noire ».
+// Sons fabriqués (synthèse) pour ce test : scotch, pince, brouhaha, avalanche, porte.
+
+// ── 1. HOOK (vert) ──
+@0.000          brouhaha       -20  2.6      // la salle de cinéma, avant le film
+@0.000          carillon       -24           // le jeton doré brille doucement
+0 meilleure -0.04 whoosh_long  -10           // le faisceau vert tombe du plafond
+0 meilleure     cristal1       -15           // barre de progression : bloc 1
+0 meilleure 0.05 craquement    -12           // les fissures vertes
+0 pour          craquement     -15
+0 doomsday      grondement     -10  0.9      // ça monte…
+0 doomsday      verre          -5            // … le jeton doré explose en éclats
+0 doomsday      boom           -4
+0 doomsday      impact_grave   +2            // DROP : le jeton vert surgit, en slam
+0 doomsday      coup           -2
+@2.770          scotch         -10           // les premières affiches se plaquent
+@2.850          scotch         -12
+@2.930          scotch         -11
+@3.010          scotch         -13
+
+// ── 2. LEAD (vert) ──
+1 il            cristal2       -15           // bloc 2
+1 16 -0.04      scotch         -8            // « 16 DÉC. »
+1 16 0.14       tampon         -12           // le tampon rond
+2 huit -0.04    scotch         -8            // « J-8 »
+3 quinze -0.1   whoosh_doux    -15           // 15 affiches descendent du plafond…
+@7.030          pince          -14           // … chacune avec sa pince à linge
+@7.150          pince          -15
+@7.270          pince          -14
+@7.390          pince          -16
+@7.510          pince          -15
+@7.630          pince          -16
+3 rattraper -0.02 scotch       -8            // « 0/15 »
+4 reste         whoosh_court   -16           // on glisse vers l'étiquette cachée
+5 90 -0.04      impact_grave   +0            // le « 90 % » rouge
+5 90            coup           -4
+5 90 0.6        whoosh_long    -14           // la foule tombe dans le piège
+5 90 0.62       craquement     -16
+
+// ── 3. ÉTAPE 1 (rouge) ──
+6 etape -0.06   whoosh_long    -10           // le faisceau balaie la salle : rouge
+6 etape         cristal3       -15           // bloc 3
+6 un -0.04      scotch         -8            // « 1. LES INDISPENSABLES »
+7 infinity -0.06 scotch        -11           // l'affiche s'arrache du mur…
+7 infinity      whoosh_court   -14           // … et vient sur l'écran
+7 endgame -0.06 scotch         -12
+7 endgame       impact_grave   +2            // DROP : ENDGAME
+7 endgame       coup           -2
+7 endgame 0.04  boom           -7
+8 si 0.25       clic           -9            // la coche du soir 1
+8 si 0.6        clic           -9            // la coche du soir 2
+8 point         coup           -8
+9 endgame       engrenage      -12  1.2      // l'horloge s'emballe (tic-tac rapide)
+10 prevois      avalanche      -5            // l'avalanche de bouffe
+10 boissons 0.3 scotch         -8            // « 2/15 »
+
+// ── 4. REBONDISSEMENT 1 ──
+11 mais         cristal4       -15           // bloc 4
+11 mais         erreur         -12           // la lumière vacille
+11 la -0.02     coup           -5            // la moitié du mur s'éteint d'un coup
+12 moitie -0.06 whoosh_court   -14
+12 moitie       impact_grave   +0
+12 moitie       coup           -4
+
+// ── 5. ÉTAPES 2 ET 3 (bleu, puis violet) ──
+13 etape -0.06  whoosh_long    -10           // bleu
+13 etape        cristal5       -15           // bloc 5
+13 deux -0.04   scotch         -8            // « 2. LES X-MEN »
+13 les -0.02    scotch         -10           // les deux affiches s'épinglent
+13 premiers -0.02 scotch       -11
+14 magneto      pop            -12
+14 xavier       pop            -12
+14 mystique     pop            -12
+14 reviennent   impact_grave   +2            // DROP : REVIENNENT
+14 reviennent   coup           -2
+14 reviennent 0.04 boom        -7
+15 et 0.1       blip           -16           // les points d'interrogation
+15 dans -0.02   scotch         -10           // « 4/15 »
+16 etape -0.06  whoosh_long    -10           // violet
+16 trois -0.04  scotch         -8            // « 3. LOKI »
+16 loki -0.02   scotch         -10
+16 pendant      carillon       -14           // le sablier, les branches du temps
+17 fou          disque         -10           // le fou du bus
+17 bus          whoosh_court   -14
+18 si -0.1      porte          -6            // la porte grince : la mère
+19 maman 0.84   scotch         -10           // « 5/15 »
+
+// ── 6. REBONDISSEMENT 2 ──
+20 et           cristal3       -15           // bloc 6
+20 quatrieme -0.02 whoosh_court -14          // l'étiquette se retourne à moitié…
+21 surtout -0.04 impact_grave  +1            // l'énorme « 4 »
+21 surtout      coup           -3
+21 manquer -0.04 clic          -6            // le cadenas se défait
+21 manquer      ping           -12
+
+// ── 7. ÉTAPE 4 (orange) ──
+22 etape -0.06  whoosh_long    -10           // orange
+22 etape        cristal4       -15           // bloc 7
+22 quatre -0.04 scotch         -8            // « 4. ZÉRO SPOIL »
+22 quatre 0.1   whoosh_court   -13           // « ERREUR » se retourne : SE FAIRE SPOILER
+22 coupes       pop            -10           // le téléphone géant
+23 deranger     ping           -10           // la lune « ne pas déranger »
+23 groupe -0.25 clic           -12           // les notifications barrées
+23 groupe -0.08 clic           -12
+23 groupe 0.09  clic           -12
+23 classe       pop            -12
+24 pote 0.1     blip           -14           // le pote sournois
+25 tu           whoosh_court   -12           // il bondit
+25 etranglement coup           -6
+25 jones        impact_grave   +0
+25 jones        coup           -3
+25 jones 0.08   scotch         -8            // « BLOQUÉ »
+26 epique       impact_grave   +0
+26 epique       etincelles     -10
+27 plus 0.28    engrenage      -16  0.6      // « J-8 » tremble d'impatience
+
+// ── 8. LA VISUALISATION (retour au vert) ──
+28 alors        whoosh_doux    -16
+silence @63.680 @64.980                      // « La salle est noire. » : une demi-seconde de silence total
+30 le -0.03     whoosh_long    -8            // le faisceau vert tombe sur l'écran
+30 logo         carillon       -10           // le jeton apparaît
+32 explose      grondement     -6   1.8      // il tremble, il brille… ça monte
+32 explose      impact_grave   +3            // DROP : EXPLOSE
+32 explose      boom           -2
+32 explose      verre          -9            // les affiches arrachées du mur
+32 explose 0.02 etincelles     -8
+32 explose 0.1  whoosh_long    -10           // elles volent vers la caméra
+33 merde -0.04  carillon       -16           // le flashback doré
+33 merde 0.1    whoosh_court   -16           // l'affiche du vieux jeton tombe
+
+// ── 9. FIN (vert) ──
+34 et           cristal5       -14           // bloc 8
+34 partie -0.05 scotch         -6            // « PARTIE 1/3 »
+34 partie       impact_grave   -2
+@74.750         scotch         -16           // les 15 titres reviennent sur le mur (10 voilés)
+@74.840         scotch         -17
+@74.930         scotch         -16
+@75.020         scotch         -18
+@75.110         scotch         -17
+@75.200         scotch         -18
+@75.290         scotch         -17
+36 abonnetoi    pop            -8            // le bouton S'ABONNER
+37 envoie       pop            -8            // l'icône partage
+37 envoie 0.4   coup           -10           // la squad se tape dans la main
+@79.700         carillon       -18           // retour sur le jeton doré qui brille (la boucle)

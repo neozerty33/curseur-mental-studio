@@ -10,3 +10,6 @@ __pycache__/
 sauvegardes/
 # documents lourds (déjà dans le kit et sur le Drive)
 docs/*.pdf
+
+# DA cinéma « Doomsday » : affiches de films et emblème fournis par Fabian (droits de tiers) — gardés hors du dépôt public
+public/doomsday/
